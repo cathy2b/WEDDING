@@ -1169,7 +1169,94 @@
 "main": {
 "budget": 0,
 "emblem": "sceau",
-"palette": "mer"
+"palette": "mer",
+"plan": {
+"nk": 2,
+"nr": 7,
+"sh": 5,
+"sk": 8,
+"sr": 7
+}
+}
+},
+"tables": {
+"1mmwkqb247n4a7q0h6ru": {
+"kids": false,
+"name": "Table 7",
+"num": 7,
+"o": 7,
+"seats": 7,
+"shape": "ronde"
+},
+"43liikriteafl5ub1ehw": {
+"kids": true,
+"name": "Table 8",
+"num": 8,
+"o": 8,
+"seats": 8,
+"shape": "ronde"
+},
+"4su63155f3qmxhw2dbap": {
+"kids": false,
+"name": "Table 1",
+"num": 1,
+"o": 1,
+"seats": 7,
+"shape": "ronde"
+},
+"6risk8aqq64mvaqbuat0": {
+"kids": false,
+"name": "Table 5",
+"num": 5,
+"o": 5,
+"seats": 7,
+"shape": "ronde"
+},
+"82ig62nrggd1uap8zzbq": {
+"kids": false,
+"name": "Table 2",
+"num": 2,
+"o": 2,
+"seats": 7,
+"shape": "ronde"
+},
+"ha9e10icxpy4sqhb4wwn": {
+"name": "Table d’honneur",
+"o": 0,
+"seats": 5,
+"shape": "honneur"
+},
+"nif2k5565djbla0evx6a": {
+"kids": true,
+"name": "Table 9",
+"num": 9,
+"o": 9,
+"seats": 8,
+"shape": "ronde"
+},
+"nycjyznk5fqz2io19t2k": {
+"kids": false,
+"name": "Table 3",
+"num": 3,
+"o": 3,
+"seats": 7,
+"shape": "ronde"
+},
+"qqmfmsl3mgyh4zlbavpn": {
+"kids": false,
+"name": "Table 6",
+"num": 6,
+"o": 6,
+"seats": 7,
+"shape": "ronde"
+},
+"w0fx456vdmn3adjetl2l": {
+"kids": false,
+"name": "Table 4",
+"num": 4,
+"o": 4,
+"seats": 7,
+"shape": "ronde"
 }
 }
 }
