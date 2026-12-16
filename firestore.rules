@@ -1,16 +1,12 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Liste des adresses autorisées à ouvrir le site, en minuscules.
+    // Adresses autorisées à ouvrir le site, en minuscules.
     function invite() {
       return request.auth != null
+        && request.auth.token.email_verified == true
         && request.auth.token.email.lower() in [
-          'adresse.cathy@gmail.com',
-          'adresse.baptiste@gmail.com',
-          'adresse.maman@gmail.com',
-          'adresse.tata@gmail.com',
-          'adresse.temoin1@gmail.com',
-          'adresse.temoin2@gmail.com'
+          'cathy.cherenti@icloud.com'
         ];
     }
     match /{document=**} {

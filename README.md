@@ -13,7 +13,7 @@ Le site est hébergé sur GitHub Pages. Les données (tâches, invités, budget,
 ## Mettre en place Firebase (une seule fois, environ 10 minutes)
 
 1. Allez sur https://console.firebase.google.com et cliquez sur **Créer un projet** (par exemple « mariage-cathy-baptiste »). Google Analytics n'est pas utile.
-2. **Authentication** › Commencer › onglet **Sign-in method** › activez **Google**.
+2. **Authentication** › Commencer › onglet **Sign-in method** › activez **Google** et **Adresse e-mail/Mot de passe** (pour les personnes sans compte Google).
 3. Toujours dans Authentication › onglet **Paramètres** › **Domaines autorisés** › ajoutez `VOTRE-NOM.github.io`.
 4. **Firestore Database** › Créer une base de données › emplacement **eur3 (Europe)** › mode production.
 5. Firestore › onglet **Règles** : collez le contenu de `firestore.rules`, remplacez les adresses d'exemple par les vraies (en minuscules), puis **Publier**.

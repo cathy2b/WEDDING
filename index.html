@@ -375,8 +375,31 @@ details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
         hide(); resolveReady();
       } catch (e) { ui('L’import a échoué.', [['Réessayer', importSeed]], e && e.message); }
     };
+    const mailForm = (create) => {
+      ui(create ? 'Créer votre accès avec votre adresse e-mail.' : 'Se connecter avec votre adresse e-mail.', [], '');
+      const f = document.createElement('form'); f.style.cssText = 'display:flex;flex-direction:column;gap:8px;margin-top:18px;text-align:left';
+      f.innerHTML = '<input class="in" type="email" name="e" required placeholder="Adresse e-mail" autocomplete="email"><input class="in" type="password" name="p" required minlength="6" placeholder="Mot de passe (6 caractères minimum)" autocomplete="' + (create ? 'new-password' : 'current-password') + '"><button class="btn">' + (create ? 'Créer mon accès' : 'Se connecter') + '</button>';
+      const alt = document.createElement('button'); alt.type = 'button'; alt.className = 'btn ghost sm'; alt.style.marginTop = '6px'; alt.textContent = create ? 'J\u2019ai déjà un accès' : 'Première fois ? Créer mon accès'; alt.onclick = () => mailForm(!create);
+      const back = document.createElement('button'); back.type = 'button'; back.className = 'btn ghost sm'; back.style.marginTop = '6px'; back.textContent = 'Retour'; back.onclick = home;
+      f.onsubmit = async (ev) => {
+        ev.preventDefault(); const e = f.e.value.trim().toLowerCase(), p = f.p.value;
+        try {
+          if (create) { const r = await auth.createUserWithEmailAndPassword(e, p); await r.user.sendEmailVerification(); }
+          else await auth.signInWithEmailAndPassword(e, p);
+        } catch (err) {
+          const m = { 'auth/email-already-in-use': 'Un accès existe déjà pour cette adresse : connectez-vous.', 'auth/wrong-password': 'Mot de passe incorrect.', 'auth/invalid-credential': 'Adresse ou mot de passe incorrect.', 'auth/user-not-found': 'Aucun accès pour cette adresse : créez-le d\u2019abord.', 'auth/weak-password': 'Mot de passe trop court (6 caractères minimum).' }[err && err.code];
+          $('#lgNote').textContent = m || (err && err.message) || 'Erreur';
+        }
+      };
+      $('#lgBtns').append(f, alt, back);
+    };
+    const home = () => ui('Espace privé de la famille et des témoins.', [['Se connecter avec Google', signIn], ['Avec une adresse e-mail', () => mailForm(false), true]], 'Seules les adresses invitées par Cathy peuvent entrer.');
     auth.onAuthStateChanged(async (u) => {
-      if (!u) { ui('Espace privé de la famille et des témoins.', [['Se connecter avec Google', signIn]], 'Seules les adresses invitées par Cathy peuvent entrer.'); return; }
+      if (!u) { home(); return; }
+      if (!u.emailVerified) {
+        ui('Un e-mail de confirmation a été envoyé à ' + (u.email || '') + '.', [['J\u2019ai cliqué sur le lien', () => u.reload().then(() => location.reload())], ['Renvoyer l\u2019e-mail', () => u.sendEmailVerification().then(() => { $('#lgNote').textContent = 'E-mail renvoyé.'; }), true], ['Changer de compte', () => auth.signOut(), true]], 'Pensez à regarder dans les courriers indésirables.');
+        return;
+      }
       me = u;
       try {
         const c = await fs.doc('config/main').get();
