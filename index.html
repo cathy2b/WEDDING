@@ -68,7 +68,7 @@ html{scroll-padding-top:110px}
 </style>
 <header class="top"><div class="top-in">
 <a class="brand" href="#accueil">Cathy &amp; Baptiste</a>
-<nav class="nav" id="nav" aria-label="Sections"><a href="#accueil">Accueil</a><a href="#planning">Rétroplanning</a><a href="#budget">Budget</a><a href="#invites">Invités</a><a href="#tables">Plan de table</a><a href="#lieux">Lieux</a><a href="#comparatifs">Comparatifs</a><a href="#prestataires">Prestataires</a><a href="#theme">Thème</a></nav>
+<nav class="nav" id="nav" aria-label="Sections"><a href="#accueil">Accueil</a><a href="#planning">Rétroplanning</a><a href="#reunions">Réunions</a><a href="#budget">Budget</a><a href="#invites">Invités</a><a href="#tables">Plan de table</a><a href="#lieux">Lieux</a><a href="#comparatifs">Comparatifs</a><a href="#prestataires">Prestataires</a><a href="#theme">Thème</a></nav>
 <div class="sync" id="sync" data-s="wait"><i></i><span id="syncTxt">Connexion…</span></div>
 </div></header>
 
@@ -424,7 +424,7 @@ const eur = (n) => new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).
 const num = (v) => { const n = parseFloat(String(v ?? '').replace(',', '.').replace(/\s/g, '')); return isNaN(n) ? 0 : n; };
 const f1 = (n) => n.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const COLS = ['tasks', 'budget', 'bitems', 'guests', 'tables', 'vendors', 'venues', 'stands', 'moods', 'ecats', 'cands', 'ideas', 'conflicts'];
+const COLS = ['tasks', 'budget', 'bitems', 'guests', 'tables', 'vendors', 'venues', 'stands', 'moods', 'ecats', 'cands', 'ideas', 'conflicts', 'meetings'];
 const S = { config: {} }; COLS.forEach((c) => { S[c] = []; });
 const assetURL = (id) => (window.ASSET_URL ? window.ASSET_URL(id) : '/_blob/' + encodeURIComponent(id));
 addEventListener('assets-updated', () => schedule());
@@ -434,6 +434,7 @@ function writeNames() {
   for (const el of document.querySelectorAll('.soc-names,.swash')) { el.classList.remove('writing'); void el.getBoundingClientRect(); el.classList.add('writing'); }
 }
 let db = null, assets = null, downloads = null, user = null, me = 'moi', readOnly = false, pending = false, route = 'accueil';
+let meetGrp = 'tous', meetPast = false, meetSeeding = false, nameRefresh = 0;
 let phaseSel = -1, taskFilter = 'all', gFilter = 'tous', gMoment = '', gSearch = '', catSel = '', placing = '', selVenue = '', pick = '', ideaArea = '';
 const openSet = new Set(), names = {};
 const MO = ['Mairie', 'Église', 'Vin d’honneur', 'Dîner', 'Brunch'];
@@ -801,6 +802,65 @@ V.theme = () => {
 
 /* ---------- rendu ---------- */
 let counted = false;
+
+/* ---------- réunions ---------- */
+const MEET_SEED = {"ma01": {"g": "maman", "mo": "2027-01", "th": "Vision princière Bridgerton, budget global, qui participe à quoi", "dec": "Enveloppe totale, nombre d'invités visé", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2027011}, "ma02": {"g": "maman", "mo": "2027-02", "th": "Liste d'invités côté familles, démarches mairie et paroisse", "dec": "Liste A et liste B, date bloquée à Talasani et à la citadelle", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2027021}, "ma03": {"g": "maman", "mo": "2027-03", "th": "Présélection des lieux de réception, planning des visites", "dec": "4 à 5 lieux à visiter", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2027031}, "ma04": {"g": "maman", "mo": "2027-04", "th": "Premières visites, notes dans les comparatifs du site", "dec": "Lieux écartés", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2027041}, "ma05": {"g": "maman", "mo": "2027-05", "th": "Suite des visites, traiteur imposé ou libre selon les lieux", "dec": "Les 2 lieux finalistes", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2027051}, "ma06": {"g": "maman", "mo": "2027-06", "th": "Revoir les finalistes fin juin, comparer les devis", "dec": "Choix du lieu", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2027061}, "ma07": {"g": "maman", "mo": "2027-07", "th": "Contrat du lieu, conditions d'annulation", "dec": "Signature et acompte", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2027071}, "ma08": {"g": "maman", "mo": "2027-08", "th": "Budget revu après le lieu", "dec": "Montant restant par poste", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2027081}, "ma09": {"g": "maman", "mo": "2027-09", "th": "Traiteurs, idées de menu corse", "dec": "Traiteurs à faire déguster", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2027091}, "ma10": {"g": "maman", "mo": "2027-10", "th": "Dégustations", "dec": "Choix du traiteur", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2027101}, "ma11": {"g": "maman", "mo": "2027-11", "th": "Photographes et vidéastes, styles d'images", "dec": "Choix du photographe", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2027111}, "ma12": {"g": "maman", "mo": "2027-12", "th": "Bilan de l'année, hébergement des invités", "dec": "Hôtels où bloquer des chambres", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2027121}, "ma13": {"g": "maman", "mo": "2028-01", "th": "Musique : quatuor à l'église et au vin d'honneur, DJ le soir", "dec": "Musiciens retenus", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2028011}, "ma14": {"g": "maman", "mo": "2028-02", "th": "Stands du vin d'honneur à Talasani, mobilier à louer", "dec": "Liste des stands", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2028021}, "ma15": {"g": "maman", "mo": "2028-03", "th": "Calèche, navettes citadelle, Talasani et lieu de réception", "dec": "Transports réservés", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2028031}, "ma16": {"g": "maman", "mo": "2028-04", "th": "Save the date façon gazette, préparation du voyage en Toscane", "dec": "Maquette, liste d'envoi, rendez-vous en boutique", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2028041}, "ma17": {"g": "maman", "mo": "2028-05", "th": "Voyage robe autour de Livourne, premiers essayages", "dec": "Boutiques retenues", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2028051}, "ma18": {"g": "maman", "mo": "2028-06", "th": "Envoi des save the date, essayages", "dec": "Styles de robe gardés", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2028061}, "ma19": {"g": "maman", "mo": "2028-07", "th": "Fleuriste, essayages", "dec": "Fleuriste, 2 ou 3 robes finalistes", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2028071}, "ma20": {"g": "maman", "mo": "2028-08", "th": "Coiffure, maquillage, tenues du cortège", "dec": "Coiffeuse et maquilleuse", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2028081}, "ma21": {"g": "maman", "mo": "2028-09", "th": "Dernier essayage avant commande", "dec": "Robe commandée (au plus tard en octobre)", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2028091}, "ma22": {"g": "maman", "mo": "2028-10", "th": "Préparation religieuse, décor de l'église, livret de messe", "dec": "Décor et lectures", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2028101}, "ma23": {"g": "maman", "mo": "2028-11", "th": "Faire-part avec sceau de cire", "dec": "Maquette des faire-part", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2028111}, "ma24": {"g": "maman", "mo": "2028-12", "th": "Bilan de l'année, alliances, costume de Baptiste", "dec": "Budget de fin de parcours", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2028121}, "ma25": {"g": "maman", "mo": "2029-01", "th": "Envoi des faire-part", "dec": "Liste définitive envoyée", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2029011}, "ma26": {"g": "maman", "mo": "2029-02", "th": "Décor détaillé du lieu et du vin d'honneur, signalétique", "dec": "Commandes de décor", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2029021}, "ma27": {"g": "maman", "mo": "2029-03", "th": "Dossier de mairie, menu final, animations", "dec": "Menu et déroulé des animations", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2029031}, "ma28": {"g": "maman", "mo": "2029-04", "th": "Réponses des invités, relances, retouches, essai coiffure", "dec": "Nombre final d'invités", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2029041}, "ma29": {"g": "maman", "mo": "2029-05", "th": "Plan de table, horaires de la journée, soldes à payer", "dec": "Plan de table final", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2029051}, "ma30": {"g": "maman", "mo": "2029-06", "th": "Dernière vérification, qui fait quoi le jour J", "dec": "Feu vert", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2029061}, "te01": {"g": "temoins", "mo": "2027-03", "th": "Lancement : vision princière Bridgerton, accès au site, rôle de chacun", "dec": "Répartition des rôles, moyen d'échanger entre réunions", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2027032}, "te02": {"g": "temoins", "mo": "2027-06", "th": "Retour sur les visites de lieux", "dec": "Avis sur le lieu finaliste", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2027062}, "te03": {"g": "temoins", "mo": "2027-09", "th": "Idées de stands pour le vin d'honneur", "dec": "4 à 6 stands, un témoin responsable par stand", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2027092}, "te04": {"g": "temoins", "mo": "2027-12", "th": "Bilan de l'année, prestataires signés, idées d'animations", "dec": "Animations à creuser", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2027122}, "te05": {"g": "temoins", "mo": "2028-03", "th": "Tenues des témoins dans la palette lilas et ivoire, gazette", "dec": "Code couleur et style des tenues", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2028032}, "te06": {"g": "temoins", "mo": "2028-06", "th": "Save the date envoyés, dates de l'enterrement de vie de jeune fille", "dec": "Week-end à bloquer", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2028062}, "te07": {"g": "temoins", "mo": "2028-09", "th": "Rôles du jour J : préparatifs, cortège, alliances", "dec": "Qui fait quoi pendant la cérémonie", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2028092}, "te08": {"g": "temoins", "mo": "2028-12", "th": "Faire-part, budget du cadeau commun", "dec": "Montant et cagnotte", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2028122}, "te09": {"g": "temoins", "mo": "2029-03", "th": "Déroulé du jour J, navettes, matériel des stands", "dec": "Planning heure par heure", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2029032}, "te10": {"g": "temoins", "mo": "2029-05", "th": "Répétition, trousse de secours, contacts des prestataires", "dec": "Fiche mission de chaque témoin", "date": "", "heure": "", "lieu": "", "cr": "", "o": 2029052}};
+const MGRP = { maman: 'Avec maman', temoins: 'Avec les témoins' };
+const moisLbl = (mo) => { const [y, m] = String(mo || '').split('-').map(Number); if (!y || !m) return 'Date à fixer'; const t = new Date(y, m - 1, 1).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }); return t.charAt(0).toUpperCase() + t.slice(1); };
+const meetEnd = (x) => { if (x.date) return new Date(x.date + 'T23:59:00'); const [y, m] = String(x.mo || '').split('-').map(Number); return y && m ? new Date(y, m, 0, 23, 59) : new Date(8.64e15); };
+const meetWhen = (x) => x.date ? new Date(x.date + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + (x.heure ? ' à ' + x.heure.replace(':', ' h ') : '') : moisLbl(x.mo) + ' · jour à fixer';
+const meetSort = (a, b) => meetEnd(a) - meetEnd(b) || (a.o || 0) - (b.o || 0);
+async function maybeSeedMeetings(snap) {
+  if (meetSeeding || readOnly || !db || snap.metadata.fromCache || snap.docs.length) return;
+  meetSeeding = true;
+  try { for (const id of Object.keys(MEET_SEED)) await db.doc('meetings/' + id).set(MEET_SEED[id]); } catch (e) { fail(e); }
+}
+const rsvpOf = (x) => Object.entries(x.rsvp || {}).filter(([, r]) => r && r.st);
+const agendaOf = (x) => Object.entries(x.agenda || {}).filter(([, a]) => a && a.t).sort((a, b) => (a[1].at || 0) - (b[1].at || 0));
+function meetCard(x, open) {
+  const rs = rsvpOf(x), mine = (x.rsvp && x.rsvp[me] && x.rsvp[me].st) || '';
+  const by = (st) => rs.filter(([, r]) => r.st === st).map(([u]) => who(u));
+  const yes = by('oui'), no = by('non'), maybe = by('peut-être');
+  const ag = agendaOf(x);
+  const btn = (v, l) => `<button type="button" class="chip" data-act="rsvp" data-id="${esc(x.id)}" data-v="${v}" aria-pressed="${mine === v}">${l}</button>`;
+  return `<details class="card meet" style="padding:0;margin-bottom:14px;border-left:4px solid ${x.g === 'maman' ? 'var(--wis)' : 'var(--gold)'}" data-k="m${esc(x.id)}" ${open ? 'open' : ''}>
+  <summary style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;cursor:pointer;flex-wrap:wrap"><span><b style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:500">${esc(meetWhen(x))}</b><br><span class="note">${esc(MGRP[x.g] || 'Réunion')} · ${esc(x.th)}</span></span><span class="note" style="text-align:right">${yes.length} présent${yes.length > 1 ? 's' : ''}${no.length ? ' · ' + no.length + ' absent' + (no.length > 1 ? 's' : '') : ''}${ag.length ? ' · ' + ag.length + ' sujet' + (ag.length > 1 ? 's' : '') + ' ajouté' + (ag.length > 1 ? 's' : '') : ''}${mine ? '' : '<br><span class="tag">votre réponse ?</span>'}</span></summary>
+  <div style="padding:4px 20px 20px">
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:end;margin-bottom:12px"><label class="note">Jour<input class="in" type="date" value="${esc(x.date)}" data-f="meetings:${esc(x.id)}:date"></label><label class="note">Heure<input class="in" type="time" value="${esc(x.heure)}" data-f="meetings:${esc(x.id)}:heure"></label><label class="note" style="grid-column:span 2">Lieu ou lien visio<input class="in" value="${esc(x.lieu)}" placeholder="Chez maman, en visio…" data-f="meetings:${esc(x.id)}:lieu"></label></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+      <label class="note">Thèmes abordés<textarea class="in" rows="2" style="min-height:64px;resize:vertical" data-f="meetings:${esc(x.id)}:th">${esc(x.th)}</textarea></label>
+      <label class="note">Décisions à prendre<textarea class="in" rows="2" style="min-height:64px;resize:vertical" data-f="meetings:${esc(x.id)}:dec">${esc(x.dec)}</textarea></label>
+    </div>
+    <h3 style="margin:16px 0 8px;font-size:20px">Serez-vous là ?</h3>
+    <div class="chips">${btn('oui', 'Je serai là')}${btn('peut-être', 'Peut-être')}${btn('non', 'Je ne peux pas')}</div>
+    <p class="note" style="margin:8px 0 0">${yes.length ? 'Présents : ' + yes.map(esc).join(', ') : 'Personne n’a encore confirmé.'}${maybe.length ? ' · Peut-être : ' + maybe.map(esc).join(', ') : ''}${no.length ? ' · Absents : ' + no.map(esc).join(', ') : ''}</p>
+    <h3 style="margin:18px 0 8px;font-size:20px">Ordre du jour</h3>
+    <ol style="margin:0 0 8px;padding-left:22px"><li>Ce qui a avancé depuis la dernière fois</li><li>${esc(x.th)}</li><li>Décisions : ${esc(x.dec)}</li><li>Budget : prévu, signé, payé</li>${ag.map(([k, a]) => `<li><span>${esc(a.t)}</span> <span class="note">· proposé par ${esc(who(a.by))}</span> <button type="button" class="x" style="width:30px;height:30px;vertical-align:middle" data-act="agdel" data-id="${esc(x.id)}" data-k="${esc(k)}" aria-label="Retirer ce sujet">×</button></li>`).join('')}<li>Prochaines actions : qui fait quoi, pour quand</li></ol>
+    <form class="row" data-form="agenda" data-id="${esc(x.id)}"><input class="in" name="t" placeholder="Ajouter un sujet à l’ordre du jour" aria-label="Nouveau sujet"><button class="btn sm">Ajouter</button></form>
+    <label class="note" style="display:block;margin-top:16px">Compte rendu (à remplir pendant ou après la réunion)<textarea class="in" rows="3" style="min-height:80px;resize:vertical" placeholder="Ce qui a été décidé, qui fait quoi…" data-f="meetings:${esc(x.id)}:cr">${esc(x.cr)}</textarea></label>
+    <button type="button" class="btn sm ghost" style="margin-top:12px;color:var(--rose)" data-act="delmeet" data-id="${esc(x.id)}">Supprimer cette réunion</button>
+  </div></details>`;
+}
+V.reunions = () => {
+  const now = new Date();
+  const ids = new Set([me]); S.meetings.forEach((x) => { rsvpOf(x).forEach(([u]) => ids.add(u)); agendaOf(x).forEach(([, a]) => ids.add(a.by)); });
+  if (Date.now() - nameRefresh > 5000) { nameRefresh = Date.now(); ids.forEach((i) => { if (names[i] === '') delete names[i]; }); }
+  loadNames([...ids]);
+  const all = S.meetings.filter((x) => meetGrp === 'tous' || x.g === meetGrp).sort(meetSort);
+  const up = all.filter((x) => meetEnd(x) >= now), past = all.filter((x) => meetEnd(x) < now).reverse();
+  const next = up[0];
+  const list = meetPast ? past : up.slice(1);
+  const myName = names[me] !== undefined ? names[me] : '';
+  const needName = db && me !== 'moi' && (!myName || myName.includes('@'));
+  return head('Les réunions', 'Le carnet des réunions', 'Une réunion par mois avec maman, une par trimestre avec les témoins. Répondez si vous serez là, et ajoutez vos sujets à l’ordre du jour : tout le monde les voit aussitôt.') + `
+  ${needName ? `<form class="card row" data-form="prenom" style="margin-bottom:16px"><span class="note" style="flex:1 1 220px">Comment doit-on vous appeler dans les réponses ?</span><input class="in" name="n" required placeholder="Votre prénom" aria-label="Votre prénom" style="flex:1 1 160px"><button class="btn sm">Enregistrer</button></form>` : ''}
+  <div class="row" style="justify-content:space-between;margin-bottom:14px"><div class="chips">${[['tous', 'Toutes'], ['maman', 'Avec maman'], ['temoins', 'Avec les témoins']].map(([k, l]) => `<button type="button" class="chip" data-act="mgrp" data-k="${k}" aria-pressed="${meetGrp === k}">${l}</button>`).join('')}</div><button type="button" class="chip" data-act="mpast" aria-pressed="${meetPast}">${meetPast ? 'Voir les réunions à venir' : 'Voir les réunions passées (' + past.length + ')'}</button></div>
+  ${!S.meetings.length ? '<p class="card note">Préparation du calendrier des réunions…</p>' : ''}
+  ${!meetPast && next ? `<p class="note" style="margin:0 0 6px;letter-spacing:.14em;font-variant-caps:all-small-caps;font-size:16px">Prochaine réunion</p>${meetCard(next, true)}${list.length ? '<p class="note" style="margin:22px 0 6px;letter-spacing:.14em;font-variant-caps:all-small-caps;font-size:16px">Ensuite</p>' : ''}` : ''}
+  ${list.map((x) => meetCard(x, openSet.has('m' + x.id))).join('')}
+  ${meetPast && !past.length ? '<p class="card note">Aucune réunion passée pour l’instant.</p>' : ''}
+  <form class="card" data-form="meet" style="margin-top:18px"><h2 style="font-size:24px">Ajouter une réunion</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));align-items:end"><select class="sel" name="g" aria-label="Avec qui"><option value="maman">Avec maman</option><option value="temoins">Avec les témoins</option></select><input class="in" type="date" name="date" required aria-label="Jour"><input class="in" name="th" required placeholder="Thème" aria-label="Thème" style="grid-column:span 2"><button class="btn">Ajouter</button></div></form>`;
+};
 function render() {
   $('#view').innerHTML = V[route]();
   $('#hero').hidden = route !== 'accueil';
@@ -855,6 +915,11 @@ const parseGPS = (s) => { const m = String(s || '').match(/(-?\d+(?:[.,]\d+)?)\s
 /* ---------- événements ---------- */
 const ACT = {
   del: (t) => del(t.dataset.c, t.dataset.id),
+  mgrp: (t) => { meetGrp = t.dataset.k; render(); },
+  mpast: () => { meetPast = !meetPast; render(); },
+  rsvp: (t) => { const x = S.meetings.find((m) => m.id === t.dataset.id); if (!x) return; const cur = x.rsvp && x.rsvp[me] && x.rsvp[me].st; const v = cur === t.dataset.v ? '' : t.dataset.v; const r = t.getBoundingClientRect(); openSet.add('m' + x.id); upd('meetings', x.id, { rsvp: { [me]: { st: v, at: Date.now() } } }); if (v === 'oui') { burst(r.left + r.width / 2, r.top); toast('Présence enregistrée'); } },
+  agdel: (t) => { const x = S.meetings.find((m) => m.id === t.dataset.id); if (!x) return; confirmDlg('Retirer ce sujet de l’ordre du jour ?', () => upd('meetings', x.id, { agenda: { [t.dataset.k]: null } })); },
+  delmeet: (t) => { const x = S.meetings.find((m) => m.id === t.dataset.id); if (!x) return; confirmDlg('Supprimer la réunion de ' + meetWhen(x) + ' ?', () => del('meetings', x.id)); },
   phase: (t) => { phaseSel = +t.dataset.p; render(); },
   tf: (t) => { taskFilter = t.dataset.k; render(); },
   gf: (t) => { gFilter = t.dataset.k; render(); },
@@ -941,6 +1006,9 @@ document.addEventListener('submit', async (e) => {
   if (k === 'cand' && s(fd.name) && catSel) { const id = await add('cands', { cat: catSel, name: s(fd.name), price: num(fd.price), where: '', when: '', note: '', ratings: {} }); if (id) { openSet.add('c' + id); render(); } }
   if (k === 'conflict' && fd.a && fd.b && fd.a !== fd.b) add('conflicts', { a: fd.a, b: fd.b });
   if (k === 'idea' && s(fd.t)) add('ideas', { area: f.dataset.area, t: s(fd.t), d: '', keep: true });
+  if (k === 'agenda' && s(fd.t)) { const key = 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); openSet.add('m' + f.dataset.id); upd('meetings', f.dataset.id, { agenda: { [key]: { t: s(fd.t), by: me, at: Date.now() } } }); toast('Sujet ajouté à l’ordre du jour'); }
+  if (k === 'meet' && s(fd.th) && fd.date) { const g = fd.g === 'temoins' ? 'temoins' : 'maman'; add('meetings', { g, mo: fd.date.slice(0, 7), date: fd.date, heure: '', lieu: '', th: s(fd.th), dec: '', cr: '' }); toast('Réunion ajoutée'); }
+  if (k === 'prenom' && s(fd.n) && db && me !== 'moi') { names[me] = s(fd.n); try { await db.doc('people/' + me).set({ name: s(fd.n) }); toast('Merci ' + s(fd.n) + ' !'); } catch (er) { fail(er); } render(); }
 });
 function bindView() {
   const gs = $('#gsearch');
@@ -1016,7 +1084,7 @@ applyCfg(); go();
   if (!db) { clearTimeout(timer); setSync('local', 'Mode aperçu'); showBanner(); render(); return; }
   const seen = new Set();
   const ok = (k, snap) => { if (!snap.metadata.fromCache) { seen.add(k); if (seen.size === COLS.length + 1 && $('#sync').dataset.s !== 'ok') { clearTimeout(timer); setSync('ok', 'Enregistré pour tous'); counted = false; } } };
-  for (const c of COLS) db.collection(c).onSnapshot((snap) => { S[c] = snap.docs.map((d) => ({ ...d.data(), id: d.id })).sort((a, b) => (a.o || 0) - (b.o || 0)); ok(c, snap); schedule(); }, () => { clearTimeout(timer); setSync('wait', 'Connexion perdue'); });
+  for (const c of COLS) db.collection(c).onSnapshot((snap) => { S[c] = snap.docs.map((d) => ({ ...d.data(), id: d.id })).sort((a, b) => (a.o || 0) - (b.o || 0)); ok(c, snap); if (c === 'meetings') maybeSeedMeetings(snap); schedule(); }, () => { clearTimeout(timer); setSync('wait', 'Connexion perdue'); });
   db.doc('config/main').onSnapshot((snap) => { if (snap.exists) S.config = { ...snap.data() }; ok('config', snap); applyCfg(); schedule(); }, () => {});
   showBanner();
 })();
