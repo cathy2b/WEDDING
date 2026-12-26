@@ -127,7 +127,7 @@ html{scroll-padding-top:110px}
 <h1 class="soc-title">Le mariage de la saison</h1>
 <p class="soc-names">Cathy <span>&amp;</span> Baptiste</p>
 <svg class="swash" viewBox="0 0 400 24" aria-hidden="true"><path d="M20 14 C80 2 150 26 210 13 S320 3 380 13" fill="none" stroke="#C2A06A" stroke-width="1.4" stroke-linecap="round"/></svg>
-<p class="soc-it">s'uniront à l'été deux mille vingt-huit</p>
+<p class="soc-it" id="socDate">s'uniront le samedi trente juin deux mille vingt-neuf</p>
 <p class="soc-place">Mairie de Talasani · Église de la citadelle de Bastia<br>Vin d'honneur à Talasani, face à la mer</p>
 <svg class="flo" viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="#C2A06A" stroke-width="1.2" stroke-linecap="round"><path d="M4 12 H86"/><path d="M236 12 H154"/><path d="M86 12 C96 12 100 4 108 6 C114 8 112 16 106 14"/><path d="M154 12 C144 12 140 4 132 6 C126 8 128 16 134 14"/><path d="M110 12 C114 18 126 18 130 12 C126 6 114 6 110 12 Z" fill="#C2A06A"/></g></svg>
 <div class="cd"><b id="cdD">–</b><span>jours</span><i>◆</i><b id="cdH">–</b><span>heures</span><i>◆</i><b id="cdM">–</b><span>minutes</span></div>
@@ -439,14 +439,21 @@ const openSet = new Set(), names = {};
 const MO = ['Mairie', 'Église', 'Vin d’honneur', 'Dîner', 'Brunch'];
 const MOS = ['M', 'É', 'V', 'D', 'B'];
 const PH = [
-  { n: 'Les fondations', d: 'Déc. 2026 – fév. 2027', s: [2026, 12, 1] },
-  { n: 'Les piliers', d: 'Mars – mai 2027', s: [2027, 3, 1] },
-  { n: 'Le repérage', d: 'Juin – sept. 2027', s: [2027, 6, 1] },
-  { n: 'L’annonce', d: 'Oct. – déc. 2027', s: [2027, 10, 1] },
-  { n: 'Les détails', d: 'Janv. – mars 2028', s: [2028, 1, 1] },
-  { n: 'La dernière ligne', d: 'Avril – mai 2028', s: [2028, 4, 1] },
-  { n: 'Le grand jour', d: 'Juin – juil. 2028', s: [2028, 6, 1] }
+  { n: 'Les fondations', d: 'Janv. – sept. 2027', s: [2026, 12, 1] },
+  { n: 'Les piliers', d: 'Oct. 2027 – mars 2028', s: [2027, 10, 1] },
+  { n: 'Le repérage', d: 'Avril – mai 2028', s: [2028, 4, 1] },
+  { n: 'L’annonce', d: 'Juin – oct. 2028', s: [2028, 6, 1] },
+  { n: 'Les détails', d: 'Nov. 2028 – fév. 2029', s: [2028, 11, 1] },
+  { n: 'La dernière ligne', d: 'Mars – mai 2029', s: [2029, 3, 1] },
+  { n: 'Le grand jour', d: 'Juin 2029', s: [2029, 6, 1] }
 ];
+const DATE_MARIAGE = '2029-06-30';
+const UNITES = ['', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'dix-sept', 'dix-huit', 'dix-neuf'];
+const DIZ = ['', '', 'vingt', 'trente'];
+const enMots = (n) => n < 20 ? UNITES.at(n) : DIZ.at(Math.floor(n / 10)) + (n % 10 === 1 ? ' et un' : n % 10 ? '-' + UNITES.at(n % 10) : '');
+const dateISO = () => S.config.date || DATE_MARIAGE;
+const dateMots = () => { const [y, m, d] = dateISO().split('-').map(Number); const jour = new Date(y, m - 1, d).toLocaleDateString('fr-FR', { weekday: 'long' }); const mois = new Date(y, m - 1, 1).toLocaleDateString('fr-FR', { month: 'long' }); return `${jour} ${d === 1 ? 'premier' : enMots(d)} ${mois} deux mille ${enMots(y - 2000)}`; };
+const dateCourte = () => { const [y, m, d] = dateISO().split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); };
 const curPhase = () => { const t = new Date(); let c = 0; PH.forEach((p, i) => { if (t >= new Date(p.s[0], p.s[1] - 1, p.s[2])) c = i; }); return c; };
 const CORSE = 'M54.5 368.7L56.6 364.0L54.5 362.0L50.2 360.6L48.1 358.6L49.1 355.2L52.4 354.5L60.9 354.5L63.0 353.2L65.2 351.8L67.3 350.5L80.1 347.8L83.3 345.7L86.5 343.7L88.6 343.0L89.7 343.0L90.8 343.0L90.8 339.7L86.5 336.3L85.4 335.6L74.8 330.2L73.7 328.9L73.7 326.2L71.6 324.1L67.3 328.2L66.2 327.5L65.2 326.2L64.1 323.5L66.2 322.1L74.8 316.7L68.4 311.3L62.0 311.3L50.2 316.7L52.4 313.3L50.2 309.9L49.1 305.9L49.1 301.2L50.2 297.1L52.4 299.1L55.6 299.1L58.8 297.8L60.9 295.1L64.1 297.1L65.2 295.1L65.2 291.7L66.2 289.0L68.4 287.0L68.4 285.6L70.5 284.3L80.1 282.9L82.2 280.2L82.2 276.2L82.2 271.4L85.4 266.0L87.6 263.3L85.4 261.3L82.2 261.3L81.2 260.0L82.2 257.9L84.4 247.8L88.6 243.8L92.9 241.0L99.3 239.7L97.2 235.6L99.3 226.9L97.2 223.5L97.2 220.1L99.3 221.5L100.4 221.5L100.4 222.1L101.5 225.5L105.7 222.8L108.9 224.2L112.1 227.5L115.3 228.9L119.6 226.9L123.9 223.5L126.0 218.1L127.1 212.0L124.9 209.3L136.7 208.6L155.9 199.2L189.0 191.7L197.5 187.0L198.6 179.6L214.6 161.3L217.8 159.3L225.3 158.0L231.7 158.0L234.9 158.6L238.1 158.6L253.1 162.7L259.5 166.8L261.6 168.8L263.7 170.8L264.8 174.2L268.0 182.3L270.1 182.3L280.8 164.1L285.1 152.6L281.9 143.8L284.0 135.7L283.0 128.9L278.7 122.2L273.3 116.1L281.9 105.3L281.9 101.9L279.8 97.9L279.8 94.5L280.8 90.4L283.0 87.7L290.4 80.3L289.4 78.3L288.3 77.6L289.4 75.6L290.4 72.2L287.2 68.8L285.1 62.7L284.0 56.0L286.2 50.6L290.4 47.2L303.2 47.2L308.6 45.2L311.8 50.6L315.0 52.6L320.3 56.0L320.3 58.7L318.2 62.1L318.2 66.8L319.3 70.8L322.5 74.9L321.4 82.3L326.7 118.8L326.7 131.0L317.1 168.8L317.1 173.5L316.1 178.9L317.1 190.4L316.1 191.7L315.0 192.4L315.0 193.8L313.9 195.8L315.0 197.1L316.1 197.8L318.2 198.5L319.3 201.9L320.3 203.9L320.3 205.9L318.2 209.3L321.4 211.3L321.4 214.0L322.5 217.4L324.6 220.1L326.7 222.1L335.3 225.5L334.2 220.1L333.1 217.4L327.8 207.3L337.4 219.4L339.5 226.9L340.6 234.3L340.6 257.3L341.7 269.4L344.9 278.2L342.7 282.9L341.7 289.0L340.6 295.1L340.6 302.5L342.7 310.6L348.1 326.2L349.1 334.3L347.0 384.2L349.1 393.7L348.1 396.4L348.1 403.8L347.0 406.5L344.9 410.6L337.4 418.0L334.2 423.4L328.9 432.9L308.6 462.6L304.3 467.3L302.2 470.7L302.2 484.9L300.0 512.6L302.2 540.3L302.2 569.3L301.1 571.3L299.0 572.7L295.8 574.7L293.6 578.8L291.5 582.1L295.8 582.1L294.7 589.6L293.6 593.6L290.4 595.7L288.3 595.7L285.1 595.7L285.1 598.4L286.2 604.4L281.9 602.4L277.6 601.1L273.3 601.1L270.1 601.7L270.1 605.1L266.9 609.2L265.9 612.5L270.1 615.2L279.8 611.2L285.1 610.5L288.3 613.9L287.2 619.3L284.0 624.0L279.8 627.4L274.4 628.7L272.3 630.8L270.1 634.8L266.9 638.9L261.6 639.6L262.7 642.3L262.7 645.0L262.7 648.3L261.6 651.0L264.8 652.4L265.9 655.1L264.8 659.1L261.6 661.8L263.7 664.5L258.4 666.6L250.9 672.0L245.6 672.7L245.6 675.4L248.8 678.1L249.9 680.8L248.8 684.1L245.6 686.8L245.6 688.9L248.8 687.5L254.1 682.8L257.3 680.8L256.3 686.8L254.1 693.6L250.9 699.7L248.8 703.0L244.5 705.7L240.2 704.4L232.8 697.6L228.5 695.6L218.9 694.3L211.4 690.9L214.6 680.1L216.8 678.7L218.9 678.1L214.6 674.0L207.2 670.6L202.9 667.2L207.2 661.8L207.2 659.1L202.9 660.5L194.3 667.2L192.2 664.5L193.3 663.9L193.3 663.2L194.3 663.2L194.3 661.8L191.1 662.5L190.1 663.2L189.0 664.5L186.9 661.8L183.7 658.5L176.2 656.4L168.7 655.1L164.4 656.4L161.2 653.7L158.0 651.0L155.9 649.0L148.4 647.7L147.4 646.3L147.4 644.3L145.2 642.9L143.1 641.6L141.0 641.6L137.8 641.6L135.6 639.6L139.9 636.9L139.9 634.2L135.6 632.8L133.5 631.4L131.4 632.1L127.1 630.8L122.8 629.4L121.7 627.4L122.8 620.0L121.7 617.3L117.5 615.2L119.6 609.8L121.7 601.7L123.9 596.3L129.2 599.0L145.2 591.6L147.4 588.9L149.5 583.5L152.7 580.8L157.0 578.8L160.2 574.0L152.7 574.0L134.6 568.6L127.1 568.0L120.7 567.3L116.4 563.2L119.6 555.1L112.1 555.1L99.3 559.9L92.9 560.5L94.0 558.5L95.1 555.1L90.8 555.1L87.6 554.4L84.4 553.1L81.2 551.7L84.4 549.7L92.9 549.0L97.2 546.3L99.3 543.0L100.4 538.9L100.4 535.5L97.2 533.5L97.2 530.1L103.6 530.1L110.0 528.1L119.6 522.0L117.5 518.7L115.3 516.0L112.1 514.6L108.9 513.9L118.5 510.5L121.7 508.5L120.7 507.2L119.6 504.5L118.5 502.4L117.5 503.1L120.7 497.0L121.7 497.0L121.7 495.0L124.9 491.6L124.9 488.9L121.7 486.2L119.6 482.9L118.5 480.2L116.4 478.8L113.2 478.1L106.8 478.8L97.2 484.2L90.8 486.2L79.0 487.6L73.7 488.3L68.4 491.6L66.2 486.2L70.5 479.5L68.4 474.1L60.9 464.6L74.8 463.3L81.2 460.6L84.4 453.1L81.2 451.1L83.3 446.4L89.7 441.7L96.1 439.6L97.2 439.0L105.7 434.2L106.8 434.2L107.9 429.5L105.7 426.8L101.5 423.4L96.1 411.9L94.0 408.6L90.8 407.2L82.2 409.9L81.2 408.6L79.0 403.2L73.7 399.8L66.2 398.4L60.9 398.4L62.0 395.0L63.0 393.7L60.9 391.7L57.7 390.3L55.6 390.3L52.4 390.3L55.6 389.6L57.7 388.3L63.0 384.9L63.0 382.2L54.5 382.2L54.5 379.5L57.7 378.2L58.8 374.1L57.7 370.1L54.5 368.7Z';
 const KC = Math.cos(42.15 * Math.PI / 180);
@@ -692,7 +699,7 @@ async function makePDF() {
   const gold = [194, 160, 106], plum = [91, 79, 115];
   const frame = () => { doc.setDrawColor(...gold); doc.setLineWidth(0.6); doc.rect(8, 8, 281, 194); doc.setLineWidth(0.2); doc.rect(10, 10, 277, 190); };
   frame(); doc.setFont('times', 'italic'); doc.setFontSize(26); doc.setTextColor(...plum); doc.text('Plan de table', 148.5, 24, { align: 'center' });
-  doc.setFont('times', 'normal'); doc.setFontSize(11); doc.setTextColor(120, 110, 128); doc.text(T('Cathy & Baptiste  -  ete 2028'), 148.5, 31, { align: 'center' });
+  doc.setFont('times', 'normal'); doc.setFontSize(11); doc.setTextColor(120, 110, 128); doc.text(T('Cathy & Baptiste  -  ' + dateCourte()), 148.5, 31, { align: 'center' });
   if (honor) { doc.setDrawColor(...gold); doc.setFillColor(255, 253, 248); doc.rect(98.5, 38, 100, 12, 'FD'); doc.setTextColor(...plum); doc.setFontSize(11); doc.text(T("Table d'honneur"), 148.5, 46, { align: 'center' }); }
   const n = rounds.length, cols = Math.max(1, Math.min(6, Math.ceil(Math.sqrt(n * 1.8)))), rows = Math.ceil(n / cols);
   const cw = 261 / cols, rh = Math.min(48, 140 / Math.max(1, rows));
@@ -781,7 +788,7 @@ V.theme = () => {
   const shown = AREAS.filter((a) => !area || a === area);
   return head('Le thème', 'Corse & Régence', 'L’élégance d’un bal d’autrefois (tons poudrés, dorures, glycine, quatuor à cordes) et l’âme de la Corse dans l’assiette, les fleurs du maquis et les paysages. Gardez les idées qui vous plaisent d’un cœur.') + `
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:center;margin-bottom:18px">
-    <div class="card" style="text-align:center"><div style="width:140px;margin:0 auto">${CAMEO}</div><p style="font-family:'Pinyon Script',cursive;font-size:52px;line-height:1.1;margin:6px 0 0;color:#8A6B43">Cathy <span style="font-size:.6em;color:var(--wis)">&amp;</span> Baptiste</p><p class="note" style="margin:4px 0 0;letter-spacing:.14em;font-variant-caps:all-small-caps;font-size:16px">Talasani · Bastia · été 2028</p></div>
+    <div class="card" style="text-align:center"><div style="width:140px;margin:0 auto">${CAMEO}</div><p style="font-family:'Pinyon Script',cursive;font-size:52px;line-height:1.1;margin:6px 0 0;color:#8A6B43">Cathy <span style="font-size:.6em;color:var(--wis)">&amp;</span> Baptiste</p><p class="note" style="margin:4px 0 0;letter-spacing:.14em;font-variant-caps:all-small-caps;font-size:16px">Talasani · Bastia · ${dateCourte()}</p></div>
     <div class="card"><h2>La palette</h2><div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">${[['#E7D3DC', 'Rose poudré'], ['#D8B6C8', 'Rose pastel'], ['#CDBFE0', 'Lilas clair'], ['#B3A7C7', 'Lavande douce'], ['#CFE6F2', 'Bleu ciel'], ['#AECDE6', 'Bleu pastel'], ['#C8E5D9', 'Vert d\u2019eau'], ['#B3D8C7', 'Vert menthe'], ['#E9F7F6', 'Eau douce'], ['#C9C7D6', 'Gris perle'], ['#F2E6EA', 'Perle rosée'], ['#C2A06A', 'Dorure']].map(([c, n]) => `<div><div style="height:56px;border-radius:12px;background:${c};border:1px solid var(--line)"></div><small class="note">${n}</small></div>`).join('')}</div><p class="note" style="margin:12px 0 0">Inspirée de vos épingles : papier crème, cadres dorés, médaillon de silhouettes, fleurs aquarelle. Pinyon Script pour vos prénoms, Cormorant et EB Garamond pour les textes.</p></div>
   </div>
   <div class="row" style="justify-content:space-between;margin-bottom:12px"><div class="chips"><button type="button" class="chip" data-act="area" data-k="" aria-pressed="${!area}">Tout</button>${AREAS.map((a) => `<button type="button" class="chip" data-act="area" data-k="${esc(a)}" aria-pressed="${area === a}">${esc(a)}</button>`).join('')}</div><span class="note">${kept} idée${kept > 1 ? 's' : ''} gardée${kept > 1 ? 's' : ''}</span></div>
@@ -840,7 +847,8 @@ function burst(x, y) {
 }
 function applyCfg() {
   const d = S.config.date;
-  $('#dateLbl').textContent = d ? new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : 'date provisoire : 24 juin 2028';
+  $('#dateLbl').textContent = d ? new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : 'samedi 30 juin 2029';
+  const sd = $('#socDate'); if (sd) sd.textContent = "s'uniront le " + dateMots();
 }
 const parseGPS = (s) => { const m = String(s || '').match(/(-?\d+(?:[.,]\d+)?)\s*[,; ]\s*(-?\d+(?:[.,]\d+)?)/); if (!m) return null; const la = num(m[1]), lo = num(m[2]); return la > 41 && la < 43.2 && lo > 8.3 && lo < 9.8 ? [la, lo] : null; };
 
@@ -871,7 +879,7 @@ const ACT = {
   selv: (t) => { if (placing) return; selVenue = t.dataset.id; if (route !== 'lieux') { location.hash = '#lieux'; return; } render(); const c = document.getElementById('v-' + selVenue); if (c) c.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); },
   delimg: async (t) => { const m = S.moods.find((x) => x.id === t.dataset.id); if (!m) return; del('moods', m.id); if (assets && m.asset) { try { await assets.delete(m.asset); } catch (e) {} } },
   zoom: (t) => { const d = $('#dlg'); d.innerHTML = `<img src="${esc(t.getAttribute('src'))}" alt="" style="max-width:100%;max-height:75vh;display:block;border-radius:12px"><form method="dialog" style="text-align:right;margin-top:12px"><button class="btn sm">Fermer</button></form>`; d.showModal(); },
-  editDate: () => { const d = $('#dlg'); d.innerHTML = `<form method="dialog" style="display:flex;flex-direction:column;gap:14px"><h2 style="font-size:30px">La date du mariage</h2><label for="dIn">Date choisie</label><input class="in" type="date" id="dIn" value="${esc(S.config.date || '2028-06-24')}"><div class="row" style="justify-content:flex-end"><button class="btn ghost sm" value="cancel">Annuler</button><button class="btn sm" value="ok">Enregistrer</button></div></form>`; d.returnValue = ''; d.showModal(); d.onclose = () => { if (d.returnValue === 'ok') { const v = $('#dIn').value; if (v) setCfg({ date: v }); } d.onclose = null; }; }
+  editDate: () => { const d = $('#dlg'); d.innerHTML = `<form method="dialog" style="display:flex;flex-direction:column;gap:14px"><h2 style="font-size:30px">La date du mariage</h2><label for="dIn">Date choisie</label><input class="in" type="date" id="dIn" value="${esc(S.config.date || DATE_MARIAGE)}"><div class="row" style="justify-content:flex-end"><button class="btn ghost sm" value="cancel">Annuler</button><button class="btn sm" value="ok">Enregistrer</button></div></form>`; d.returnValue = ''; d.showModal(); d.onclose = () => { if (d.returnValue === 'ok') { const v = $('#dIn').value; if (v) setCfg({ date: v }); } d.onclose = null; }; }
 };
 function confirmDlg(msg, yes) {
   const d = $('#dlg'); d.innerHTML = `<form method="dialog" style="display:flex;flex-direction:column;gap:16px"><p style="margin:0;font-size:17px"></p><div class="row" style="justify-content:flex-end"><button class="btn ghost sm" value="cancel">Annuler</button><button class="btn sm" value="ok" style="background:var(--rose)">Supprimer</button></div></form>`;
@@ -972,7 +980,7 @@ async function upload(files) {
   $('#mastL').textContent = 'N° I · ' + new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
   const pad = (n) => String(n).padStart(2, '0');
   const tick = () => {
-    const [y, m, dd] = (S.config.date || '2028-06-24').split('-').map(Number);
+    const [y, m, dd] = (S.config.date || DATE_MARIAGE).split('-').map(Number);
     const ms = Math.max(0, new Date(y, m - 1, dd, 15, 0, 0) - new Date());
     $('#cdD').textContent = Math.floor(ms / 864e5); $('#cdH').textContent = pad(Math.floor(ms % 864e5 / 36e5)); $('#cdM').textContent = pad(Math.floor(ms % 36e5 / 6e4));
   };
