@@ -9,6 +9,9 @@ Le site est hébergé sur GitHub Pages. Les données (tâches, invités, budget,
 - `firebase-config.js` : la configuration Firebase, à remplir une fois.
 - `firestore.rules` : les règles d'accès, avec la liste des adresses autorisées.
 - `data-depart.json` : les données déjà préparées, importées à la première connexion.
+- `img/` : les visuels créés pour le site (tables, clés, fleurs, bouquets, chats).
+- `book.bin` : le book en PDF, chiffré. Il s'ouvre dans l'onglet Réunions avec un code entré une seule fois et gardé dans la base privée.
+- `pdfjs/` : le lecteur de PDF (Mozilla, licence Apache 2.0).
 
 ## Mettre en place Firebase (une seule fois, environ 10 minutes)
 
