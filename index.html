@@ -290,6 +290,7 @@ details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 .cat>summary::-webkit-details-marker{display:none}
 .cat[open]>summary{border-bottom:1px solid var(--line)}
 .benv{text-align:center}.benv #benv{font-family:'Cormorant Garamond',serif;font-size:40px;min-height:64px;flex:0 1 250px!important;text-align:center;font-variant-numeric:lining-nums}
+.best{margin-top:18px;text-align:center}.bopt{display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;min-height:92px;padding:14px;border:1px solid var(--gold);background:none;cursor:pointer;border-radius:3px}.bopt b{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:500;line-height:1.1;color:var(--head);font-variant-numeric:lining-nums}.bopt[aria-pressed=true]{background:var(--soft);border-color:#8E7FA8;box-shadow:inset 0 0 0 1px #8E7FA8}.dot.inclus{background:#B3D8C7}
 .bbig{font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1.15;color:var(--head);margin:14px 0 0;font-variant-numeric:lining-nums}.bbig.neg{color:var(--rose)}
 .bbar{display:flex;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin-top:14px}.cat .bbar{margin-top:4px;border:0}
 .bbar i{display:block;height:100%;transition:width .6s ease}.bbar .paid{background:#8E7FA8}.bbar .sign{background:#C2A06A}.bbar .est{background:#CDBFE0}
@@ -650,13 +651,18 @@ V.planning = () => {
   ${groups.map((g) => `<section class="card" style="margin-bottom:16px;border-left:4px solid ${PCOL[g.i]}"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">${esc(g.p.n)}${g.i === cp ? ' <span class="tag">· en cours</span>' : ''}</h2><span class="note">${esc(g.p.d)} · ${prog[g.i].d}/${prog[g.i].n}</span></div>${g.t.map((t) => taskRow(t, true)).join('') || '<p class="note">Aucune tâche ici.</p>'}<form class="row" data-form="task" data-p="${g.i}" style="margin-top:10px"><input class="in" name="t" placeholder="Ajouter une tâche à cette étape" aria-label="Nouvelle tâche"><button class="btn sm">Ajouter</button></form></section>`).join('')}`;
 };
 /* ---------- budget ---------- */
-const REP = {"x01": 26, "x02": 2, "x03": 7, "x04": 10.5, "x05": 2.5, "x06": 1, "x09": 3.5, "x10": 3, "x11": 1.5, "x12": 4.5, "x13": 2.5, "x14": 0.5, "x15": 3, "x16": 1, "x17": 1, "x18": 0.5, "x19": 4.5, "x20": 1.5, "x21": 0.7, "x22": 1.3, "x23": 2, "x24": 3.5, "x25": 3, "x26": 0.3, "x27": 0.8, "x28": 0.4, "x29": 2, "x30": 0.5, "x31": 1.5, "x32": 1, "x33": 7};
-const REPC = {"b01": 35, "b02": 14.0, "b04": 8.0, "b05": 7.5, "b06": 5.5, "b07": 8.0, "b08": 8.5, "b09": 1.5, "b10": 2.5, "b11": 1.5, "b12": 8};
+/* estimatif de décembre 2026 : prix relevés en Corse pour 200 invités ; a = traiteur compris avec le lieu, b = traiteur à part */
+const EST = [{"i":"x01","c":"b01","n":"Menu du dîner","a":30000,"b":23000,"pp":1,"t":"Apéritif avec charcuterie, entrée et plat servis à table, buffet de desserts"},{"i":"x02","c":"b01","n":"Gâteau et desserts","a":0,"b":0,"t":"Compris dans le menu"},{"i":"x03","c":"b01","n":"Service et personnel","a":0,"b":0,"t":"Compris dans le menu"},{"i":"e13","c":"b01","n":"Repas des prestataires","a":320,"b":320},{"i":"x04","c":"b02","n":"Location du lieu","a":0,"b":5000},{"i":"e01","c":"b02","n":"Tables, chaises et nappes","a":0,"b":3000,"pp":1,"t":"25 tables, 200 chaises, 27 nappes en location"},{"i":"x06","c":"b02","n":"Ménage et assurance","a":0,"b":400},{"i":"x09","c":"b04","n":"Vins corses","a":0,"b":960,"pp":1,"t":"80 bouteilles"},{"i":"x10","c":"b04","n":"Champagne","a":980,"b":980,"pp":1,"t":"35 bouteilles, pour le dessert"},{"i":"x11","c":"b04","n":"Bar de la soirée, bières et softs","a":1000,"b":1000,"pp":1,"was":"Softs et eaux"},{"i":"x12","c":"b05","n":"Photographe","a":1800,"b":1800,"t":"Journée entière"},{"i":"x14","c":"b05","n":"Photobooth","a":450,"b":450},{"i":"e03","c":"b05","n":"Message vidéo pour les mariés","a":250,"b":250,"t":"60 € si vous utilisez votre tablette"},{"i":"x15","c":"b06","n":"DJ","a":1200,"b":1200,"t":"Pour la soirée","was":"Groupe ou DJ"},{"i":"e05","c":"b06","n":"Groupe de musique","a":1800,"b":1800,"t":"Pour l’apéritif et le dîner"},{"i":"e04","c":"b06","n":"Peintre de mariage","a":1900,"b":1900,"t":"Tableau en direct, voyage compris"},{"i":"x19","c":"b07","n":"Robe","a":2200,"b":2200},{"i":"e06","c":"b07","n":"Retouches de la robe","a":200,"b":200},{"i":"x21","c":"b07","n":"Chaussures de la mariée","a":150,"b":150,"was":"Chaussures et accessoires"},{"i":"e07","c":"b07","n":"Voile, bijoux et dessous","a":300,"b":300},{"i":"x22","c":"b07","n":"Maquilleuse","a":300,"b":300,"t":"Essai compris","was":"Coiffure et maquillage"},{"i":"e08","c":"b07","n":"Coiffure de la mariée","a":250,"b":250,"t":"Essai compris"},{"i":"x20","c":"b07","n":"Costume","a":700,"b":700},{"i":"x23","c":"b08","n":"Bouquet, boutonnières et fleurs de l’église","a":620,"b":620,"was":"Fleurs de l’église"},{"i":"x24","c":"b08","n":"Centres de table","a":650,"b":650,"t":"À faire vous-mêmes, 26 tables à 25 €"},{"i":"x25","c":"b08","n":"Bougies et lumières","a":250,"b":250},{"i":"e09","c":"b08","n":"Ombrelles","a":380,"b":380,"t":"1 lot de 50 à commander à l’automne 2028"},{"i":"e10","c":"b08","n":"Tongs","a":300,"b":300,"t":"100 paires, 5 lots de 20 à commander"},{"i":"e11","c":"b08","n":"Lunettes drôles et accessoires photo","a":430,"b":430,"t":"200 paires de lunettes et un lot d’accessoires"},{"i":"e12","c":"b08","n":"Paniers et panneaux","a":100,"b":100,"t":"À faire vous-mêmes"},{"i":"x26","c":"b09","n":"Save the date","a":50,"b":50},{"i":"x27","c":"b09","n":"Faire-part","a":200,"b":200,"t":"À imprimer"},{"i":"x28","c":"b09","n":"Menus et marque-places","a":150,"b":150,"t":"À imprimer vous-mêmes"},{"i":"x30","c":"b10","n":"Voiture des mariés","a":500,"b":500,"t":"Voiture ancienne avec chauffeur"},{"i":"x31","c":"b11","n":"Alliances","a":800,"b":800},{"i":"e14","c":"b12","n":"Offrande à l’église et petits frais","a":200,"b":200}];
+const trait = () => (S.config.trait === 'b' ? 'b' : 'a');
+const estOf = (e, v) => { const x = e[v] * (e.pp ? gMax() / 200 : 1); return x < 1000 ? Math.round(x / 10) * 10 : Math.round(x / 50) * 50; };
+const estSum = (v) => EST.reduce((x, e) => x + estOf(e, v), 0);
+const estRes = (v) => Math.round(estSum(v) * 0.1 / 10) * 10;
+const estCat = (cat, v) => EST.filter((e) => e.c === cat).reduce((x, e) => x + estOf(e, v), 0) + (cat === 'b12' ? estRes(v) : 0);
 const PAYEURS = ['Cathy et Baptiste', 'Parents de Cathy', 'Parents de Baptiste'];
-const BST = { vide: 'à chiffrer', estime: 'estimé', acompte: 'acompte versé', signe: 'signé', paye: 'payé' };
+const BST = { vide: 'à chiffrer', inclus: 'compris', estime: 'estimé', acompte: 'acompte versé', signe: 'signé', paye: 'payé' };
 const fr0 = (n) => new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 }).format(n);
 const amtOf = (b) => Math.max(num(b.eng) || num(b.plan), num(b.paid));
-const bState = (b) => { const e = num(b.eng), p = num(b.paid); return e && p >= e ? 'paye' : e ? 'signe' : p ? 'acompte' : num(b.plan) ? 'estime' : 'vide'; };
+const bState = (b) => { const e = num(b.eng), p = num(b.paid); return e && p >= e ? 'paye' : e ? 'signe' : p ? 'acompte' : num(b.plan) ? 'estime' : b.inc ? 'inclus' : 'vide'; };
 const isoToday = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const dLbl = (iso, y) => iso ? new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', ...(y === false ? {} : { year: 'numeric' }) }) : '';
 const r50 = (n) => Math.round(n / 50) * 50;
@@ -666,7 +672,7 @@ const bBar = (p, max, h) => `<div class="bbar" style="height:${h}px">${[['paid',
 function conseils(env, tot) {
   const out = [], L = S.bitems, nm = (b) => '« ' + b.name + ' »';
   const late = L.filter((b) => b.due && b.due < isoToday());
-  if (!env) out.push('Fixez d’abord l’enveloppe totale, imprévus compris. Toutes les autres décisions en dépendent.');
+  if (!env) out.push(tot ? 'Votre estimatif arrive à ' + eur(tot) + ', réserve comprise. Fixez maintenant votre enveloppe totale au-dessus.' : 'Fixez d’abord l’enveloppe totale, imprévus compris. Toutes les autres décisions en dépendent.');
   if (late.length) out.push('Paiement en retard ou à cocher : ' + late.map(nm).join(', ') + '.');
   const imp = L.filter((b) => /impr[ée]vu/i.test(b.name)).reduce((a, b) => a + amtOf(b), 0);
   if (env && tot > env) out.push('Le total dépasse l’enveloppe de ' + eur(tot - env) + '. ' + (imp >= tot - env ? 'Les imprévus (' + eur(imp) + ') peuvent l’absorber, mais essayez d’abord de réduire un autre poste.' : 'Trois leviers font vraiment baisser la note : le nombre d’invités, le menu et le lieu.'));
@@ -681,12 +687,12 @@ function conseils(env, tot) {
 V.budget = () => {
   const env = num(S.config.budget), all = bParts(S.bitems), tot = all.tot, rest = env - tot;
   const pers = sumN(S.guests.filter((g) => g.st !== 'décliné')), nb = pers >= 120 ? pers : gMax();
-  const cats = S.budget.map((c) => { const it = S.bitems.filter((b) => b.cat === c.id); return { c, it, p: bParts(it), rep: env && REPC[c.id] ? r50(env * REPC[c.id] / 100) : 0 }; });
+  const cats = S.budget.map((c) => { const it = S.bitems.filter((b) => b.cat === c.id); return { c, it, p: bParts(it), rep: estCat(c.id, trait()) }; });
   const orphan = S.bitems.filter((b) => !S.budget.some((c) => c.id === b.cat));
   const dues = S.bitems.filter((b) => b.due && dueAmt(b) > 0).sort((a, b) => (a.due < b.due ? -1 : 1));
-  const empty = S.bitems.filter((b) => REP[b.id] && bState(b) === 'vide').length, autos = S.bitems.filter((b) => b.auto && REP[b.id]).length;
+  const loaded = !!S.config.trait, stale = loaded && S.bitems.some((b) => { const e = EST.find((x) => x.i === b.id); return e && b.auto && !num(b.eng) && !num(b.paid) && num(b.plan) !== estOf(e, trait()); });
   const pay = {}; S.bitems.forEach((b) => { if (b.by && amtOf(b)) pay[b.by] = (pay[b.by] || 0) + amtOf(b); });
-  const row = (b) => { const st = bState(b), m = [BST[st]]; if (st === 'signe' || st === 'acompte') m.push('payé ' + eur(num(b.paid))); if (b.due) m.push('à payer le ' + dLbl(b.due, false)); if (b.by) m.push(b.by); return `<button type="button" class="bline" data-act="bedit" data-id="${esc(b.id)}"><i class="dot ${st}"></i><span>${esc(b.name)}<small>${esc(m.join(' · '))}</small></span><b>${st === 'vide' ? '–' : eur(amtOf(b))}</b></button>`; };
+  const row = (b) => { const st = bState(b), m = [BST[st]]; if (st === 'signe' || st === 'acompte') m.push('payé ' + eur(num(b.paid))); if (b.due) m.push('à payer le ' + dLbl(b.due, false)); if (b.by) m.push(b.by); return `<button type="button" class="bline" data-act="bedit" data-id="${esc(b.id)}"><i class="dot ${st}"></i><span>${esc(b.name)}<small>${esc(m.join(' · '))}</small></span><b>${st === 'vide' || st === 'inclus' ? '–' : eur(amtOf(b))}</b></button>`; };
   return head('Le budget', 'Chaque euro à sa place', 'Fixez l’enveloppe, ajoutez vos dépenses au fur et à mesure, touchez une ligne pour la modifier. Le reste se calcule tout seul.') + `
   <div class="card benv">
     <label class="note" for="benv">Notre enveloppe totale</label>
@@ -695,8 +701,9 @@ V.budget = () => {
     ${bBar(all, Math.max(env, tot), 18)}
     <div class="bleg"><span><i class="dot paye"></i>Payé<b>${eur(all.paid)}</b></span><span><i class="dot signe"></i>Signé, reste à payer<b>${eur(all.sign)}</b></span><span><i class="dot estime"></i>Estimé<b>${eur(all.est)}</b></span><span>Total prévu<b>${eur(tot)}</b></span></div>
     ${tot ? `<p class="note" style="margin:10px 0 0">Soit environ ${eur(Math.round(tot / nb))} par invité, pour ${nb} personnes.</p>` : ''}
-    <div class="row" style="justify-content:center;margin-top:18px"><button type="button" class="btn" data-act="badd">Ajouter une dépense</button>${env && empty ? '<button type="button" class="btn ghost" data-act="brep">Proposer une répartition</button>' : env && autos ? '<button type="button" class="btn ghost" data-act="brep">Recalculer la répartition</button>' : ''}</div>
+    <div class="row" style="justify-content:center;margin-top:18px"><button type="button" class="btn" data-act="badd">Ajouter une dépense</button>${stale ? '<button type="button" class="btn ghost" data-act="best" data-v="' + trait() + '">Recalculer pour ' + gMax() + ' invités</button>' : ''}</div>
   </div>
+  <div class="card best"><h2 style="font-size:24px">L’estimatif de votre wedding planner</h2><p class="note" style="margin:-8px 0 12px">${loaded ? 'Changez de formule pour comparer. Les montants que vous avez saisis vous-même ne bougent pas.' : 'Prix de décembre 2026, relevés en Corse quand c’était possible, pour ' + gMax() + ' invités, réserve de 10 % comprise. Touchez une formule pour remplir votre budget.'}</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px">${[['a', 'Traiteur compris avec le lieu'], ['b', 'Lieu loué, traiteur à part']].map(([v, n]) => `<button type="button" class="bopt" data-act="best" data-v="${v}" aria-pressed="${loaded && trait() === v}"><span>${n}</span><b>${eur(estSum(v) + estRes(v))}</b></button>`).join('')}</div></div>
   <div class="grid g2" style="margin:18px 0">
     <div class="card"><h2 style="font-size:24px">À payer bientôt</h2>${dues.length ? dues.slice(0, 6).map((b) => `<div class="pay ${b.due < isoToday() ? 'late' : ''}"><span><b>${esc(b.name)}</b><small>${b.due < isoToday() ? 'prévu le ' : 'le '}${dLbl(b.due)}${b.by ? ' · ' + esc(b.by) : ''}</small></span><strong>${eur(dueAmt(b))}</strong><button type="button" class="btn sm" data-act="bpay" data-id="${esc(b.id)}">C’est payé</button></div>`).join('') + (dues.length > 6 ? `<p class="note" style="margin:10px 0 0">et ${dues.length - 6} autre${dues.length > 7 ? 's' : ''} ensuite</p>` : '') : '<p class="note" style="margin:0">Aucune échéance notée. Dès qu’un devis est signé, touchez la dépense et indiquez la date et le montant du prochain paiement.</p>'}</div>
     <div class="card"><h2 style="font-size:24px">Les conseils de votre wedding planner</h2><ul class="cons">${conseils(env, tot).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
@@ -706,7 +713,7 @@ V.budget = () => {
   ${orphan.length ? `<div class="card" style="margin-bottom:14px"><h2 style="font-size:22px">Sans poste</h2>${orphan.map(row).join('')}</div>` : ''}
   <form class="row" data-form="bcat" style="margin:4px 0 22px"><input class="in" name="name" placeholder="Créer un nouveau poste" aria-label="Nouveau poste"><button class="btn sm ghost">Créer</button></form>
   <div class="card"><h2 style="font-size:24px">Qui paie quoi</h2>${Object.keys(pay).length ? Object.entries(pay).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="pay"><span><b>${esc(k)}</b></span><strong>${eur(v)}</strong></div>`).join('') + `<p class="note" style="margin:10px 0 0">Reste à attribuer : ${eur(Math.max(0, tot - Object.values(pay).reduce((a, v) => a + v, 0)))}</p>` : '<p class="note" style="margin:0">Touchez une dépense et remplissez « Qui paie ? » : le partage entre vous et les familles s’affichera ici.</p>'}</div>
-  <p class="note" style="margin:16px 4px 0">Les repères sont des ordres de grandeur pour un mariage de 200 invités sur une seule journée, avec un dîner servi à table. Vos devis les remplaceront peu à peu.</p>`;
+  <p class="note" style="margin:16px 4px 0">Les repères viennent de l’estimatif de décembre 2026, pour ${gMax()} invités. Vos devis les remplaceront peu à peu.</p>`;
 };
 function budgetDlg(id, cat) {
   const b = id ? S.bitems.find((x) => x.id === id) : null; if (id && !b) return;
@@ -732,17 +739,19 @@ function budgetDlg(id, cat) {
     render(); toast('Dépense enregistrée');
   };
 }
-function budgetRep() {
-  const env = num(S.config.budget); if (!env) return;
-  const list = S.bitems.filter((b) => REP[b.id] && (bState(b) === 'vide' || (b.auto && !num(b.eng) && !num(b.paid))));
-  if (!list.length) { toast('Toutes les dépenses sont déjà chiffrées'); return; }
-  confirmDlg('Répartir ' + eur(env) + ' sur ' + list.length + ' dépense' + (list.length > 1 ? 's' : '') + ' ? Les montants que vous avez saisis vous-même ne changent pas.', () => {
-    const left = Math.max(0, env - S.bitems.filter((b) => !list.includes(b)).reduce((x, b) => x + amtOf(b), 0)), w = list.reduce((x, b) => x + REP[b.id], 0);
-    const part = list.map((b) => { const v = Math.min(env * REP[b.id] / 100, left * REP[b.id] / w); return { b, v, r: v < 200 ? Math.round(v / 10) * 10 : r50(v) }; });
-    const gap = part.reduce((x, k) => x + k.r - k.v, 0), adj = part.find((k) => /impr[ée]vu/i.test(k.b.name)) || part.slice().sort((x, y) => y.r - x.r)[0];
-    adj.r = Math.max(0, Math.round((adj.r - gap) / 10) * 10);
-    for (const k of part) upd('bitems', k.b.id, { plan: k.r, auto: true });
-    render(); toast('Répartition proposée : ajustez-la avec vos devis'); }, 'Répartir');
+function budgetEst(v) {
+  const first = !S.config.trait, free = (b) => !num(b.eng) && !num(b.paid) && (b.auto || b.inc || !num(b.plan));
+  if (!first && trait() === v && !S.bitems.some((b) => { const e = EST.find((x) => x.i === b.id); return e && b.auto && free(b) && num(b.plan) !== estOf(e, v); })) return;
+  const kept = S.bitems.filter((b) => EST.some((e) => e.i === b.id) && !free(b)).length;
+  confirmDlg((v === 'a' ? 'Remplir le budget avec un traiteur compris avec le lieu' : 'Remplir le budget avec un lieu loué et un traiteur à part') + ' : ' + eur(estSum(v) + estRes(v)) + ' pour ' + gMax() + ' invités ?' + (kept ? ' Vos ' + kept + ' montants déjà saisis ou signés ne changent pas.' : ''), async () => {
+    const all = EST.concat([{ i: 'x33', c: 'b12', n: 'Imprévus et hausse des prix', was: 'Imprévus', res: 1, t: '10 % du total' }]);
+    for (const e of all) {
+      const amt = e.res ? estRes(v) : estOf(e, v), b = S.bitems.find((x) => x.id === e.i);
+      if (b) { if (free(b)) upd('bitems', b.id, { plan: amt, auto: amt > 0, inc: !amt, ...(e.was && b.name === e.was ? { name: e.n } : {}), ...(e.t && !b.note ? { note: e.t } : {}) }); }
+      else if (first && db) { try { await db.doc('bitems/' + e.i).set({ cat: e.c, name: e.n, plan: amt, eng: 0, paid: 0, auto: amt > 0, inc: !amt, note: e.t || '', o: 100 + all.indexOf(e) }); } catch (x) { fail(x); return; } }
+    }
+    setCfg({ trait: v }); render(); toast('Estimatif chargé : ajustez-le avec vos devis');
+  }, 'Remplir');
 }
 /* ---------- missions ---------- */
 const MST = { todo: 'À faire', doing: 'En cours', help: 'Besoin d’aide', done: 'Fait' };
@@ -1186,7 +1195,7 @@ const ACT = {
   delmi: (t) => { const x = S.tasks.find((m) => m.id === t.dataset.id); if (x) confirmDlg('Supprimer « ' + x.t + ' » ? La tâche disparaît aussi du rétroplanning.', () => del('tasks', x.id)); },
   badd: (t) => budgetDlg('', t.dataset.cat || ''),
   bedit: (t) => budgetDlg(t.dataset.id),
-  brep: () => budgetRep(),
+  best: (t) => budgetEst(t.dataset.v),
   bpay: (t) => { const b = S.bitems.find((x) => x.id === t.dataset.id); if (!b) return; const v = dueAmt(b); confirmDlg('Noter ' + eur(v) + ' payés pour « ' + b.name + ' » ?', () => { upd('bitems', b.id, { paid: num(b.paid) + v, nx: 0, due: '' }); toast('Paiement noté'); }, 'Oui, c’est payé'); },
   delmeet: (t) => { const x = S.meetings.find((m) => m.id === t.dataset.id); if (!x) return; confirmDlg('Supprimer la réunion de ' + meetWhen(x) + ' ?', () => del('meetings', x.id)); },
   phase: (t) => { phaseSel = +t.dataset.p; render(); },
