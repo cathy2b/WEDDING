@@ -12,6 +12,7 @@ Le site est hébergé sur GitHub Pages. Les données (tâches, invités, budget,
 - `img/` : les visuels créés pour le site (tables, clés, fleurs, bouquets, chats).
 - `book.bin` : le book en PDF, chiffré. Il s'ouvre dans l'onglet Réunions avec un code entré une seule fois et gardé dans la base privée.
 - `tenues.bin` : le book des tenues de la famille en PDF, chiffré lui aussi, avec son propre code.
+- `carnet.bin` : un carnet privé, chiffré. Son code se demande sur chaque appareil et n'est jamais gardé dans la base partagée.
 - `pdfjs/` : le lecteur de PDF (Mozilla, licence Apache 2.0).
 
 ## Mettre en place Firebase (une seule fois, environ 10 minutes)
