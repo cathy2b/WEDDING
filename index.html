@@ -252,10 +252,10 @@ dialog::backdrop{background:#3F3A4D55}
 </style>
 <main><div id="banner"></div><div id="view"></div></main>
 <section class="vitre" id="vitre" hidden aria-labelledby="vitT">
-<h2 id="vitT">Derrière la vitre</h2>
-<p id="vitP">Passez le doigt sur la buée.</p>
-<div class="fen"><div class="fvue"><img id="vitI" class="chat" src="img/chats.webp" alt="Les deux chats"><canvas id="buee" aria-hidden="true"></canvas></div><img src="img/fenetre.webp" alt="" loading="lazy"></div>
-<div class="row"><button type="button" class="btn sm ghost" id="vitB">Remettre la buée</button><label class="btn sm ghost" id="vitU" hidden>Notre photo<input type="file" accept="image/*" hidden id="vitF"></label></div>
+<h2 id="vitT">À la fenêtre</h2>
+<p id="vitP">Les chats montent la garde.</p>
+<div class="fen"><div class="fvue"><img id="vitI" class="chat" src="img/chats.webp" alt="Les deux chats"></div><img src="img/fenetre.webp" alt="" loading="lazy"></div>
+<div class="row"><label class="btn sm ghost" id="vitU" hidden>Notre photo<input type="file" accept="image/*" hidden id="vitF"></label></div>
 </section>
 
 <style>
@@ -457,19 +457,8 @@ details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 @keyframes tic0{from{opacity:.15;transform:translateY(-9px)}}@keyframes tic1{from{opacity:.15;transform:translateY(-9px)}}
 .dheure{margin:4px 0 0;font-style:italic;font-size:19px;min-height:1.6em}
 .cadran .when{margin-top:2px;font-size:18px}
-/* ---------- volets ---------- */
-.jcard{max-width:600px;margin:34px auto 0}
-.jcard>h2{text-align:center;font-size:32px;margin:0 0 4px}
-.vols{position:relative;margin-top:18px;perspective:1500px}
-.vols .jin{background:#FFFDF8 var(--tex);border:10px solid #EBE2D0;outline:1px solid #CDBE9F;box-shadow:inset 0 0 0 1px #CDBE9F,inset 0 16px 26px -14px #6E543040,0 16px 34px #6E54301F;padding:20px 24px 22px}
-.vols .jour{grid-template-columns:1fr}
-.volet{position:absolute;top:4px;bottom:4px;width:calc(50% - 3px);background:url(img/volet.webp) 0 0/100% 100%;box-shadow:0 8px 18px #3C4A3A40;z-index:2;pointer-events:none;transition:transform 2.1s cubic-bezier(.5,.02,.25,1),opacity .5s 1.5s}
-.volet.g{left:3px;transform-origin:0 50%}.volet.d{right:3px;transform-origin:100% 50%;background-image:none}
-.volet.d::before{content:"";position:absolute;inset:0;background:url(img/volet.webp) 0 0/100% 100%;transform:scaleX(-1)}
-.vols.la .volet{opacity:0}.vols.la .volet.g{transform:rotateY(-104deg)}.vols.la .volet.d{transform:rotateY(104deg)}
-@media(min-width:1000px){.vols.la .volet{opacity:1}.vols.la .volet.g{transform:rotateY(-132deg)}.vols.la .volet.d{transform:rotateY(132deg)}}
-.vols.tout .volet{transition:none}
-/* ---------- la vitre ---------- */
+.jcard{max-width:640px;margin:34px auto 0}
+/* ---------- la fenêtre fleurie ---------- */
 .vitre{text-align:center;padding:14px 0 60px;overflow:hidden}.vitre[hidden]{display:none}
 .vitre h2{font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(42px,7vw,54px)}
 .vitre>p{font-style:italic;color:var(--muted);margin:2px 20px 14px;font-size:18px}
@@ -478,8 +467,6 @@ details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 .fvue{position:absolute;left:17.2%;top:11%;width:65.7%;height:83.6%;border-radius:50% 50% 0 0/37% 37% 0 0;overflow:hidden;background:#F1EAF7}
 .fvue img{width:100%;height:100%;object-fit:cover;display:block}.fvue img.chat{object-fit:contain;padding:9% 4% 0;background:linear-gradient(#EFE9F6,#FFFDF8)}
 .fvue::after{content:"";position:absolute;inset:0;box-shadow:inset 0 12px 26px -8px #4B3F3340,inset 0 0 0 1px #6E543033;border-radius:inherit;pointer-events:none}
-.fvue canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity 1.3s ease}
-.fvue canvas.net{opacity:0;pointer-events:none}
 .vitre .row{justify-content:center;margin:16px 16px 0}
 /* ---------- petits gestes ---------- */
 .nav{position:relative}.nav a[aria-current=page]{border-bottom-color:transparent}
@@ -490,6 +477,140 @@ details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 @keyframes trait{from{stroke-dashoffset:90}}@keyframes losange{from{transform:scale(0) rotate(90deg)}}
 .rv{opacity:0;transform:translateY(22px)}.rv.la{opacity:1;transform:none;transition:opacity .8s ease var(--rd,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--rd,0s)}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+</style>
+<style>
+/* ---------- un décor vivant par onglet ---------- */
+.vue{position:relative;max-width:760px;margin:0 auto 26px;text-align:center}
+.cart{position:relative;z-index:4;max-width:470px;margin:0 auto;background:#FFFDF8F2 var(--tex);border:1px solid #DCC9A2;box-shadow:inset 0 0 0 5px #FFFDF8,inset 0 0 0 6px #C2A06A73,0 12px 30px #6E54301F;padding:17px 20px 15px;color:var(--ink)}
+.cart>div:first-child{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;text-align:left;min-height:52px}
+.cart>div.seul{grid-template-columns:minmax(0,1fr);text-align:center}
+.cart em{font-family:'Cormorant Garamond',serif;font-style:normal;font-size:33px;line-height:1;color:var(--head);white-space:nowrap;font-variant-numeric:lining-nums}
+.cart b{display:block;font-weight:500;font-size:19px;line-height:1.2}.cart small{display:block;color:var(--muted);font-size:15.5px;line-height:1.35}
+.cart .suite{margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.cart .pas{margin:4px 0 -6px}
+.aide{margin:10px 16px 0;font-style:italic;color:var(--muted);font-size:16px}
+.sol{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;padding:0;border:0;background:none;cursor:grab;touch-action:none;z-index:3;-webkit-tap-highlight-color:transparent}
+.sol::before{content:"";position:absolute;inset:-10px;border-radius:50%;background:radial-gradient(#FFF3CCB3,transparent 68%)}
+.sol:active{cursor:grabbing}.sol:focus{outline:none}.sol:focus-visible:not([data-doigt])::before{outline:2px solid var(--gold)}
+.sol img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+.sol .ra{animation:tourne 90s linear infinite}.sol .fa{clip-path:circle(20.3% at 50% 50%)}
+.sol .lu{opacity:var(--om,0)}.sol .so{opacity:calc(1 - var(--om,0))}.sol .lu.fa{clip-path:circle(25% at 50% 50%)}
+.sol:not(.pris):not(.vu)::after{content:"";position:absolute;inset:4px;border-radius:50%;border:1px solid var(--gold);animation:invite 2.6s ease-out infinite}
+@keyframes invite{0%{transform:scale(.75);opacity:.9}70%,100%{transform:scale(1.75);opacity:0}}
+/* rétroplanning : la couronne et son soleil */
+.couronne{position:relative;width:min(100%,470px);margin:-6px auto 0;aspect-ratio:1}
+.couronne .cycle{width:100%;max-width:none;overflow:visible}
+.couronne .sol{width:15.5%;height:15.5%;margin:-7.75% 0 0 -7.75%}
+.petal .pz{transition:transform .7s cubic-bezier(.3,1.5,.5,1)}.petal.sel .pz{transform:translateY(-9px) scale(1.055)}
+.petal.sel .pet-o{stroke:#8E7FA8;stroke-width:2.4}
+.petal .onde{animation:onde 7s linear infinite}@keyframes onde{to{transform:translateX(-90px)}}
+.couronne+.cart{margin-top:-4px}
+/* réunions : la lettre */
+.pli{--w:min(86vw,400px);--ph:calc(var(--w)*.722);padding-top:6px;transition:padding-top 1s .55s cubic-bezier(.4,.1,.2,1)}
+.pli.ouvert{padding-top:max(calc(var(--w)*.54),calc(var(--lh,300px) - var(--w)*.41))}
+.env{position:relative;width:var(--w);height:var(--ph);margin:0 auto;filter:drop-shadow(0 12px 16px #6E54302B)}
+.env>img{position:absolute;left:0;width:100%;height:auto;pointer-events:none}
+.env .e-fond,.env .e-poche{top:0}.env .e-poche{z-index:3}
+.env .e-rabat{bottom:calc(100% - var(--w)*.0165);transform-origin:50% 100%;transform:scaleY(0);transition:transform .32s 0s ease-in}
+.env .e-ferme{top:calc(var(--w)*.0125);z-index:4;transform-origin:50% 0;filter:drop-shadow(0 3px 3px #6E543026);transition:transform .36s .8s ease-out}
+.ouvert .env .e-ferme{transform:scaleY(0);transition:transform .34s .28s ease-in}
+.ouvert .env .e-rabat{transform:none;transition:transform .42s .6s cubic-bezier(.2,.8,.3,1)}
+.e-sceau{position:absolute;z-index:5;left:50%;top:50%;width:28%;aspect-ratio:1;margin-left:-14%;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 4px 5px #5A2C3080);transition:transform .35s,opacity .3s;-webkit-tap-highlight-color:transparent}
+.e-sceau img{width:100%;display:block}.e-sceau:hover{transform:scale(1.05) rotate(-3deg)}
+.pli:not(.ouvert) .e-sceau{animation:tremble 4.5s 1.4s infinite}@keyframes tremble{0%,86%,100%{rotate:0deg}89%,95%{rotate:-4deg}92%,98%{rotate:4deg}}
+.ouvert .e-sceau{opacity:0;transform:scale(1.35) rotate(14deg);pointer-events:none}
+.fente{position:absolute;z-index:2;left:4.5%;right:4.5%;bottom:3%;height:900px;overflow:hidden;pointer-events:none}
+.lettre{position:absolute;left:0;right:0;bottom:0;padding:26px 18px calc(var(--w)*.30);background:#FFFDF8 var(--tex);border:1px solid #DCC9A2;box-shadow:inset 0 0 0 6px #FFFDF8,inset 0 0 0 7px #C2A06A66;transform:translateY(calc(100% - var(--w)*.60));transition:transform .7s 0s cubic-bezier(.4,0,.6,1)}
+.ouvert .lettre{transform:translateY(calc(var(--w)*-.27));pointer-events:auto;transition:transform 1.05s .85s cubic-bezier(.3,.7,.2,1)}
+.lettre>*{transition:opacity .5s}.pli:not(.ouvert) .lettre>*{opacity:0}
+.lettre small.sc{display:block;font-variant-caps:all-small-caps;letter-spacing:.16em;color:var(--goldInk);font-size:16px}
+.lettre h2{font-size:29px;line-height:1.1;margin:4px 0 6px;color:var(--head)}.lettre p{margin:0 0 8px;font-size:16.5px;line-height:1.35}
+.lettre .chips{justify-content:center;margin:12px 0 8px}.lettre .tampon{position:absolute;right:-4px;top:-8px;width:64px;rotate:12deg;filter:drop-shadow(0 3px 3px #5A2C3066)}
+.lettre .tampon.frais{animation:tampon .55s cubic-bezier(.3,1.5,.5,1)}@keyframes tampon{from{transform:scale(2.4);opacity:0}}
+.lettre .liens{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-size:16px}
+.lk2{border:0;background:none;padding:6px 0;color:var(--link);text-decoration:underline;font:inherit;cursor:pointer}
+/* missions : une clé par personne */
+.tringle{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));max-width:min(100%,calc(var(--n)*132px));margin:0 auto 6px;touch-action:pan-y;row-gap:12px}
+.crochet{position:relative;border:0;background:none;padding:0 2px 6px;font:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;-webkit-tap-highlight-color:transparent}
+.crochet::before{content:"";position:absolute;left:-1px;right:-1px;top:8px;height:8px;border-radius:0;background:linear-gradient(#F6E6B8,#D9B667 35%,#A67C35 85%,#8A6324);box-shadow:0 3px 4px #6E543033}
+.crochet:first-child::before{border-radius:6px 0 0 6px}.crochet:last-child::before{border-radius:0 6px 6px 0}
+.crochet .cle{position:relative;display:block;height:176px;margin-top:9px;transform-origin:50% 3px;transition:filter .5s,opacity .5s;filter:drop-shadow(3px 5px 4px #6E54302E)}
+.crochet .cle::before{content:"";position:absolute;left:50%;top:-5px;width:12px;height:12px;margin-left:-6px;border:2.5px solid #B08A4E;border-radius:50%}
+.crochet .cle img{height:100%;width:auto;display:block}
+.crochet.bal .cle{animation:balance 2.6s ease-out}@keyframes balance{0%{transform:rotate(0)}12%{transform:rotate(9deg)}30%{transform:rotate(-7deg)}48%{transform:rotate(4.5deg)}65%{transform:rotate(-2.6deg)}82%{transform:rotate(1.2deg)}100%{transform:none}}
+.crochet b{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:20px;line-height:1.1;color:var(--head)}
+.crochet small{color:var(--muted);font-size:15px;line-height:1.25}.crochet small.neg{font-style:italic}
+.perles{display:flex;gap:5px;justify-content:center;margin:6px 0 3px;min-height:9px}.perles i{width:8px;height:8px;transform:rotate(45deg);border:1px solid var(--gold);background:#FFFDF8}.perles i.on{background:var(--gold)}
+@media(min-width:700px){.tringle{grid-template-columns:repeat(var(--m),minmax(0,1fr));max-width:min(100%,calc(var(--m)*132px))}}
+.tringle.choix .crochet:not([aria-pressed=true]) .cle{opacity:.38;filter:none}.crochet[aria-pressed=true] b{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--gold)}
+.crochet.fini .cle{filter:drop-shadow(0 0 10px #FFDD8F)}
+/* budget : la pyramide de coupes */
+.pyr{--c:clamp(56px,16.5vw,74px);position:relative;width:calc(var(--c)*4);height:calc(var(--c)*4.95);margin:10px auto 0}
+.coupe{position:absolute;width:var(--c);aspect-ratio:300/441}
+.coupe>img{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.vin{position:absolute;left:3.5%;right:3.5%;top:4.5%;height:23.5%;border-radius:4px 4px 50% 50%/2px 2px 96% 96%;overflow:hidden}
+.vin i{position:absolute;left:0;right:0;transition:none}
+.vin .paid{background:linear-gradient(90deg,#DDB04C,#F6E09B 45%,#E3B955)}.vin .sign{background:linear-gradient(90deg,#D9969A,#F0C6C2 45%,#DB9DA0)}.vin .est{background:linear-gradient(90deg,#C9BADF,#E6DDF1 45%,#CDBFE0)}
+.vin.plein::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#FFFFFFB3 .5px,transparent 1.1px) 0 0/13px 19px,radial-gradient(circle,#FFFFFF8C .4px,transparent 1px) 5px 6px/9px 23px,radial-gradient(circle,#FFFFFFA6 .7px,transparent 1.3px) 8px 3px/23px 17px;animation:bulles 4s linear infinite}
+@keyframes bulles{to{background-position:0 -38px,5px -40px,8px -48px}}
+.fil{position:relative;height:62px;margin:6px 8% 0}
+.fil::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--gold)}
+.fil span{position:absolute;top:calc(50% + 20px);transform:translateX(-50%);font-size:14.5px;color:var(--muted);font-variant-numeric:lining-nums}
+.fil u{position:absolute;top:calc(50% - 5px);height:11px;width:1px;background:var(--gold)}
+.sim{margin-top:26px!important;padding-top:20px;border-top:1px solid var(--line)}
+.sim h3{font-size:23px;margin:0 0 2px;color:var(--head)}.sim p{margin:16px 0 0}.sim p b{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:29px;color:var(--head);font-variant-numeric:lining-nums}
+.bbar .paid{background:#D9B45C}.bbar .sign{background:#DFA3A3}.dot.paye{background:#D9B45C}.dot.signe,.dot.acompte{background:#DFA3A3}
+/* invités : l'arche */
+.arche{position:relative;width:min(84vw,370px);aspect-ratio:820/1000;margin:-10px auto -26px}
+.arche .ciel{position:absolute;left:20%;right:20%;top:8%;height:76%;border-radius:50% 50% 0 0/34% 34% 0 0;background:radial-gradient(circle at var(--sx,30%) var(--sy,40%),#FFE9B0E6,#FFF4D680 26%,transparent 52%),linear-gradient(var(--c1,#CFE6F2),var(--c2,#FFFDF8) 70%)}
+.arche>img{position:absolute;left:0;top:0;width:100%;height:auto;mix-blend-mode:multiply;pointer-events:none}
+.arche>svg{position:absolute;left:0;top:0;width:100%;overflow:visible;z-index:2;pointer-events:none}.arche>svg image{pointer-events:auto;cursor:pointer;transition:opacity .5s}
+.arche .loin{opacity:.13}.arche .eclos{transform-box:fill-box;transform-origin:50% 50%;animation:eclot .8s var(--d,0s) cubic-bezier(.3,1.5,.5,1) both}@keyframes eclot{from{transform:scale(0) rotate(-60deg)}}
+.arche .sol{width:15%;height:auto;aspect-ratio:1;margin:0;transform:translate(-50%,-50%)}
+.lgd{display:flex;gap:6px 18px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:16px;color:var(--muted)}.lgd span{display:inline-flex;align-items:center;gap:6px}.lgd img{width:24px;height:auto}
+/* plan de table : le jardin */
+.jardin{position:relative;left:50%;width:min(100vw,860px);transform:translateX(-50%);aspect-ratio:1300/1003;overflow:hidden;background:#EEF0DC;-webkit-mask:linear-gradient(#000 90%,transparent);mask:linear-gradient(#000 90%,transparent)}
+.jardin>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.jardin .soir{position:absolute;inset:0;background:linear-gradient(#B9A6E6,#D6BBE8 45%,#F7CBCB);opacity:calc(var(--p,0)*.5);pointer-events:none}
+.jardin>svg{position:absolute;inset:0;width:100%;height:100%}
+.jardin .tb{cursor:pointer}.jardin .tb:hover path.nap,.jardin .tb.on path.nap{fill:#F3EAF8;stroke:#8E7FA8}
+.jardin .feux{opacity:var(--p,0);pointer-events:none}.jardin .feux circle{animation:scint 3.4s ease-in-out infinite}.jardin .feux g:nth-child(2n) circle{animation-delay:-1.3s}
+.jardin .sol{left:var(--x);top:var(--y)}.jardin+.cart{margin-top:-24px}
+.tcard.vise,.htab.vise{outline:2px solid var(--gold);outline-offset:4px;transition:outline-color .6s}
+/* lieux : la route */
+.carte{max-width:560px;margin:0 auto}.carte .map{filter:drop-shadow(0 10px 18px #6E543022)}
+.carte .voit{cursor:grab;touch-action:none;outline:none}.carte .voit:active{cursor:grabbing}.carte .voit:focus-visible:not([data-doigt]) rect{stroke:var(--gold)}
+.carte+.cart{margin-top:-20px}
+/* comparatifs : la balance */
+.bala{width:min(100%,430px);margin:0 auto}.bala svg{display:block;width:100%;height:auto;overflow:visible}
+.bala .pan{cursor:grab;touch-action:none}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px;margin:-4px auto 14px}
+.vue .modes{justify-content:center;margin-top:12px}
+/* prestataires : les lanternes */
+.terr{position:relative;left:50%;width:min(100vw,1100px);transform:translateX(-50%);overflow:hidden;touch-action:pan-y;background:#EBDDEB url(img/terrasse.webp) 50% 100%/cover;-webkit-mask:linear-gradient(transparent,#000 9%,#000 88%,transparent);mask:linear-gradient(transparent,#000 9%,#000 88%,transparent)}
+.terr>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lant{position:absolute;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 0;-webkit-tap-highlight-color:transparent;aspect-ratio:230/528}
+.lant img{display:block;width:100%;position:relative;z-index:1}
+.halo{position:absolute;left:50%;top:60%;width:330%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(#FFE8A6F2,#FFDC8C99 18%,#FFD98A40 40%,transparent 66%);opacity:var(--g,0);transition:opacity 1.2s;pointer-events:none}
+.flam{position:absolute;z-index:2;left:50%;top:55.5%;width:17%;aspect-ratio:1/2;transform:translateX(-50%);border-radius:50% 50% 50% 50%/70% 70% 32% 32%;background:radial-gradient(ellipse at 50% 72%,#FFFDF0 18%,#FFD978 52%,#F0A44C 88%);opacity:calc(var(--g,0)*1.4);transform-origin:50% 100%;animation:flam 1.7s ease-in-out infinite alternate;transition:opacity .8s}
+@keyframes flam{0%{scale:1 1}35%{scale:.9 1.08}70%{scale:1.06 .94}100%{scale:.95 1.05}}
+.lant.vent{animation:vent 2.4s ease-out}@keyframes vent{12%{transform:rotate(7deg)}32%{transform:rotate(-5deg)}52%{transform:rotate(3deg)}74%{transform:rotate(-1.5deg)}}
+.terr .lant img{opacity:calc(.84 + var(--g,0)*.16);transition:opacity .8s}
+.lant.on img{filter:drop-shadow(0 0 5px #fff)}
+.vc .lt{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.vc .lt .lant{position:relative;width:24px;flex:none;cursor:default}.vc.vise{outline:2px solid var(--gold);outline-offset:3px}
+.terr+.cart{margin-top:-30px}
+/* thème : l'éventail */
+.evt{position:relative;width:min(100%,640px);aspect-ratio:1386/930;margin:-4px auto 0;touch-action:pan-y;cursor:pointer;filter:drop-shadow(0 10px 12px #6E54302E)}
+.evt .main,.evt .lame{position:absolute;left:0;top:0;width:100%;height:98.6%}
+.evt .main,.evt .lame{transform-origin:49.64% 77.75%}
+.evt .lame{pointer-events:none}.evt .lame>i,.evt .gland{position:absolute;inset:0;background:url(img/eventail.webp) 0 0/100% 100%}
+.evt .lame>i{transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.evt .gland{inset:0 0 auto;width:100%;height:98.6%;border:0;padding:0;clip-path:polygon(46.5% 74%,52.8% 74%,52.8% 100%,46.5% 100%);cursor:pointer}
+.evt+.cart{margin-top:8px}.tourne{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center}.tourne button{width:44px;height:44px;border:0;background:none;font-size:27px;color:var(--goldInk);cursor:pointer}
+.cart>div.tourne{grid-template-columns:44px minmax(0,1fr) 44px;text-align:center;gap:4px}
+@media(max-width:600px){.vue .aide{margin-inline:4px}}
+@media(prefers-reduced-motion:reduce){.vue *,.vue *::before,.vue *::after,.vc *{animation:none!important;transition:none!important}}
+.vue.bkt{overflow-x:clip;overflow-clip-margin:24px}
 </style>
 <footer><b>Cathy &amp; Baptiste</b>La Gazette du Mariage · édition privée pour la famille et les témoins</footer>
 <dialog id="dlg"></dialog>
@@ -703,10 +824,11 @@ async function setCfg(patch) {
 }
 function schedule() {
   const a = document.activeElement;
+  if (tient) { pending = true; return; }
   if (a && a.closest('#view') && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'checkbox') { pending = true; return; }
   render();
 }
-document.addEventListener('focusout', () => setTimeout(() => { if (pending) { pending = false; schedule(); } }, 0));
+document.addEventListener('focusout', () => setTimeout(() => { if (pending && !tient) { pending = false; schedule(); } }, 0));
 async function loadNames(ids) {
   const miss = ids.filter((i) => i && !(i in names) && i !== 'moi');
   if (!user || !miss.length) return;
@@ -776,7 +898,7 @@ V.accueil = () => {
     ['IX', 'prestataires', 'Les prestataires', 'Du premier appel à la réservation', `${s.booked} réservé${s.booked > 1 ? 's' : ''} sur ${S.vendors.length}`],
     ['X', 'theme', 'Le thème', 'Fleurs, décor, repas, musique, papeterie, conseils', `${BK.length} pages tirées du book`]
   ].map(([n, h, t, d, k]) => `<a href="#${h}"><em>${n}</em><b>${t}</b><span>${d}</span><small>${esc(k)}</small></a>`).join('')}</div>
-  <section class="jcard"><h2>La journée, heure par heure</h2>${ORN.replace('class="orn"', 'class="orn" style="display:block;margin:10px auto 0;width:200px"')}<div class="vols"><div class="jin">${jourHTML()}<p class="note" style="text-align:center;margin:14px 0 0">Une proposition, à caler avec la mairie, la paroisse et le lieu du dîner.</p></div><i class="volet g" aria-hidden="true"></i><i class="volet d" aria-hidden="true"></i></div></section>
+  <details class="card mnew jcard" data-k="jour" ${openSet.has('jour') ? 'open' : ''}><summary>La journée, heure par heure</summary><div style="padding:4px 0 14px">${jourHTML()}<p class="note" style="text-align:center;margin:14px 0 0">Une proposition, à caler avec la mairie, la paroisse et le lieu du dîner.</p></div></details>
   <div class="grid g2" style="margin-top:28px">
     <div class="card" id="etapes"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Prochaines étapes</h2><span class="tag">Étape ${cp + 1} · ${esc(PH[cp].n)}</span></div>
       ${next.length ? next.map((t) => taskRow(t)).join('') : '<div class="empty">Tout est coché pour l’instant. Bravo !</div>'}<a href="#planning" style="display:inline-block;margin-top:6px">Tout le rétroplanning</a></div>
@@ -789,24 +911,19 @@ V.accueil = () => {
 const PCOL = ['#D8B6C8', '#CDBFE0', '#B3A7C7', '#AECDE6', '#B3D8C7', '#C8E5D9', '#E3C3D2'];
 const PETAL = 'M0 -58 C50 -86 66 -160 0 -210 C-66 -160 -50 -86 0 -58 Z';
 const prevFill = {};
+const VAGUE = 'M-180 -210' + ' q22.5 -10 45 0 t45 0'.repeat(4) + ' V-40 H-180Z';
 function cycleSVG() {
-  const cp = curPhase();
-  const prog = PH.map((p, i) => { const t = S.tasks.filter((x) => x.p === i); return { n: t.length, d: t.filter((x) => x.done).length }; });
+  const cp = curPhase(), prog = PH.map((p, i) => { const t = S.tasks.filter((x) => x.p === i); return { n: t.length, d: t.filter((x) => x.done).length }; });
   const all = S.tasks.length, done = S.tasks.filter((x) => x.done).length, pct = all ? Math.round(done / all * 100) : 0;
   const petals = PH.map((p, i) => {
-    const f = prog[i].n ? prog[i].d / prog[i].n : 0, from = prevFill[i] ?? 0, sel = phaseSel === i, cur = i === cp;
-    return `<g class="petal" transform="rotate(${(i * 360 / 7).toFixed(2)})" data-act="phase" data-p="${i}" role="button" aria-label="${esc(p.n)} : ${prog[i].d} sur ${prog[i].n}"><path d="${PETAL}" fill="#FFFDF8"/><g clip-path="url(#pclip)"><rect class="fillr" data-i="${i}" data-to="${((1 - f) * 156).toFixed(1)}" x="-80" y="-214" width="160" height="156" fill="${PCOL[i]}" style="transform:translateY(${((1 - from) * 156).toFixed(1)}px)"/></g><path class="pet-o" d="${PETAL}" fill="none" stroke="${sel ? '#8E7FA8' : '#C2A06A'}" stroke-width="${sel || cur ? 2.2 : 1.2}"/>${f === 1 && prog[i].n ? '<path d="M0 -196 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1z" fill="#C2A06A"/>' : ''}${cur ? '<circle cx="0" cy="-48" r="4" fill="#C2A06A"/>' : ''}</g>`;
+    const f = prog[i].n ? prog[i].d / prog[i].n : 0, from = prevFill[i] ?? 0;
+    return `<g class="petal" transform="rotate(${(i * 360 / 7).toFixed(2)})" data-act="phase" data-p="${i}" role="button" aria-label="${esc(p.n)} : ${prog[i].d} sur ${prog[i].n}"><g class="pz"><path d="${PETAL}" fill="#FFFDF8"/><g clip-path="url(#pclip)"><rect x="-80" y="-214" width="160" height="160" fill="${PCOL[i]}" opacity=".5"/><g class="fillr" data-i="${i}" data-to="${((1 - f) * 172).toFixed(1)}" style="transform:translateY(${((1 - from) * 172).toFixed(1)}px)"><g class="${f > 0 && f < 1 ? 'onde' : ''}"><path d="${VAGUE}" fill="${PCOL[i]}"/></g></g><image href="img/lavis.webp" x="${-82 - i * 9}" y="${-216 - i * 6}" width="240" height="240" opacity=".34"/><path d="M0 -60 V-200 M0 -78 C-14 -104 -34 -122 -40 -150 M0 -78 C14 -104 34 -122 40 -150 M0 -112 C-9 -134 -20 -150 -22 -174 M0 -112 C9 -134 20 -150 22 -174" fill="none" stroke="#6B567A" stroke-width=".9" opacity=".28" stroke-linecap="round"/></g><path class="pet-o" d="${PETAL}" fill="none" stroke="#C2A06A" stroke-width="${i === cp ? 1.9 : 1.2}"/>${f === 1 && prog[i].n ? '<path d="M0 -196 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1z" fill="#C2A06A"/>' : ''}</g></g>`;
   }).join('');
-  const labels = PH.map((p, i) => {
-    const a = i * 2 * Math.PI / 7, x = 246 * Math.sin(a), y = -246 * Math.cos(a) + 6;
-    const anc = Math.abs(x) < 30 ? 'middle' : x > 0 ? 'start' : 'end';
-    return `<g data-act="phase" data-p="${i}" style="cursor:pointer"><text x="${x.toFixed(0)}" y="${y.toFixed(0)}" text-anchor="${anc}" font-family="Cormorant Garamond, serif" font-size="22" fill="${i === cp ? '#8A6B43' : '#4B4645'}" font-weight="${i === cp ? 600 : 500}">${esc(p.n)}</text><text x="${x.toFixed(0)}" y="${(y + 20).toFixed(0)}" text-anchor="${anc}" font-family="EB Garamond, serif" font-style="italic" font-size="15" fill="#766E80">${esc(p.d)} · ${prog[i].d}/${prog[i].n}</text></g>`;
-  }).join('');
-  return `<svg class="cycle" viewBox="-390 -280 780 560" role="img" aria-label="Couronne des sept étapes : ${pct} % de la préparation accomplie"><defs><clipPath id="pclip" clipPathUnits="userSpaceOnUse"><path d="${PETAL}"/></clipPath></defs><circle r="226" fill="none" stroke="#C2A06A" stroke-width=".6" stroke-dasharray="1 6"/>${petals}<circle r="54" fill="#FFFDF8" stroke="#C2A06A" stroke-width="1.4"/><circle r="47" fill="none" stroke="#C2A06A" stroke-width=".6"/><text y="6" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="36" fill="#8A6B43">${pct}%</text><text y="26" text-anchor="middle" font-family="EB Garamond, serif" font-style="italic" font-size="13" fill="#766E80">accompli</text>${labels}</svg>`;
+  return `<svg class="cycle" viewBox="-276 -276 552 552" role="group" aria-label="Couronne des sept étapes : ${pct} % de la préparation accomplie"><defs><clipPath id="pclip" clipPathUnits="userSpaceOnUse"><path d="${PETAL}"/></clipPath></defs><circle r="240" fill="none" stroke="#C2A06A" stroke-width="1" stroke-dasharray="1 7" stroke-linecap="round"/>${petals}<image href="img/rose-ivoire.webp" x="-66" y="-63" width="132" height="126"/><circle r="27" fill="#FFFDF8" opacity=".82"/><text y="9" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="27" font-weight="600" fill="#8A6B43">${pct}%</text></svg>`;
 }
 function animateFill() {
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    for (const r of document.querySelectorAll('.fillr')) { r.style.transform = `translateY(${r.dataset.to}px)`; prevFill[r.dataset.i] = 1 - (+r.dataset.to) / 156; }
+    for (const r of document.querySelectorAll('.fillr')) { r.style.transform = `translateY(${r.dataset.to}px)`; prevFill[r.dataset.i] = 1 - (+r.dataset.to) / 172; }
   }));
 }
 V.planning = () => {
@@ -816,9 +933,9 @@ V.planning = () => {
   if (taskFilter === 'todo') list = list.filter((t) => !t.done);
   if (taskFilter === 'done') list = list.filter((t) => t.done);
   const groups = PH.map((p, i) => ({ p, i, t: list.filter((x) => x.p === i) })).filter((g) => phaseSel < 0 || g.i === phaseSel);
-  return head('Le rétroplanning', 'La couronne des préparatifs', 'Sept pétales, sept étapes. Chaque tâche cochée remplit un peu son pétale ; quand il est plein, une étoile dorée apparaît. Touchez un pétale pour n’afficher que ses tâches.') + `
-  <div class="card" style="padding:18px 10px">${cycleSVG()}</div>
-  <div class="row" style="justify-content:space-between;margin:18px 0 14px"><div class="chips">${[['all', 'Toutes'], ['todo', 'À faire'], ['done', 'Faites']].map(([k, l]) => `<button type="button" class="chip" data-act="tf" data-k="${k}" aria-pressed="${taskFilter === k}">${l}</button>`).join('')}</div>${phaseSel >= 0 ? '<button type="button" class="chip" data-act="phase" data-p="-1">Voir toutes les étapes</button>' : ''}</div>
+  return head('Le rétroplanning', 'La couronne des préparatifs', 'Sept pétales, sept étapes jusqu’au 30 juin 2029. Chaque tâche cochée colore un peu son pétale ; quand il est plein, une étoile apparaît.') + `
+  ${decPlan()}
+  <div class="row" style="justify-content:space-between;margin:18px 0 14px"><div class="chips">${[['all', 'Toutes'], ['todo', 'À faire'], ['done', 'Faites']].map(([k, l]) => `<button type="button" class="chip" data-act="tf" data-k="${k}" aria-pressed="${taskFilter === k}">${l}</button>`).join('')}</div></div>
   ${groups.map((g) => `<section class="card" style="margin-bottom:16px;border-left:4px solid ${PCOL[g.i]}"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">${esc(g.p.n)}${g.i === cp ? ' <span class="tag">· en cours</span>' : ''}</h2><span class="note">${esc(g.p.d)} · ${prog[g.i].d}/${prog[g.i].n}</span></div>${g.t.map((t) => taskRow(t, true)).join('') || '<p class="note">Aucune tâche ici.</p>'}<form class="row" data-form="task" data-p="${g.i}" style="margin-top:10px"><input class="in" name="t" placeholder="Ajouter une tâche à cette étape" aria-label="Nouvelle tâche"><button class="btn sm">Ajouter</button></form></section>`).join('')}`;
 };
 /* ---------- budget ---------- */
@@ -870,11 +987,12 @@ V.budget = () => {
     <label class="note" for="benv">Notre enveloppe totale</label>
     <div class="row" style="flex-wrap:nowrap;justify-content:center;gap:10px"><input class="in" id="benv" inputmode="decimal" value="${env ? fr0(env) : ''}" placeholder="À fixer" data-f="config::budget:n"><span style="font-size:28px;color:var(--head)">€</span></div>
     ${env ? `<p class="bbig ${rest < 0 ? 'neg' : ''}">${rest < 0 ? 'Dépassement de ' + eur(-rest) : tot && !rest ? 'Toute l’enveloppe est répartie' : tot ? 'Il reste ' + eur(rest) + ' de marge' : 'Rien n’est encore prévu'}</p>` : '<p class="note" style="margin:10px 0 0">C’est le montant à ne pas dépasser, tout compris. Vous pourrez le changer.</p>'}
-    ${bBar(all, Math.max(env, tot), 18)}
+    ${decCoupes(all)}
     <div class="bleg"><span><i class="dot paye"></i>Payé<b>${eur(all.paid)}</b></span><span><i class="dot signe"></i>Signé, reste à payer<b>${eur(all.sign)}</b></span><span><i class="dot estime"></i>Estimé<b>${eur(all.est)}</b></span><span>Total prévu<b>${eur(tot)}</b></span></div>
     ${tot && !env ? `<p style="margin:14px 0 0"><button type="button" class="btn sm ghost" data-act="envest">Prendre ${eur(tot)} comme enveloppe</button></p>` : ''}
     ${tot ? `<p class="note" style="margin:10px 0 0">Soit environ ${eur(Math.round(tot / nb))} par invité, pour ${nb} personnes.</p>` : ''}
     <div class="row" style="justify-content:center;margin-top:18px"><button type="button" class="btn" data-act="badd">Ajouter une dépense</button>${stale ? '<button type="button" class="btn ghost" data-act="best" data-v="' + trait() + '">Recalculer pour ' + gMax() + ' invités</button>' : ''}</div>
+    ${decSim()}
   </div>
   <div class="card best"><h2 style="font-size:24px">L’estimatif de votre wedding planner</h2><p class="note" style="margin:-8px 0 12px">${loaded ? 'Changez de formule pour comparer. Les montants que vous avez saisis vous-même ne bougent pas.' : 'Prix de décembre 2026, relevés en Corse quand c’était possible, pour ' + gMax() + ' invités, réserve de 10 % comprise. Touchez une formule pour remplir votre budget.'}</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px">${[['a', 'Traiteur compris avec le lieu'], ['b', 'Lieu loué, traiteur à part']].map(([v, n]) => `<button type="button" class="bopt" data-act="best" data-v="${v}" aria-pressed="${loaded && trait() === v}"><span>${n}</span><b>${eur(estSum(v) + estRes(v))}</b></button>`).join('')}</div></div>
   <div class="grid g2" style="margin:18px 0">
@@ -965,7 +1083,7 @@ V.missions = () => {
   const c = S.contacts.find((x) => x.n === miWho), todoP = open.filter((t) => miWho);
   const mail = c && okMail(c.m) && todoP.length ? mailTo([c.m], 'Mariage de Cathy et Baptiste : vos missions', `Bonjour ${c.n === 'Maman' || c.n === 'Tata' ? c.n.toLowerCase() : c.n},\n\nVoici où en sont vos missions pour le mariage :\n\n${todoP.map((t) => '- ' + t.t + (t.due ? ' (avant le ' + dLbl(t.due) + ')' : '')).join('\n')}\n\nVous pouvez noter l’avancement sur le site : ${SITE}#missions\n\nMerci beaucoup,\nCathy et Baptiste`) : '';
   return head('Les missions', 'À chacun sa mission', 'Confiez une mission à quelqu’un, avec une date. Chacun coche ou note où il en est, et tout le monde le voit aussitôt.') + `
-  ${ppl.length ? `<div class="ppl">${ppl.map((w) => { const l = mis.filter((t) => (t.who || 'Les deux') === w), d = l.filter((t) => t.done).length, h = l.filter((t) => mState(t) === 'help').length, lt = l.filter((t) => !t.done && t.due && t.due < td).length; return `<button type="button" class="card" data-act="miwho" data-w="${esc(w)}" aria-pressed="${miWho === w}"><b>${esc(gLbl(w))}</b><span>${d} faite${d > 1 ? 's' : ''} sur ${l.length}</span><div class="bar"><i class="b" style="width:${d / l.length * 100}%"></i></div>${h || lt ? `<small>${[h ? 'a besoin d’aide' : '', lt ? lt + ' en retard' : ''].filter(Boolean).join(' · ')}</small>` : ''}</button>`; }).join('')}</div>` : ''}
+  ${decCles(ppl, mis, td)}
   <details class="card mnew" data-k="miform" ${openSet.has('miform') || !mis.length ? 'open' : ''}><summary>Confier une mission</summary><form data-form="mission"><div class="mform"><input class="in" name="t" required placeholder="Quoi ? Appeler le couvent…" aria-label="Mission"><label class="note">À qui ?<select class="sel" name="who">${gens().map((w) => `<option value="${esc(w)}">${esc(gLbl(w))}</option>`).join('')}</select></label><label class="note">Avant le<input class="in" type="date" name="due"></label><button class="btn">Confier</button></div></form></details>
   ${miWho ? `<div class="row" style="justify-content:space-between;margin:0 0 14px"><span class="note">Missions de ${esc(gLbl(miWho))}</span><span class="row">${mail ? `<a class="btn sm" href="${esc(mail)}">Lui envoyer par e-mail</a>` : ''}<button type="button" class="btn sm ghost" data-act="miwho" data-w="">Voir tout le monde</button></span></div>` : ''}
   ${G.filter(([, l]) => l.length).map(([n, l]) => `<h3 class="msnh">${n} <span>${l.length}</span></h3>${l.map(missionCard).join('')}`).join('')}
@@ -997,9 +1115,7 @@ function cutView() {
   ${S.outg.length ? `<details class="card mnew" style="margin-top:16px" data-k="gout" ${openSet.has('gout') ? 'open' : ''}><summary>Enlevés de la liste (${S.outg.length})</summary><p class="note" style="margin:0 0 6px">Ils ne comptent plus nulle part. Si des places se libèrent, remettez-les d’ici.</p>${S.outg.slice().sort((x, y) => (y.offAt || 0) - (x.offAt || 0)).map((x) => `<div class="pay"><span><b>${esc(x.name)}</b><small>${nPers(+x.n || 1)}</small></span><button type="button" class="btn sm" data-act="cutback" data-id="${esc(x.id)}">Remettre</button><button type="button" class="x" data-act="cutdel" data-id="${esc(x.id)}" aria-label="Effacer définitivement ${esc(x.name)}">×</button></div>`).join('')}</details>` : ''}`;
 }
 V.invites = () => {
-  const g = S.guests, act = g.filter((x) => x.st !== 'décliné');
-  const side = ['Cathy', 'Baptiste', 'Commun'].map((k) => sumN(act.filter((x) => x.side === k)));
-  const tot = sumN(act) || 1;
+  const g = S.guests;
   let list = g.slice();
   if (gFilter !== 'tous') list = list.filter((x) => x.st === gFilter);
   if (gMoment) list = list.filter((x) => gm(x).includes(gMoment));
@@ -1012,11 +1128,7 @@ V.invites = () => {
   if (gTab === 'cut') return top + cutView();
   return top + `
   ${lost.length ? `<div class="card" style="margin-bottom:16px"><p style="margin:0 0 12px">${lost.length > 1 ? lost.length + ' invitations n’étaient prévues' : '« ' + esc(lost[0].name) + ' » n’était prévu'} qu’au vin d’honneur ou au brunch. Que fait-on ?</p><div class="row"><button type="button" class="btn sm" data-act="lostday">Inviter à la journée</button><button type="button" class="btn sm ghost" data-act="lostcut">Premiers à enlever</button></div></div>` : ''}
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
-    <div class="card stat"><small>Personnes attendues</small><b data-count="${sumN(act)}">${sumN(act)}</b><small>maximum : ${gMax()}</small></div>
-    ${MO.map((m) => `<button type="button" class="card stat" data-act="gm" data-k="${esc(m)}" style="text-align:left;cursor:pointer;${gMoment === m ? 'box-shadow:0 0 0 2px var(--btn)' : ''}"><small>${esc(m)}</small><b>${sumN(act.filter((x) => gm(x).includes(m)))}</b><small>personnes</small></button>`).join('')}
-  </div>
-  <div class="card" style="margin-top:16px"><div class="bar" style="height:16px"><i class="s" style="width:${side[0] / tot * 100}%"></i><i class="b" style="width:${side[1] / tot * 100}%"></i><i class="g" style="width:${side[2] / tot * 100}%"></i></div><div class="row note" style="margin-top:8px;gap:18px"><span>Côté Cathy : ${side[0]}</span><span>Côté Baptiste : ${side[1]}</span><span>Amis communs : ${side[2]}</span><span>${sumN(g.filter((x) => x.st === 'confirmé'))} confirmés · ${sumN(g.filter((x) => x.st === 'décliné'))} déclinés</span></div></div>
+  ${decArche()}
   <form class="card" data-form="guest" style="margin-top:16px"><h2>Ajouter une invitation</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><input class="in" name="name" required placeholder="Nom (ex. : Famille Santoni)" aria-label="Nom" style="grid-column:span 2"><select class="sel" name="side" aria-label="Côté"><option>Cathy</option><option>Baptiste</option><option>Commun</option></select><select class="sel" name="grp" aria-label="Groupe"><option>Famille</option><option>Amis</option><option>Témoins</option><option>Collègues</option><option>Enfants</option><option>Autre</option></select><input class="in" name="n" type="number" min="1" value="2" aria-label="Nombre de personnes"></div>
   <fieldset style="border:0;padding:0;margin:12px 0 0"><legend class="note" style="margin-bottom:6px">Invités à</legend><div class="chips">${MO.map((m, i) => `<label class="chip" style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" name="m${i}" checked> ${esc(m)}</label>`).join('')}</div></fieldset><button class="btn" style="margin-top:12px">Ajouter</button></form>
   <div class="row" style="margin:18px 0 12px;justify-content:space-between"><div class="chips">${['tous', 'à inviter', 'invité', 'confirmé', 'décliné'].map((k) => `<button type="button" class="chip" data-act="gf" data-k="${k}" aria-pressed="${gFilter === k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join('')}${gMoment ? `<button type="button" class="chip" data-act="gm" data-k="">${esc(gMoment)} ×</button>` : ''}</div><input class="in" id="gsearch" style="max-width:260px" placeholder="Rechercher un nom" value="${esc(gSearch)}" aria-label="Rechercher"></div>
@@ -1046,10 +1158,11 @@ V.tables = () => {
   const opts = din.slice().sort((x, y) => (x.name || '').localeCompare(y.name || '')).map((g) => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('');
   const fm0 = FORMES[cfg.fm] ? cfg.fm : 'vague', sr0 = cfg.fm ? +cfg.sr || FORMES[fm0].s : FORMES[fm0].s, lieu = S.venues.find((v) => v.st === 'Réservé' && vKind(v) === 'diner'), cible = sumN(din) >= 120 ? sumN(din) : gMax();
   const nr0 = cfg.fm ? +cfg.nr || 0 : Math.ceil(Math.max(0, cible - (+cfg.sh || 8) - (+cfg.nk || 1) * (+cfg.sk || 8)) / sr0);
-  return head('Le plan de table', 'Chacun à sa place', 'Des tables en courbes, une clé et un ruban par table. Choisissez une forme, le site calcule combien il en faut, puis glissez les noms. Sur téléphone : touchez un nom, puis la table.') + `
-  <form class="card" data-form="gen" style="margin-bottom:18px"><h2 style="font-size:24px">Configurer la salle</h2><p class="note" style="margin:-6px 0 12px">${lieu ? 'Lieu réservé : ' + esc(lieu.name) + (lieu.cap ? ', ' + esc(lieu.cap) : '') + '.' : 'La forme et le nombre de places dépendront du lieu. Rien n’est figé : on peut essayer.'}</p><div class="forms">${Object.entries(FORMES).map(([f, x]) => `<label class="form"><input type="radio" name="fm" value="${f}" ${f === fm0 ? 'checked' : ''}>${x.img ? `<img src="${x.img}" alt="" loading="lazy">` : `<span>${tableSVG('ronde', 8, 0)}</span>`}<b>${x.n}</b><small>${x.p}</small></label>`).join('')}</div>
+  return head('Le plan de table', 'Chacun à sa place', 'Des tables en courbes, une clé et un ruban par table. Glissez les noms ; sur téléphone, touchez un nom puis une table.') + `
+  ${decJardin()}
+  <details class="card mnew" data-k="salle" ${openSet.has('salle') || !tabs.length ? 'open' : ''}><summary>Configurer la salle</summary><form data-form="gen"><p class="note" style="margin:0 0 12px">${lieu ? 'Lieu réservé : ' + esc(lieu.name) + (lieu.cap ? ', ' + esc(lieu.cap) : '') + '.' : 'La forme et le nombre de places dépendront du lieu. Rien n’est figé : on peut essayer.'}</p><div class="forms">${Object.entries(FORMES).map(([f, x]) => `<label class="form"><input type="radio" name="fm" value="${f}" ${f === fm0 ? 'checked' : ''}>${x.img ? `<img src="${x.img}" alt="" loading="lazy">` : `<span>${tableSVG('ronde', 8, 0)}</span>`}<b>${x.n}</b><small>${x.p}</small></label>`).join('')}</div>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:end;margin-top:14px"><label class="note">Places par table<input class="in" name="sr" type="number" min="2" max="60" value="${sr0}"></label><label class="note">Nombre de tables<input class="in" name="nr" type="number" min="0" max="60" value="${nr0}"></label><label class="note">Tables des enfants<input class="in" name="nk" type="number" min="0" max="10" value="${+(cfg.nk ?? 1)}"></label><label class="note">Places par table d’enfants<input class="in" name="sk" type="number" min="2" max="20" value="${+cfg.sk || 8}"></label><label class="note">Places à la table d’honneur<input class="in" name="sh" type="number" min="2" max="20" value="${+cfg.sh || 8}"></label><button class="btn">${tabs.length ? 'Régénérer' : 'Générer le plan'}</button></div><p class="note" id="gencalc" style="margin:10px 0 0" data-n="${cible}"></p><p class="note" style="margin:6px 0 0">${sumN(din)} personnes au dîner dans la liste · ${tabs.reduce((a, t) => a + (+t.seats || 0), 0)} places dans le plan actuel${tabs.length ? ' · régénérer remet tout le monde dans « À placer »' : ''}</p>
-  <div class="chips" style="margin-top:12px"><span class="note" style="align-self:center">Nom des tables :</span><button type="button" class="kbtn" data-act="tnom" data-v="cle" aria-pressed="${!byAge}">une clé et un ruban</button><button type="button" class="kbtn" data-act="tnom" data-v="age" aria-pressed="${byAge}">notre âge, avec photos</button></div></form>
+  <div class="chips" style="margin-top:12px"><span class="note" style="align-self:center">Nom des tables :</span><button type="button" class="kbtn" data-act="tnom" data-v="cle" aria-pressed="${!byAge}">une clé et un ruban</button><button type="button" class="kbtn" data-act="tnom" data-v="age" aria-pressed="${byAge}">notre âge, avec photos</button></div></form></details>
   ${conf.filter((x) => x.same).map((x) => `<p class="warnline">⚠ ${esc(x.A.name)} et ${esc(x.B.name)} sont à la même table.</p>`).join('')}
   <div class="tp">
     <div class="tp-pool" style="display:flex;flex-direction:column;gap:16px">
@@ -1116,10 +1229,15 @@ function mapSVG(mini) {
     if (bute()) { ly = y + 15; while (bute()) ly += 17; }
     pris.push([east, ly]); posY[id] = [ly > y ? (east ? x + 11 : x - 11) : (east ? x - 16 : x + 16), ly];
   });
-  const pins = S.venues.filter((v) => v.lat && v.lng).map((v) => { const [x, y] = proj(+v.lat, +v.lng); const on = v.id === selVenue; return `<g data-act="selv" data-id="${esc(v.id)}" style="cursor:pointer"><path d="M${x} ${y} c-7 -10 -11 -15 -11 -21 a11 11 0 1 1 22 0 c0 6 -4 11 -11 21z" style="fill:${on ? 'var(--rose)' : '#8E7FA8'}" stroke="#FFFDF8" stroke-width="1.5"/><circle cx="${x}" cy="${y - 21}" r="4" fill="#C4A469"/>${mini ? '' : `<text x="${posY[v.id][0]}" y="${posY[v.id][1]}" text-anchor="${x > 200 ? 'end' : 'start'}" font-size="16" font-family="EB Garamond, serif" style="fill:var(--ink);stroke:var(--card)" stroke-width="4" paint-order="stroke">${esc(v.name)}</text>`}</g>`; }).join('');
-  const towns = TOWNS.map(([n, la, lo]) => { const [x, y] = proj(la, lo); return `<circle cx="${x}" cy="${y}" r="2.2" style="fill:var(--muted)"/><text x="${x + 6}" y="${y + 4}" font-size="${mini ? 16 : 13}" font-family="EB Garamond, serif" font-style="italic" style="fill:var(--muted)">${esc(n)}</text>`; }).join('');
-  const compass = '<g transform="translate(64 650)" stroke="#C4A469" stroke-width="1" fill="none"><circle r="22"/><circle r="17" stroke-width=".5"/><path d="M0 -30 L5 0 L0 30 L-5 0 Z M-30 0 L0 5 L30 0 L0 -5 Z" fill="#C4A469" fill-opacity=".35"/><text y="-36" text-anchor="middle" font-size="13" font-family="Cormorant Garamond, serif" fill="#C4A469" stroke="none">N</text></g>';
-  return `<svg class="map ${placing ? 'placing' : ''}" id="map" viewBox="0 0 400 730" role="img" aria-label="Carte de la Corse avec les lieux du mariage"><rect width="400" height="730" fill="#E9F7F6"/><rect x="8" y="8" width="384" height="714" fill="none" stroke="#C4A469" stroke-width="1"/><rect x="13" y="13" width="374" height="704" fill="none" stroke="#C4A469" stroke-width=".5"/><path d="${CORSE}" fill="none" stroke="#C8E5D9" stroke-width="9" stroke-linejoin="round" opacity=".6"/><path d="${CORSE}" style="fill:var(--card);stroke:var(--head)" stroke-width="1.2" stroke-linejoin="round"/>${compass}${towns}${pins}${mini ? '<text x="32" y="56" font-size="28" font-family="Cormorant Garamond, serif" style="fill:var(--head)">Les lieux</text><text x="32" y="80" font-size="15" font-style="italic" font-family="EB Garamond, serif" style="fill:var(--muted)">Toucher la carte pour l’ouvrir</text>' : ''}</svg>`;
+  const pins = S.venues.filter((v) => v.lat && v.lng).map((v) => { const [x, y] = proj(+v.lat, +v.lng); const on = v.id === selVenue || (!mini && route === 'lieux' && v.id === routeV); return `<g data-act="selv" data-id="${esc(v.id)}" style="cursor:pointer"><path d="M${x} ${y} c-7 -10 -11 -15 -11 -21 a11 11 0 1 1 22 0 c0 6 -4 11 -11 21z" style="fill:${on ? 'var(--rose)' : '#8E7FA8'}" stroke="#FFFDF8" stroke-width="1.5"/><circle cx="${x}" cy="${y - 21}" r="4" fill="#C4A469"/>${mini ? '' : `<text x="${posY[v.id][0]}" y="${posY[v.id][1]}" text-anchor="${x > 200 ? 'end' : 'start'}" font-size="16" font-family="EB Garamond, serif" style="fill:var(--ink);stroke:var(--card)" stroke-width="4" paint-order="stroke">${esc(placing || route !== 'lieux' ? v.name : v.name.split(',')[0])}</text>`}</g>`; }).join('');
+  const towns = TOWNS.filter(([n]) => mini || placing || route !== 'lieux' || !/Bastia|Rousse/.test(n)).map(([n, la, lo]) => { const [x, y] = proj(la, lo); return `<circle cx="${x}" cy="${y}" r="2.2" style="fill:var(--muted)"/><text x="${x + 6}" y="${y + 4}" font-size="${mini ? 16 : 13}" font-family="EB Garamond, serif" font-style="italic" style="fill:#5F5768;stroke:#FFFDF8;stroke-opacity:.75" stroke-width="3" paint-order="stroke">${esc(n)}</text>`; }).join('');
+  const route1 = !mini && !placing && route === 'lieux', T = route1 ? trajet() : null, ys = S.venues.filter((v) => v.lat && v.lng).map((v) => proj(+v.lat, +v.lng)[1]).concat(T ? T.P.map((p) => p[1]) : []), y0 = T ? Math.max(0, Math.min(...ys) - 52) : 0, vb = T ? [78, y0, 322, Math.max(300, Math.min(730 - y0, Math.max(...ys) - y0 + 40))] : [0, 0, 400, 730];
+  const compass = `<g transform="translate(${T ? 366 : 64} ${T ? vb[1] + vb[3] - 58 : 650})" stroke="#C4A469" stroke-width="1" fill="none"><circle r="22"/><circle r="17" stroke-width=".5"/><path d="M0 -30 L5 0 L0 30 L-5 0 Z M-30 0 L0 5 L30 0 L0 -5 Z" fill="#C4A469" fill-opacity=".35"/><text y="-36" text-anchor="middle" font-size="13" font-family="Cormorant Garamond, serif" fill="#C4A469" stroke="none">N</text></g>`;
+  const etape = (p, n, d) => `<g><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5" fill="#FFFDF8" stroke="#B0656A" stroke-width="2"/><text x="${p[0] + 11}" y="${p[1] + d}" text-anchor="start" font-size="16" font-family="EB Garamond, serif" style="fill:var(--ink);stroke:#FFFDF8" stroke-width="4" paint-order="stroke">${n}</text></g>`;
+  const chemin = T ? `<path id="chemin" d="${T.d1}${T.d2}" fill="none" stroke="#B0656A" stroke-width="1.8" stroke-dasharray="1 5" stroke-linecap="round" opacity=".8"/><path id="fait" d="${T.d1}${T.d2}" pathLength="100" fill="none" stroke="#C2A06A" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0 200"/>${etape(T.P[0], 'Talasani', 5)}${etape(T.P[1], 'Bastia', 5)}` : '';
+  const voit = T ? '<g id="voit" class="voit" role="slider" tabindex="0" aria-label="La voiture : déplacez-la le long du trajet" aria-valuemin="0" aria-valuemax="100"><rect x="-38" y="-24" width="76" height="46" rx="10" fill="transparent" stroke="transparent"/><g><image href="img/auto.webp" x="-29" y="-11" width="58" height="21"/></g></g>' : '';
+  const W = vb[2], H = vb[3], cadre = (k, w) => `<rect x="${vb[0] + k}" y="${vb[1] + k}" width="${W - 2 * k}" height="${H - 2 * k}" fill="none" stroke="#C4A469" stroke-width="${w}"/>`;
+  return `<svg class="map ${placing ? 'placing' : ''}" id="map" viewBox="${vb.map((x) => +x.toFixed(1)).join(' ')}" role="${mini ? 'img' : 'group'}" aria-label="Carte de la Corse avec les lieux du mariage"><defs><pattern id="rel" patternUnits="userSpaceOnUse" x="38" y="10" width="366" height="732"><image href="img/relief.webp" width="366" height="732" preserveAspectRatio="none"/></pattern><linearGradient id="mer" x1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCEEF4"/><stop offset=".55" stop-color="#CFE3F0"/><stop offset="1" stop-color="#DCD9EE"/></linearGradient></defs><rect width="400" height="730" fill="url(#mer)"/><path d="${CORSE}" fill="none" stroke="#FFFDF8" stroke-width="13" stroke-linejoin="round" opacity=".45"/><path d="${CORSE}" fill="none" stroke="#FFFDF8" stroke-width="5" stroke-linejoin="round" opacity=".7"/><path d="${CORSE}" fill="url(#rel)" stroke="#A08457" stroke-width="1.1" stroke-linejoin="round"/>${cadre(8, 1)}${cadre(13, .5)}${compass}${towns}${chemin}${pins}${voit}${mini ? '<text x="32" y="56" font-size="28" font-family="Cormorant Garamond, serif" style="fill:var(--head)">Les lieux</text><text x="32" y="80" font-size="15" font-style="italic" font-family="EB Garamond, serif" style="fill:var(--muted)">Toucher la carte pour l’ouvrir</text>' : ''}</svg>`;
 }
 /* ---------- formes de tables et clés ---------- */
 const FORMES = {
@@ -1223,12 +1341,12 @@ V.lieux = () => {
   const pv = S.venues.find((v) => v.id === placing), din = S.venues.filter((v) => vKind(v) === 'diner'), oth = S.venues.filter((v) => vKind(v) !== 'diner');
   const ord = din.slice().sort((a, b) => (a.st === 'Écarté') - (b.st === 'Écarté') || (vScore(b) ?? -1) - (vScore(a) ?? -1) || (a.o || 0) - (b.o || 0));
   const card = (v) => { const [n, t] = vAns(v), sc = vScore(v), d = vKind(v) === 'diner'; return `<a class="card vcard ${v.st === 'Écarté' ? 'out' : ''}" href="#lieu-${esc(v.id)}" id="v-${esc(v.id)}"><span class="vpic ${d ? '' : 'plat'}">${vCover(v)}${sc != null ? `<b class="vnote">${f1(sc)}<small>/20</small></b>` : ''}</span><span class="vtxt"><b class="bcn">${esc(v.name)}</b><span class="note">${[v.ville, v.st, v.vis ? 'visite le ' + dLbl(v.vis, false) : v.prop && v.st === 'À visiter' ? 'visite proposée : ' + v.prop : ''].filter(Boolean).map(esc).join(' · ')}</span>${d ? `<span class="vtot">${eur(vBud(v).tot)} <small class="note">le mariage ici</small></span>` : ''}<span class="bar"><i class="s" style="width:${n / t * 100}%"></i></span><span class="note">${n} réponse${n > 1 ? 's' : ''} sur ${t}${comsOf(v).length ? ' · ' + comsOf(v).length + ' commentaire' + (comsOf(v).length > 1 ? 's' : '') : ''}</span></span></a>`; };
-  return head('Lieux & carte', 'Les lieux à visiter', 'Une fiche par lieu : photos, questions, budget et avis de chacun. Touchez un lieu pour l’ouvrir et le remplir pendant la visite.') + `
-  <form class="card vnew" data-form="venue"><h2 style="margin:0;font-size:24px">Ajouter un lieu</h2><p class="note" style="margin:4px 0 12px">Sa fiche, ses questions, son budget et sa place dans les comparatifs se créent tout seuls.</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px"><input class="in" name="name" required placeholder="Nom du lieu" aria-label="Nom du lieu"><input class="in" name="ville" placeholder="Village ou ville" aria-label="Village ou ville"><input class="in" name="tel" inputmode="tel" placeholder="Téléphone" aria-label="Téléphone"><input class="in" name="site" inputmode="url" placeholder="Site ou annonce" aria-label="Site ou annonce"><select class="sel" name="kind" aria-label="Pour quoi ?"><option value="diner">Dîner et soirée</option><option value="eglise">Église</option><option value="mairie">Mairie</option></select><button class="btn">Créer la fiche</button></div></form>
+  return head('Lieux & carte', 'Les lieux à visiter', 'De la mairie à l’église, puis au dîner. Une fiche par lieu : photos, questions, budget et avis de chacun.') + `
+  ${placing ? `<div class="card" style="padding:12px;max-width:560px;margin:0 auto 24px"><p class="banner" style="margin:0 0 10px;padding:10px 12px;background:var(--soft)">Touchez la carte pour placer « ${esc(pv ? pv.name : '')} ». <button type="button" class="btn sm ghost" data-act="placeoff">Annuler</button></p>${mapSVG(false)}</div>` : decRoute()}
+  <details class="card mnew" data-k="vnew" ${openSet.has('vnew') ? 'open' : ''}><summary>Ajouter un lieu</summary><form data-form="venue"><p class="note" style="margin:0 0 12px">Sa fiche, ses questions, son budget et sa place dans les comparatifs se créent tout seuls.</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px"><input class="in" name="name" required placeholder="Nom du lieu" aria-label="Nom du lieu"><input class="in" name="ville" placeholder="Village ou ville" aria-label="Village ou ville"><input class="in" name="tel" inputmode="tel" placeholder="Téléphone" aria-label="Téléphone"><input class="in" name="site" inputmode="url" placeholder="Site ou annonce" aria-label="Site ou annonce"><select class="sel" name="kind" aria-label="Pour quoi ?"><option value="diner">Dîner et soirée</option><option value="eglise">Église</option><option value="mairie">Mairie</option></select><button class="btn">Créer la fiche</button></div></form></details>
   <div class="vgrid">${ord.map(card).join('') || '<div class="empty">Ajoutez le premier lieu à visiter.</div>'}</div>
   ${din.length > 1 ? `<h2 style="font-size:30px;text-align:center;margin:36px 0 12px">Le tableau des visites</h2><div class="card scroll" style="padding:10px 14px"><table class="vtab"><thead><tr><th>Lieu</th><th>Places assises</th><th>Traiteur</th><th>Heure limite</th><th>Location</th><th>Mariage ici</th><th>Note</th></tr></thead><tbody>${ord.map((v) => { const b = vBud(v), tr = VTR.find((x) => x[0] === (v.trait || '')) || VTR[0]; return `<tr class="${v.st === 'Écarté' ? 'out' : ''}"><td><a href="#lieu-${esc(v.id)}">${esc(v.name)}</a></td><td>${esc(v.cap || '–')}</td><td>${esc(tr[0] ? tr[1].split(' :')[0] : '–')}</td><td>${esc(v.heure || '–')}</td><td>${b.own.loc ? eur(b.val.loc) : Array.isArray(v.prix) ? esc(fr0(v.prix[0]) + ' à ' + eur(v.prix[1])) : '–'}</td><td>${eur(b.tot)}</td><td>${vScore(v) != null ? f1(vScore(v)) : '–'}</td></tr>`; }).join('')}</tbody></table></div>` : ''}
-  <h2 style="font-size:30px;text-align:center;margin:36px 0 12px">Sur la carte</h2>
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start"><div class="card" style="padding:12px">${placing ? `<p class="banner" style="margin:0 0 10px;padding:10px 12px;background:var(--soft)">Touchez la carte pour placer « ${esc(pv ? pv.name : '')} ». <button type="button" class="btn sm ghost" data-act="placeoff">Annuler</button></p>` : ''}${mapSVG(false)}</div><div class="vgrid" style="grid-template-columns:1fr">${oth.map(card).join('')}</div></div>`;
+  ${oth.length ? `<h2 style="font-size:30px;text-align:center;margin:36px 0 12px">La mairie et l’église</h2><div class="vgrid">${oth.map(card).join('')}</div>` : ''}`;
 };
 V.lieu = () => {
   const v = S.venues.find((x) => x.id === arg);
@@ -1276,8 +1394,9 @@ V.comparatifs = () => {
         <button type="button" class="btn sm ghost" style="margin-top:10px;color:var(--rose)" data-act="del" data-c="cands" data-id="${esc(c.id)}">Retirer du comparatif</button>
       </details></div><div class="score">${r.score != null ? `<b>${f1(r.score)}</b><br><span class="note">/20</span>` : '<span class="note">à noter</span>'}</div></article>`;
   };
-  return head('Comparatifs', 'Noter, comparer, choisir', 'Après chaque visite ou rendez-vous, chacun note selon les critères (1 à 5 étoiles). Les critères importants comptent plus. La note finale sur 20 fait la moyenne de tout le monde et classe les options.') + `
+  return head('Comparatifs', 'Noter, comparer, choisir', 'Après chaque visite, chacun met ses étoiles. La balance penche vers la meilleure des deux options, et le classement se fait plus bas.') + `
   <div class="chips" style="margin-bottom:16px">${S.ecats.map((c) => `<button type="button" class="chip" data-act="cat" data-id="${esc(c.id)}" aria-pressed="${c.id === catSel}">${esc(c.name)} <span class="note" style="color:inherit;opacity:.7">${S.cands.filter((x) => x.cat === c.id).length}</span></button>`).join('')}<form class="row" data-form="ecat" style="gap:6px"><input class="in" name="name" style="width:200px;min-height:40px" placeholder="Nouvelle catégorie" aria-label="Nouvelle catégorie"><button class="btn sm">+</button></form></div>
+  ${decBalance(cat, list)}
   ${cat ? `<div class="grid g2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-bottom:16px">
     <form class="card" data-form="cand"><h2 style="font-size:24px">Ajouter une option</h2><div class="row"><input class="in" name="name" required placeholder="${esc(cat.name)} : nom" aria-label="Nom"><input class="in" name="price" inputmode="decimal" placeholder="Prix €" aria-label="Prix" style="flex:0 1 120px"><button class="btn sm">Ajouter</button></div></form>
     <details class="card" data-k="crit${esc(cat.id)}" ${openSet.has('crit' + cat.id) ? 'open' : ''}><summary>Les critères de « ${esc(cat.name)} » (${cat.crits.length})</summary>${cat.crits.map((k, i) => `<div class="row" style="margin:6px 0;flex-wrap:nowrap"><input class="in" value="${esc(k.l)}" data-crit="${i}" data-cf="l" aria-label="Critère"><select class="sel" style="width:120px;flex:none" data-crit="${i}" data-cf="w" aria-label="Importance">${[[1, 'Normal'], [2, 'Important'], [3, 'Essentiel']].map(([v, l]) => `<option value="${v}" ${+k.w === v ? 'selected' : ''}>${l}</option>`).join('')}</select><button type="button" class="x" data-act="delcrit" data-i="${i}" aria-label="Supprimer le critère">×</button></div>`).join('')}<form class="row" data-form="crit" style="margin-top:8px"><input class="in" name="l" placeholder="Nouveau critère" aria-label="Nouveau critère"><button class="btn sm">Ajouter</button></form></details>
@@ -1287,8 +1406,9 @@ V.comparatifs = () => {
 V.prestataires = () => {
   const cols = ['À contacter', 'Devis demandés', 'Rendez-vous', 'Réservé'];
   const tot = S.vendors.filter((v) => v.st === 3).reduce((a, v) => a + num(v.price), 0);
-  return head('Prestataires', 'Du premier appel à la réservation', `Chaque carte avance d’une colonne. Notez le nom, le contact et le devis : ${eur(tot)} réservés pour l’instant. Pour départager plusieurs devis, utilisez les comparatifs.`) + `
-  <div class="scroll"><div class="kan">${cols.map((c, ci) => { const vs = S.vendors.filter((v) => (v.st || 0) === ci); return `<div class="col"><h3><span>${c}</span><span class="tag">${vs.length}</span></h3>${vs.map((v) => `<div class="vc" style="border-top:2px solid ${ci === 3 ? 'var(--sagedk)' : 'var(--gold)'}"><b style="font-weight:500">${esc(v.cat)}</b><input class="in" value="${esc(v.name)}" placeholder="Nom du prestataire" data-f="vendors:${esc(v.id)}:name" aria-label="Nom du prestataire"><div class="row" style="flex-wrap:nowrap"><input class="in" inputmode="decimal" value="${num(v.price) || ''}" placeholder="Devis €" data-f="vendors:${esc(v.id)}:price:n" aria-label="Devis en euros"><input class="in" value="${esc(v.contact)}" placeholder="Contact" data-f="vendors:${esc(v.id)}:contact" aria-label="Contact"></div><div class="row" style="flex-wrap:nowrap"><button class="x" type="button" data-act="mv" data-id="${esc(v.id)}" data-d="-1" aria-label="Reculer" ${ci === 0 ? 'disabled' : ''}>←</button><button class="btn sm" style="flex:1" type="button" data-act="mv" data-id="${esc(v.id)}" data-d="1" ${ci === 3 ? 'disabled' : ''}>${ci === 3 ? 'Réservé ✓' : ci === 2 ? 'Réserver' : 'Avancer →'}</button><button class="x" type="button" data-act="del" data-c="vendors" data-id="${esc(v.id)}" aria-label="Supprimer">×</button></div></div>`).join('')}</div>`; }).join('')}</div></div>
+  return head('Prestataires', 'Du premier appel à la réservation', `Une lanterne par métier. Notez le nom, le contact et le devis : ${eur(tot)} réservés pour l’instant.`) + `
+  ${decTerrasse()}
+  <div class="scroll"><div class="kan">${cols.map((c, ci) => { const vs = S.vendors.filter((v) => (v.st || 0) === ci); return `<div class="col"><h3><span>${c}</span><span class="tag">${vs.length}</span></h3>${vs.map((v) => `<div class="vc" id="vc-${esc(v.id)}" style="border-top:2px solid ${ci === 3 ? 'var(--sagedk)' : 'var(--gold)'}"><div class="lt"><b style="font-weight:500">${esc(v.cat)}</b><span class="lant" style="--g:${LUM[ci]}" aria-hidden="true">${LANT()}</span></div><input class="in" value="${esc(v.name)}" placeholder="Nom du prestataire" data-f="vendors:${esc(v.id)}:name" aria-label="Nom du prestataire"><div class="row" style="flex-wrap:nowrap"><input class="in" inputmode="decimal" value="${num(v.price) || ''}" placeholder="Devis €" data-f="vendors:${esc(v.id)}:price:n" aria-label="Devis en euros"><input class="in" value="${esc(v.contact)}" placeholder="Contact" data-f="vendors:${esc(v.id)}:contact" aria-label="Contact"></div><div class="row" style="flex-wrap:nowrap"><button class="x" type="button" data-act="mv" data-id="${esc(v.id)}" data-d="-1" aria-label="Reculer" ${ci === 0 ? 'disabled' : ''}>←</button><button class="btn sm" style="flex:1" type="button" data-act="mv" data-id="${esc(v.id)}" data-d="1" ${ci === 3 ? 'disabled' : ''}>${ci === 3 ? 'Réservé ✓' : ci === 2 ? 'Réserver' : 'Avancer →'}</button><button class="x" type="button" data-act="del" data-c="vendors" data-id="${esc(v.id)}" aria-label="Supprimer">×</button></div></div>`).join('')}</div>`; }).join('')}</div></div>
   <form class="card row" data-form="vendor" style="margin-top:16px"><input class="in" name="cat" required placeholder="Ajouter un prestataire (ex. : calligraphe, quatuor à cordes)" aria-label="Type de prestataire"><button class="btn sm">Ajouter</button></form>`;
 };
 const AREAS = ['Décoration', 'Fleurs', 'Papeterie', 'Tenues', 'Table corse', 'Musique & animations', 'Cadeaux invités'];
@@ -1311,7 +1431,7 @@ const BK = [
   ['lieux', 'Mairie et église', () => `${bH('La mairie de Talasani')}${bL(['Deux compositions de roses blanches et d’olivier de part et d’autre du bureau du maire.', 'À la sortie, pluie de pétales séchés lilas et blancs, dans des cônes de papier.'])}${bH('L’église de la citadelle')}<div class="duo">${bI('oliviers', 'Oliviers en pot et bougies sous verre')}<div>${bL(['<b>Une allée d’oliviers en pot</b> et de bougies sous verre, façon mariage royal.', 'Bouts de banc : olivier et gypsophile noués d’un ruban de soie.', 'La gazette de la cérémonie posée sur chaque place.', 'Après la messe, les oliviers partent au dîner.'])}</div></div>${bT(['Moment', 'Musique', 'L’idée'], [['Installation', 'Orgue', 'Des airs doux'], ['Entrées', 'Orgue', 'Baptiste, les témoins, puis la mariée'], ['Psaume', 'L’amie de maman', 'Sa voix seule, sans micro'], ['Consentements', 'Silence', 'On laisse entendre les « oui »'], ['Bénédiction', 'La confrérie', 'Un chant sacré de leur répertoire'], ['Signature', 'Felì', 'Une chanson, celle qui nous ressemble'], ['Sortie', 'Tous ensemble', 'Dio vi salvi Regina, et les ombrelles s’ouvrent']])}<div class="duo">${bI('ombrelles', 'Ombrelles blanches et lilas')}<div>${bL(['Cinquante ombrelles à partager, blanches et quelques lilas.', 'La confrérie chante sur le parvis, puis photo de groupe.', 'De l’eau fraîche et des éventails avant de reprendre la route.'])}</div></div><p class="note">En France, le mariage civil passe toujours avant le mariage religieux. Pour commencer la journée à l’église, on peut faire la mairie la veille.</p>`],
   ['repas', 'Apéritif et repas', () => `<p>L’apéritif fait circuler, le service à table fait le côté princier. Quatre ou cinq ateliers suffisent, plus des bouchées sur plateau.</p>${bT(['Atelier', 'Ce qu’on sert', 'À savoir'], [['Charcuterie et fromages', 'Lonzu, coppa, prisuttu, fromages, confiture de figue', 'Le figatellu est une charcuterie d’hiver'], ['Burrata', 'Tomates anciennes, huile d’olive corse, basilic', 'Au froid jusqu’au service'], ['Huîtres de Diana', 'Ouvertes devant les invités', 'Sur glace, avec un écailler'], ['Beignets', 'Au brocciu et aux herbes', 'Brocciu frais jusqu’en mai ou juin : à confirmer'], ['Le bar des mariés', 'Patrimonio, muscat, cocktail signature, eaux aromatisées', 'Un choix sans alcool aussi soigné']])}${bI('table', 'Assiette à liseré doré, serviette lilas et chemin de roses', 'L’esprit des tables : lin ivoire, liseré doré, fleurs basses et bougies.')}${bL(['<b>Le traiteur : Multari.</b> À demander d’abord : la date, et le service à table pour 200.', 'Entrée et plat servis à l’assiette, un serveur pour 10 à 12 invités.', 'Une option végétarienne et un menu enfant, dès le premier devis.'])}<div class="duo">${bI('gateau', 'Gâteau ivoire à étages, orné de roses')}<div>${bH('Les desserts, en buffet')}${bL(['Le gâteau des mariés, découpé juste avant le bal.', 'Fiadone, canistrelli, tartelettes à la châtaigne.', 'Glaces au citron, à la myrte et au miel, fruits de saison.', 'On sort les desserts en deux fois, à cause de la chaleur.'])}</div></div>`],
   ['musique', 'Musique et surprises', () => `${bT(['Heure', 'Moment', 'Musique'], [['20 h 50', 'Chacun trouve sa clé', 'Le quatuor joue en fond'], ['21 h', 'Entrée des mariés', 'Un tube que tout le monde reconnaît, par le quatuor'], ['21 h 10', 'Entrée servie', 'Quatuor, assez doux pour se parler'], ['21 h 40', 'Entre les deux plats', 'Pause du quatuor, un discours court'], ['21 h 55', 'Plat servi', 'Quatuor, et peut-être le jeu du quatuor'], ['22 h 30', 'Fin du plat', 'Felì, trois ou quatre chansons'], ['23 h', 'Desserts', 'Un ou deux discours, puis champagne'], ['23 h 30', 'Le bal', 'Valse, bal des couleurs, puis DJ']])}<p class="note">Le jeu du quatuor est en discussion avec les témoins. <a href="#dossier-te01">Donner mon avis</a></p>${bI('paniers', 'Pantoufles, tongs et lunettes noires et blanches', 'Pantoufles, tongs, et lunettes noires ou blanches, cœur ou classiques.')}${bT(['Accessoire', 'Quantité', 'Mise en scène'], [['Ombrelles blanches', '50', 'À la sortie de l’église'], ['Pantoufles', '100 paires', 'Près de la piste, un nœud cousu sur chacune'], ['Tongs', '50 paires', 'À côté, surtout du 37 au 40'], ['Lunettes noires et blanches', '60 paires', 'Au photobooth'], ['Lunettes drôles', '200 paires', 'À l’ouverture du bal, pas avant les photos'], ['Éventails', 'À voir', 'Sur les bancs de l’église']])}${bL(['<b>Peintre de mariage :</b> choisir la scène à l’avance, une place à l’ombre avec vue.', '<b>Message vidéo :</b> dans un coin calme, une borne ou une tablette avec une petite lumière.', '<b>Jeux en bois :</b> pour les enfants, à l’ombre : quilles, anneaux, palets, mikado géant.', '<b>Voiture ancienne</b> avec chauffeur, rubans de soie et olivier.'])}`],
-  ['papier', 'Papeterie', () => `${bI('faire', 'Faire-part ivoire, enveloppe lilas et sceau de cire', 'Papier ivoire, enveloppe lilas, sceau de cire et brin d’olivier.')}${bT(['Pièce', 'Quand', 'L’idée'], [['Save the date', 'Juin 2028', 'Façon gazette : « réservez vos avions et vos bateaux »'], ['Faire-part', 'Fin janvier 2029', 'Papier épais, calligraphie, sceau de cire'], ['Gazette de la cérémonie', 'Juin 2029', 'Le déroulé de l’église, les chants, notre histoire et un jeu'], ['Menus et marque-places', 'Juin 2029', 'Encre mauve, brin de myrte'], ['Panneaux', 'Le jour même', 'Bienvenue, ombrelles, pantoufles, message vidéo']])}${bH('Le faire-part à ouvrir sur le téléphone')}<p>L’idée est gardée : le papier pour le bel objet, et un lien à ouvrir, dans le même décor que cette page d’accueil.</p>${bL(['<b>L’ouverture.</b> Des portes ou une enveloppe scellée, qu’on ouvre du doigt sur Talasani peint à l’aquarelle.', '<b>Le soleil.</b> L’invité le fait glisser, et la journée passe de la mairie au bal.', '<b>Le cadran solaire.</b> Les jours, les heures, les minutes et les secondes jusqu’au grand jour.', '<b>Les petites surprises.</b> Une vitre à frotter, des volets qui s’ouvrent sur le programme, le menu, les hôtels.', '<b>La réponse en ligne.</b> Présence, nombre d’enfants et allergies, rangés tout seuls dans la liste des invités.'])}<p class="note">Première version avec le save the date, en juin 2028. Version complète avec le faire-part, fin janvier 2029. <a href="#accueil">Revoir les effets sur l’accueil</a></p>${bH('À écrire sur le faire-part')}${bL(['La tenue de soirée, et des talons larges pour les pavés de la citadelle.', 'Les navettes et les hôtels conseillés.', 'La date limite de réponse : fin avril 2029, avec les allergies et le nombre d’enfants.'])}`],
+  ['papier', 'Papeterie', () => `${bI('faire', 'Faire-part ivoire, enveloppe lilas et sceau de cire', 'Papier ivoire, enveloppe lilas, sceau de cire et brin d’olivier.')}${bT(['Pièce', 'Quand', 'L’idée'], [['Save the date', 'Juin 2028', 'Façon gazette : « réservez vos avions et vos bateaux »'], ['Faire-part', 'Fin janvier 2029', 'Papier épais, calligraphie, sceau de cire'], ['Gazette de la cérémonie', 'Juin 2029', 'Le déroulé de l’église, les chants, notre histoire et un jeu'], ['Menus et marque-places', 'Juin 2029', 'Encre mauve, brin de myrte'], ['Panneaux', 'Le jour même', 'Bienvenue, ombrelles, pantoufles, message vidéo']])}${bH('Le faire-part à ouvrir sur le téléphone')}<p>L’idée est gardée : le papier pour le bel objet, et un lien à ouvrir, dans le même décor que cette page d’accueil.</p>${bL(['<b>L’ouverture.</b> Des portes ou une enveloppe scellée, qu’on ouvre du doigt sur Talasani peint à l’aquarelle.', '<b>Le soleil.</b> L’invité le fait glisser, et la journée passe de la mairie au bal.', '<b>Le cadran solaire.</b> Les jours, les heures, les minutes et les secondes jusqu’au grand jour.', '<b>Les petites surprises.</b> La lettre cachetée, l’arche qui fleurit à chaque réponse, l’éventail pour le menu, le programme et les hôtels.', '<b>La réponse en ligne.</b> Présence, nombre d’enfants et allergies, rangés tout seuls dans la liste des invités.'])}<p class="note">Première version avec le save the date, en juin 2028. Version complète avec le faire-part, fin janvier 2029. <a href="#accueil">Revoir les effets sur l’accueil</a></p>${bH('À écrire sur le faire-part')}${bL(['La tenue de soirée, et des talons larges pour les pavés de la citadelle.', 'Les navettes et les hôtels conseillés.', 'La date limite de réponse : fin avril 2029, avec les allergies et le nombre d’enfants.'])}`],
   ['conseils', 'Conseils de fin juin', () => `${bL(['<b>Caler la journée sur la chaleur.</b> Église vers 17 h, apéritif quand l’air fraîchit.', '<b>Protéger les fleurs.</b> Livrées au plus près du jour J, installées le plus tard possible.', '<b>Aucun lâcher de lanternes.</b> Le risque d’incendie est réel. Bougies uniquement sous verre.', '<b>Prévoir le vent.</b> Lester l’arche, les nappes et les tentes.', '<b>Organiser les trajets.</b> Navettes ; personne ne reprend la route après la soirée.', '<b>Prévenir tôt le continent.</b> Save the date un an avant, chambres bloquées.', '<b>Réserver tôt sur l’île.</b> Peu de prestataires en haute saison.', '<b>Vérifier la mairie.</b> L’un de nous, ou l’un de nos parents, doit avoir son domicile ou sa résidence à Talasani.', '<b>Un plan B écrit.</b> Pour la pluie, le vent et un prestataire absent.', '<b>Quelqu’un tient le planning le jour J.</b> Ni nous, ni maman, ni les témoins.'])}${bH('La trousse de secours des témoins')}${bL(['Épingles, fil et aiguille, ruban double face, détachant', 'Pansements, paracétamol, mouchoirs', 'Batterie de téléphone, chargeurs, liste imprimée des prestataires', 'Rouge à lèvres, épingles à cheveux, déodorant, eau'])}`]
 ];
 const avisDoc = (k) => S.topics.find((x) => x.id === 'bk_' + k) || { id: 'bk_' + k };
@@ -1320,10 +1440,9 @@ V.theme = () => {
   const area = ideaArea || '', kept = S.ideas.filter((i) => i.keep).length;
   const imgs = S.moods.filter((m) => m.kind === 'img'), links = S.moods.filter((m) => m.kind === 'link'), shown = AREAS.filter((a) => !area || a === area);
   const cur = bkSel === 'idees' ? null : BK.find((x) => x[0] === bkSel) || BK[0];
-  const tab = (k, n) => `<button type="button" class="chip" data-act="bk" data-k="${k}" aria-pressed="${cur ? cur[0] === k : k === 'idees'}">${n}</button>`;
   if (cur) loadNames([...new Set(comsOf(avisDoc(cur[0])).map(([, c]) => c.by))]);
-  return head('Le thème', 'Princier, Bridgerton, corse', 'Le book, chapitre par chapitre. Dites ce que vous en pensez en bas de chaque page.') + `
-  <div class="chips bkt">${BK.map(([k, n]) => tab(k, n)).join('')}${tab('idees', 'Nos idées et images')}</div>
+  return head('Le thème', 'Princier, Bridgerton, corse', 'Le book, chapitre par chapitre. Donnez votre avis en bas de chaque page.') + `
+  ${decEventail()}
   ${cur ? `<article class="card bkp"><h2>${cur[1]}</h2>${esp(cur[2]())}</article><section class="card vsec"><h2>Votre avis sur cette page</h2>${thread('topics', 'bk_' + cur[0], avisDoc(cur[0]))}</section>` : `<div class="row" style="justify-content:space-between;margin-bottom:12px"><div class="chips"><button type="button" class="chip" data-act="area" data-k="" aria-pressed="${!area}">Tout</button>${AREAS.map((a) => `<button type="button" class="chip" data-act="area" data-k="${esc(a)}" aria-pressed="${area === a}">${esc(a)}</button>`).join('')}</div><span class="note">${kept} idée${kept > 1 ? 's' : ''} gardée${kept > 1 ? 's' : ''}</span></div>
   <div class="grid g3">${shown.map((a) => `<section class="card"><h2 style="font-size:26px">${esc(a)}</h2>${S.ideas.filter((i) => i.area === a).map((i) => `<div class="idea ${i.keep ? 'keep' : ''}"><button type="button" class="heart" data-act="keep" data-id="${esc(i.id)}" aria-pressed="${!!i.keep}" aria-label="Garder cette idée">♥</button><div style="flex:1"><b style="font-weight:500">${esc(i.t)}</b>${i.d ? `<br><span class="note">${esc(i.d)}</span>` : ''}</div><button type="button" class="x" style="width:36px;height:36px" data-act="del" data-c="ideas" data-id="${esc(i.id)}" aria-label="Supprimer l'idée">×</button></div>`).join('')}<form class="row" data-form="idea" data-area="${esc(a)}" style="margin-top:8px"><input class="in" name="t" placeholder="Ajouter une idée" aria-label="Nouvelle idée"><button class="btn sm">+</button></form></section>`).join('')}</div>
   <div class="card" style="margin-top:22px"><h2>Le moodboard</h2>
@@ -1609,7 +1728,7 @@ function meetCard(x, open) {
   const yes = by('oui'), no = by('non'), maybe = by('peut-être');
   const ag = agendaOf(x);
   const btn = (v, l) => `<button type="button" class="chip" data-act="rsvp" data-id="${esc(x.id)}" data-v="${v}" aria-pressed="${mine === v}">${l}</button>`;
-  return `<details class="card meet" style="padding:0;margin-bottom:14px;border-left:4px solid ${x.g === 'maman' ? 'var(--wis)' : 'var(--gold)'}" data-k="m${esc(x.id)}" ${open ? 'open' : ''}>
+  return `<details class="card meet" style="padding:0;margin-bottom:14px;border-left:4px solid ${x.g === 'maman' ? 'var(--wis)' : 'var(--gold)'}" id="m-${esc(x.id)}" data-k="m${esc(x.id)}" ${open ? 'open' : ''}>
   <summary style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;cursor:pointer;flex-wrap:wrap"><span><b style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:500">${esc(meetWhen(x))}</b><br><span class="note">${esc(MGRP[x.g] || 'Réunion')} · ${esc(x.th)}</span></span><span class="note" style="text-align:right">${yes.length} présent${yes.length > 1 ? 's' : ''}${no.length ? ' · ' + no.length + ' absent' + (no.length > 1 ? 's' : '') : ''}${ag.length ? ' · ' + ag.length + ' sujet' + (ag.length > 1 ? 's' : '') + ' ajouté' + (ag.length > 1 ? 's' : '') : ''}${mine ? '' : '<br><span class="tag">votre réponse ?</span>'}</span></summary>
   <div style="padding:4px 20px 20px">
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:end;margin-bottom:12px"><label class="note">Jour<input class="in" type="date" value="${esc(x.date)}" data-f="meetings:${esc(x.id)}:date"></label><label class="note">Heure<input class="in" type="time" value="${esc(x.heure)}" data-f="meetings:${esc(x.id)}:heure"></label><label class="note" style="grid-column:span 2">Lieu ou lien visio<input class="in" value="${esc(x.lieu)}" placeholder="Chez maman, ou le lien de la visio" data-f="meetings:${esc(x.id)}:lieu"></label></div>
@@ -1641,7 +1760,7 @@ V.reunions = () => {
   const list = meetPast ? past : up.slice(1);
   const myName = names[me] !== undefined ? names[me] : '';
   const needName = db && me !== 'moi' && (!myName || myName.includes('@'));
-  return head('Les réunions', 'Le carnet des réunions', 'Une réunion par mois avec maman, une par trimestre avec les témoins. Répondez si vous serez là, et ajoutez vos sujets à l’ordre du jour : tout le monde les voit aussitôt.') + `
+  return head('Les réunions', 'Le carnet des réunions', 'Une réunion par mois avec maman, une par trimestre avec les témoins. Répondez si vous serez là, et ajoutez vos sujets à l’ordre du jour : tout le monde les voit aussitôt.') + decLettre(S.meetings.filter((x) => meetEnd(x) >= now).sort(meetSort)[0]) + `
   <div class="grid g2 rtop">${(() => { const T1 = S.meetings.filter((x) => x.g === 'temoins' && meetEnd(x) >= now && topicsOf(x.id).length).sort(meetSort)[0], n = T1 ? myTodo().filter((x) => x.m === T1.id).length : 0; return `<a class="card rcard" href="#book"><img src="img/vague.webp" alt=""><span><small>Édition du ${BOOK.maj}</small><b>Le book du mariage</b><em>Le feuilleter ou le télécharger en PDF</em></span></a><a class="card rcard" href="#tenues"><img src="img/etoffes.webp" alt=""><span><small>Pour les parents et les proches</small><b>La famille en pastel</b><em>Les tenues : couleurs, silhouettes, adresses</em></span></a><a class="card rcard" href="#carnet"><img src="img/f-glycine.webp" alt=""><span><small>Privé, avec un code</small><b>Le carnet secret</b><em>Réservé à Cathy</em></span></a>${T1 ? `<a class="card rcard" href="#dossier-${esc(T1.id)}"><img src="img/porte.webp" alt=""><span><small>${esc(moisLbl(T1.date ? T1.date.slice(0, 7) : T1.mo))}, avec les témoins</small><b>Le dossier à préparer</b><em>${topicsOf(T1.id).length} sujets${n ? ' · ' + n + ' attendent votre avis' : ' · merci pour vos réponses'}</em></span></a>` : ''}`; })()}</div>
   ${needName ? `<form class="card row" data-form="prenom" style="margin-bottom:16px"><span class="note" style="flex:1 1 220px">Comment doit-on vous appeler dans les réponses ?</span><input class="in" name="n" required placeholder="Votre prénom" aria-label="Votre prénom" style="flex:1 1 160px"><button class="btn sm">Enregistrer</button></form>` : ''}
   <div class="row" style="justify-content:space-between;margin-bottom:14px"><div class="chips">${[['tous', 'Toutes'], ['maman', 'Avec maman'], ['temoins', 'Avec les témoins']].map(([k, l]) => `<button type="button" class="chip" data-act="mgrp" data-k="${k}" aria-pressed="${meetGrp === k}">${l}</button>`).join('')}</div><button type="button" class="chip" data-act="mpast" aria-pressed="${meetPast}">${meetPast ? 'Voir les réunions à venir' : 'Voir les réunions passées (' + past.length + ')'}</button></div>
@@ -1663,7 +1782,7 @@ function render() {
   bindView();
   if (route === 'planning') animateFill();
   if (route === 'tables') genCalc();
-  bindBook(); voile(neuf); neuf = false;
+  bindBook(); voile(neuf); decor(neuf); neuf = false;
 }
 let neuf = true;
 function navSoleil() { const ca = $('#nav [aria-current=page]'), n = $('#navs'); if (!ca || !n) return; n.style.width = ca.offsetWidth + 'px'; n.style.transform = 'translateX(' + ca.offsetLeft + 'px)'; }
@@ -1718,7 +1837,7 @@ const ACT = {
   topdel: (t) => { const x = S.topics.find((q) => q.id === t.dataset.id); if (x) confirmDlg('Retirer « ' + x.t + ' » du dossier ? Les votes et les commentaires partent avec.', () => del('topics', x.id), 'Retirer'); },
   comdel: (t) => { confirmDlg('Effacer votre commentaire ?', () => { upd(t.dataset.c, t.dataset.id, { com: { [t.dataset.k]: null } }); render(); }, 'Effacer'); },
   dgo: (t) => { dosOne = +t.dataset.i; render(); window.scrollTo({ top: 0, behavior: 'auto' }); },
-  goto: (t) => { const e = document.getElementById(t.dataset.to); if (e) e.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); },
+  goto: (t) => { const e = document.getElementById(t.dataset.to); if (e && e.tagName === 'DETAILS') e.open = true; if (e) e.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); },
   decs: (t) => { const m = S.meetings.find((q) => q.id === t.dataset.id); if (!m) return; const txt = topicsOf(m.id).filter((x) => x.dec).map((x) => '• ' + x.t + ' : ' + x.dec).join('\n'); if (String(m.cr || '').includes(txt)) { toast('C’est déjà dans le compte rendu'); return; } upd('meetings', m.id, { cr: (m.cr ? m.cr + '\n\n' : '') + 'Décisions :\n' + txt }); toast('Décisions copiées dans le compte rendu'); },
   bk: (t) => { bkSel = t.dataset.k; render(); const e = document.querySelector('.bkt'); if (e && e.getBoundingClientRect().top < 0) window.scrollTo({ top: e.getBoundingClientRect().top + scrollY - 130, behavior: 'auto' }); },
   bkretry: () => { if (BOOKS[route]) BOOKS[route].err = ''; render(); },
@@ -1735,7 +1854,7 @@ const ACT = {
   del: (t) => del(t.dataset.c, t.dataset.id),
   mgrp: (t) => { meetGrp = t.dataset.k; render(); },
   mpast: () => { meetPast = !meetPast; render(); },
-  rsvp: (t) => { const x = S.meetings.find((m) => m.id === t.dataset.id); if (!x) return; const cur = x.rsvp && x.rsvp[me] && x.rsvp[me].st; const v = cur === t.dataset.v ? '' : t.dataset.v; const r = t.getBoundingClientRect(); openSet.add('m' + x.id); upd('meetings', x.id, { rsvp: { [me]: { st: v, at: Date.now() } } }); if (v === 'oui') { burst(r.left + r.width / 2, r.top); toast('Présence enregistrée'); } },
+  rsvp: (t) => { const x = S.meetings.find((m) => m.id === t.dataset.id); if (!x) return; const cur = x.rsvp && x.rsvp[me] && x.rsvp[me].st; const v = cur === t.dataset.v ? '' : t.dataset.v; const r = t.getBoundingClientRect(); openSet.add('m' + x.id); upd('meetings', x.id, { rsvp: { [me]: { st: v, at: Date.now() } } }); if (v === 'oui') { burst(r.left + r.width / 2, r.top); toast('Présence enregistrée'); tampon = x.id; } render(); },
   agdel: (t) => { const x = S.meetings.find((m) => m.id === t.dataset.id); if (!x) return; confirmDlg('Retirer ce sujet de l’ordre du jour ?', () => upd('meetings', x.id, { agenda: { [t.dataset.k]: null } })); },
   gtab: (t) => { gTab = t.dataset.k; render(); },
   cut: (t) => { const x = S.guests.find((g) => g.id === t.dataset.id); if (!x) return; const on = !x.cut; upd('guests', x.id, { cut: on ? Date.now() : 0 }); toast(on ? x.name + ' est dans « Premiers à enlever »' : x.name + ' reste sur la liste'); },
@@ -1761,7 +1880,7 @@ const ACT = {
   gf: (t) => { gFilter = t.dataset.k; render(); },
   gm: (t) => { gMoment = gMoment === t.dataset.k ? '' : t.dataset.k; render(); },
   mom: (t) => { const g = S.guests.find((x) => x.id === t.dataset.id); if (!g) return; const m = gm(g).slice(), k = t.dataset.k, i = m.indexOf(k); if (i >= 0) m.splice(i, 1); else m.push(k); upd('guests', g.id, { m }); },
-  mv: (t) => { const v = S.vendors.find((x) => x.id === t.dataset.id); if (!v) return; const r = t.getBoundingClientRect(); const n = Math.max(0, Math.min(3, (v.st || 0) + +t.dataset.d)); upd('vendors', v.id, { st: n }); if (n === 3) { burst(r.left + r.width / 2, r.top); toast(v.cat + ' : réservé !'); } },
+  mv: (t) => { const v = S.vendors.find((x) => x.id === t.dataset.id); if (!v) return; const r = t.getBoundingClientRect(); const n = Math.max(0, Math.min(3, (v.st || 0) + +t.dataset.d)); upd('vendors', v.id, { st: n }); if (n === 3) { burst(r.left + r.width / 2, r.top); toast(v.cat + ' : réservé, la lanterne est allumée !'); } else if (+t.dataset.d > 0) toast(v.cat + ' : ' + LTX[n] + ', la flamme grandit'); },
   idea: (t) => add('stands', { name: t.dataset.n, prod: '', st: 'Idée', note: '' }),
   delcat: (t) => { const c = S.budget.find((x) => x.id === t.dataset.id); if (!c) return; confirmDlg(`Supprimer le poste « ${c.name} » et ses lignes ?`, () => { S.bitems.filter((b) => b.cat === c.id).forEach((b) => del('bitems', b.id)); del('budget', c.id); }); },
   cat: (t) => { catSel = t.dataset.id; render(); },
@@ -1770,14 +1889,24 @@ const ACT = {
   area: (t) => { ideaArea = t.dataset.k; render(); },
   keep: (t) => { const i = S.ideas.find((x) => x.id === t.dataset.id); if (!i) return; const r = t.getBoundingClientRect(); upd('ideas', i.id, { keep: !i.keep }); if (!i.keep) burst(r.left + 22, r.top + 22); },
   pick: (t) => { pick = pick === t.dataset.g ? '' : t.dataset.g; render(); },
+  lettre: (t) => { const p = $('#pli'), v = t.dataset.id; if (!p) return; lettre = v; p.classList.toggle('ouvert', !!v); const l = $('#lettre'); l.toggleAttribute('inert', !v); $('#pliA').textContent = v ? 'Votre réponse part tout de suite aux autres.' : 'Une lettre vous attend. Touchez le sceau.'; if (!v) $('#sceau').focus({ preventScroll: true }); },
+  arc: (t) => { gMoment = MO[+t.dataset.k - 1] || ''; render(); },
+  fleur: (t) => { const g = S.guests.find((x) => x.id === t.dataset.id); if (g) $('#legI').innerHTML = cart(+g.n || 1, esc(g.name), [g.side === 'Commun' ? 'amis communs' : 'côté ' + g.side, g.st].filter(Boolean).map(esc).join(' · '), `<p class="suite"><button type="button" class="chip" data-act="fvoir" data-id="${esc(g.id)}">Voir dans la liste</button></p>`); },
+  fvoir: (t) => { const g = S.guests.find((x) => x.id === t.dataset.id); if (!g) return; gSearch = g.name; gFilter = 'tous'; render(); const e = $('#gsearch'); if (e) window.scrollTo({ top: e.getBoundingClientRect().top + scrollY - 150, behavior: reduce ? 'auto' : 'smooth' }); },
+  tgo: (t) => { if (pick) { const g = pick; pick = ''; tabSel = t.dataset.t; if (soirP !== null && soirP < .5) soirP = null; upd('guests', g, { table: t.dataset.t }); render(); return; } tabSel = tabSel === t.dataset.t ? '' : t.dataset.t; render(); },
+  tvoir: (t) => { const e = document.querySelector('.tcard[data-t="' + CSS.escape(t.dataset.t) + '"],.htab[data-t="' + CSS.escape(t.dataset.t) + '"]'); if (!e) return; e.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); e.classList.add('vise'); setTimeout(() => e.classList.remove('vise'), 2600); },
+  versv: (t) => { routeV = t.dataset.id; render(); },
+  balm: (t) => { balMode = t.dataset.k; render(); },
+  lant: (t) => { lantS = t.dataset.id; $('#legV').innerHTML = lantLeg(); },
+  lvoir: (t) => { const e = document.getElementById('vc-' + t.dataset.id); if (!e) return; e.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center', inline: 'center' }); e.classList.add('vise'); setTimeout(() => e.classList.remove('vise'), 2600); },
   place: (t, e) => { if (!pick || e.target.closest('[data-act="pick"],[data-act="deltable"],input')) return; upd('guests', pick, { table: t.dataset.t || '' }); pick = ''; },
   deltable: (t) => { const tb = S.tables.find((x) => x.id === t.dataset.id); if (!tb) return; confirmDlg(`Supprimer la table « ${tb.name} » ? Ses invités reviennent dans « À placer ».`, () => { S.guests.filter((g) => g.table === tb.id).forEach((g) => upd('guests', g.id, { table: '' })); del('tables', tb.id); }); },
   kids: (t) => { const tb = S.tables.find((x) => x.id === t.dataset.id); if (tb) upd('tables', tb.id, { kids: !tb.kids }); },
   pdf: () => makePDF(),
   addround: () => { const c = S.config.plan || {}, f = FORMES[c.fm] ? c.fm : 'vague', n = S.tables.filter((t) => t.shape !== 'honneur').length + 1, mx = Math.max(0, ...S.tables.map((t) => +t.num || 0)); add('tables', { name: 'Table ' + (mx + 1), num: mx + 1, seats: +c.sr || FORMES[f].s, shape: f, o: 100 + n }); },
-  placeon: (t) => { placing = t.dataset.id; selVenue = t.dataset.id; const w = placing; location.hash = '#lieux'; setTimeout(() => { placing = w; render(); window.scrollTo({ top: $('#map').getBoundingClientRect().top + scrollY - 150, behavior: 'auto' }); }, 60); },
+  placeon: (t) => { placing = t.dataset.id; selVenue = t.dataset.id; const w = placing; location.hash = '#lieux'; setTimeout(() => { placing = w; render(); window.scrollTo({ top: $('#map').getBoundingClientRect().top + scrollY - 150, behavior: 'auto' }); }, 90); },
   placeoff: () => { placing = ''; render(); },
-  selv: (t) => { if (placing) return; location.hash = route === 'accueil' ? '#lieux' : '#lieu-' + t.dataset.id; },
+  selv: (t) => { if (placing) return; const v = S.venues.find((x) => x.id === t.dataset.id); if (route === 'lieux' && v && vKind(v) === 'diner' && routeV !== v.id) { routeV = v.id; render(); return; } location.hash = route === 'accueil' ? '#lieux' : '#lieu-' + t.dataset.id; },
   delimg: async (t) => { const m = S.moods.find((x) => x.id === t.dataset.id); if (!m) return; del('moods', m.id); if (assets && m.asset) { try { await assets.delete(m.asset); } catch (e) {} } },
   zoom: (t) => { const d = $('#dlg'); d.innerHTML = `<img src="${esc(t.getAttribute('src'))}" alt="" style="max-width:100%;max-height:75vh;display:block;border-radius:12px"><form method="dialog" style="text-align:right;margin-top:12px"><button class="btn sm">Fermer</button></form>`; d.showModal(); },
   editDate: () => { const d = $('#dlg'); d.innerHTML = `<form method="dialog" style="display:flex;flex-direction:column;gap:14px"><h2 style="font-size:30px">La date du mariage</h2><label for="dIn">Date choisie</label><input class="in" type="date" id="dIn" value="${esc(S.config.date || DATE_MARIAGE)}"><div class="row" style="justify-content:flex-end"><button class="btn ghost sm" value="cancel">Annuler</button><button class="btn sm" value="ok">Enregistrer</button></div></form>`; d.returnValue = ''; d.showModal(); d.onclose = () => { if (d.returnValue === 'ok') { const v = $('#dIn').value; if (v) setCfg({ date: v }); } d.onclose = null; }; }
@@ -1924,7 +2053,7 @@ async function upload(files) {
   $('#gazD').textContent = 'N° I · ' + new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
-/* ---------- la vie du site : scène, cadran solaire, volets, vitre, apparitions ---------- */
+/* ---------- la vie du site : scène, cadran solaire, fenêtre, apparitions ---------- */
 const mel = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), dou = (v, a, b) => { const k = Math.min(1, Math.max(0, (v - a) / (b - a))); return k * k * (3 - 2 * k); };
 const CIEL = [
   [[176, 214, 236], [232, 243, 243]], [[178, 212, 236], [240, 241, 232]], [[190, 212, 236], [249, 236, 216]], [[203, 212, 236], [252, 228, 204]],
@@ -2012,47 +2141,233 @@ let cadGo = () => {};
   cadGo = () => { if (reduce || !window.IntersectionObserver) { place(now()); return; } an = 1; place(now() >= 6 && now() < 18 ? 6.02 : now() < 6 ? -5.98 : 18.02); const io = new IntersectionObserver((l) => { if (l.some((q) => q.isIntersecting)) { io.disconnect(); glisse(now(), 2600); } }, { threshold: .45 }); io.observe(D); };
 }
 
-/* la vitre : on frotte la buée, la photo apparaît */
-let vitPaint = () => {};
-{
-  const c = $('#buee'), x = c.getContext('2d'), G = 12, V = 16; let vus = new Set(), der = null, pret = false;
-  const buee = () => {
-    const r = c.parentElement.getBoundingClientRect(); if (r.width < 20) return; const k = Math.min(2, devicePixelRatio || 1), w = c.width = Math.round(r.width * k), h = c.height = Math.round(r.height * k);
-    x.globalCompositeOperation = 'source-over'; const g = x.createLinearGradient(0, 0, w * .4, h); g.addColorStop(0, '#F4F0F8'); g.addColorStop(.55, '#E4DCEE'); g.addColorStop(1, '#D8CEE4'); x.fillStyle = g; x.fillRect(0, 0, w, h);
-    for (let i = 0; i < 900; i++) { const a = Math.random() * w, b = Math.random() * h, q = (.4 + Math.random() ** 3 * 3) * k; x.beginPath(); x.arc(a, b, q, 0, 7); x.fillStyle = Math.random() < .55 ? '#FFFFFF66' : '#B9A9CC38'; x.fill(); }
-    for (let i = 0; i < 9; i++) { const a = w * (.08 + Math.random() * .84), b = h * (.15 + Math.random() * .5), l = h * (.06 + Math.random() * .2); const t = x.createLinearGradient(0, b, 0, b + l); t.addColorStop(0, '#FFFFFF00'); t.addColorStop(1, '#FFFFFF99'); x.strokeStyle = t; x.lineWidth = 2.4 * k; x.lineCap = 'round'; x.beginPath(); x.moveTo(a, b); x.lineTo(a, b + l); x.stroke(); x.beginPath(); x.arc(a, b + l, 2.6 * k, 0, 7); x.fillStyle = '#FFFFFFB3'; x.fill(); }
-    /* un cœur tracé au doigt, pour inviter */
-    x.globalCompositeOperation = 'destination-out'; x.lineWidth = w * .045; x.lineCap = x.lineJoin = 'round'; x.strokeStyle = '#000000CC'; const m = w / 2, o = h * .46, z = w * .15; x.beginPath(); x.moveTo(m, o + z * 1.15); x.bezierCurveTo(m - z * 1.9, o + z * .1, m - z * 1.1, o - z * 1.2, m, o - z * .3); x.bezierCurveTo(m + z * 1.1, o - z * 1.2, m + z * 1.9, o + z * .1, m, o + z * 1.15); x.stroke();
-    vus = new Set(); c.classList.remove('net'); pret = true; $('#vitP').textContent = 'Passez le doigt sur la buée.';
-  };
-  const net = () => { c.classList.add('net'); $('#vitP').textContent = S.config.vitre ? 'Nous voilà.' : 'Les chats montent la garde.'; };
-  const frotte = (e) => { const r = c.getBoundingClientRect(), k = c.width / r.width, a = (e.clientX - r.left) * k, b = (e.clientY - r.top) * k; x.globalCompositeOperation = 'destination-out'; x.lineCap = 'round'; for (const [l, al] of [[.3, .22], [.24, .5], [.17, 1]]) { x.strokeStyle = 'rgba(0,0,0,' + al + ')'; x.lineWidth = c.width * l; x.beginPath(); x.moveTo(der ? der[0] : a, der ? der[1] : b); x.lineTo(a + .1, b); x.stroke(); } const p = der || [a, b]; for (let i = 0; i <= 6; i++) { const u = (p[0] + (a - p[0]) * i / 6) / c.width * G, w = (p[1] + (b - p[1]) * i / 6) / c.height * V; for (let gx = -1; gx <= 1; gx++) for (let gy = -1; gy <= 1; gy++) { const q = Math.floor(u + gx * .9), s = Math.floor(w + gy * .9); if (q >= 0 && q < G && s >= 0 && s < V) vus.add(q + ',' + s); } } der = [a, b]; if (vus.size > G * V * .52) net(); };
-  c.addEventListener('pointerdown', (e) => { e.preventDefault(); c.setPointerCapture(e.pointerId); der = null; frotte(e); }); c.addEventListener('pointermove', (e) => { if (e.buttons || e.pointerType === 'touch') if (der) frotte(e); });
-  for (const n of ['pointerup', 'pointercancel']) c.addEventListener(n, () => { der = null; });
-  $('#vitB').addEventListener('click', () => { if (c.classList.contains('net')) { buee(); $('#vitB').textContent = 'Tout essuyer'; } else { net(); $('#vitB').textContent = 'Remettre la buée'; } });
-  $('#vitB').textContent = 'Tout essuyer';
-  c.addEventListener('transitionend', () => { $('#vitB').textContent = c.classList.contains('net') ? 'Remettre la buée' : 'Tout essuyer'; });
-  $('#vitF').addEventListener('change', async (e) => { const f = e.target.files && e.target.files[0]; if (!f || !assets) return; toast('Envoi de la photo…'); try { const r = await assets.upload(f); await setCfg({ vitre: r.id }); buee(); toast('Votre photo est derrière la vitre'); } catch (er) { toast(er && er.message ? er.message : 'Photo refusée'); } e.target.value = ''; });
-  vitPaint = () => {
-    const on = route === 'accueil'; $('#vitre').hidden = !on; $('#vitU').hidden = !assets || readOnly; const im = $('#vitI'), id = S.config.vitre, u = id ? assetURL(id) : 'img/chats.webp';
-    if (im.getAttribute('src') !== u) { im.src = u; im.className = id ? '' : 'chat'; im.alt = id ? 'Notre photo' : 'Les deux chats'; }
-    $('#vitU').firstChild.textContent = id ? 'Changer la photo' : 'Notre photo';
-    if (on && !pret) buee();
-  };
-  let wv = 0; addEventListener('resize', () => { if (innerWidth !== wv) { wv = innerWidth; if (!c.classList.contains('net') && route === 'accueil') buee(); } }); wv = innerWidth;
-}
+/* la fenêtre fleurie : leur photo, ou les deux chats */
+const vitPaint = () => {
+  const on = route === 'accueil'; $('#vitre').hidden = !on; $('#vitU').hidden = !assets || readOnly; const im = $('#vitI'), id = S.config.vitre, u = id ? assetURL(id) : 'img/chats.webp';
+  if (im.getAttribute('src') !== u) { im.src = u; im.className = id ? '' : 'chat'; im.alt = id ? 'Notre photo' : 'Les deux chats'; }
+  $('#vitU').firstChild.textContent = id ? 'Changer la photo' : 'Mettre notre photo'; $('#vitP').textContent = id ? 'Nous voilà.' : 'Les chats montent la garde.';
+};
+$('#vitF').addEventListener('change', async (e) => { const f = e.target.files && e.target.files[0]; if (!f || !assets) return; toast('Envoi de la photo…'); try { const r = await assets.upload(f); await setCfg({ vitre: r.id }); toast('Votre photo est à la fenêtre'); } catch (er) { toast(er && er.message ? er.message : 'Photo refusée'); } e.target.value = ''; });
 
 /* apparitions au fil de la page : seulement ce qu'on n'a pas encore vu */
-let rvY = 0, rvIO = null; const volVus = new Set();
+let rvY = 0, rvIO = null;
 function voile(debut) {
   if (rvIO) rvIO.disconnect(); if (debut) rvY = 0;
-  const V0 = $('#view'), vols = V0.querySelector('.vols');
-  if (reduce || !window.IntersectionObserver) { if (vols) vols.classList.add('la', 'tout'); return; }
+  const V0 = $('#view');
+  if (reduce || !window.IntersectionObserver) return;
   const lim = debut ? innerHeight * .96 : Math.max(rvY, scrollY + innerHeight * .96);
-  rvIO = new IntersectionObserver((l) => l.forEach((e) => { if (!e.isIntersecting) return; const t = e.target; rvIO.unobserve(t); if (t.classList.contains('vols')) { volVus.add('jour'); t.classList.add('la'); return; } rvY = Math.max(rvY, scrollY + e.boundingClientRect.top + 1); t.classList.add('la'); }), { rootMargin: '0px 0px -7% 0px', threshold: 0 });
+  rvIO = new IntersectionObserver((l) => l.forEach((e) => { if (!e.isIntersecting) return; const t = e.target; rvIO.unobserve(t); rvY = Math.max(rvY, scrollY + e.boundingClientRect.top + 1); t.classList.add('la'); }), { rootMargin: '0px 0px -7% 0px', threshold: 0 });
   if (route !== 'tables') V0.querySelectorAll('.card,.som a,.bfig').forEach((e) => { if (e.parentElement.closest('.card,dialog')) return; const r = e.getBoundingClientRect(); if (!r.height || scrollY + r.top <= lim) return; e.classList.add('rv'); const i = [...e.parentElement.children].indexOf(e) % 4; if (e.parentElement.matches('.som,.g4,.g2,.g3')) e.style.setProperty('--rd', i * 70 + 'ms'); rvIO.observe(e); });
-  if (vols) { if (volVus.has('jour')) vols.classList.add('la', 'tout'); else { const io = rvIO; new IntersectionObserver((l, o) => { if (l.some((e) => e.isIntersecting)) { o.disconnect(); volVus.add('jour'); vols.classList.add('la'); } }, { threshold: .3 }).observe(vols); } }
 }
+
+/* ---------- un décor vivant par onglet : chacun montre les vraies données et sert à agir ---------- */
+const va = {}, vaT = {}; let tient = false;
+const ela = (k) => 1 - Math.exp(-5.2 * k) * Math.cos(11 * k), doux3 = (k) => 1 - (1 - k) ** 3, ina = (k) => (k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2);
+/* une valeur animée, qui survit aux rafraîchissements de la page */
+function vers(k, to, ms, f, e) {
+  cancelAnimationFrame(vaT[k]); const a = va[k] === undefined ? to : va[k];
+  if (reduce || !ms || Math.abs(a - to) < 1e-4) { va[k] = to; f(to); return; }
+  const t0 = performance.now(); f(a);
+  const g = (t) => { const q = Math.min(1, Math.max(0, (t - t0) / ms)); va[k] = q < 1 ? a + (to - a) * (e || doux3)(q) : to; f(va[k]); if (q < 1) vaT[k] = requestAnimationFrame(g); };
+  vaT[k] = requestAnimationFrame(g);
+}
+/* un objet qu'on déplace au doigt, à la souris ou aux flèches */
+function tire(el, o) {
+  let on = false, v = va[o.k];
+  const s = (x) => { v = o.tour ? ((x % o.max) + o.max) % o.max : Math.min(o.max, Math.max(o.min || 0, x)); va[o.k] = v; o.set(v); };
+  el.addEventListener('pointerdown', (e) => { e.preventDefault(); cancelAnimationFrame(vaT[o.k]); v = va[o.k]; on = tient = true; try { el.setPointerCapture(e.pointerId); } catch (x) {} el.focus({ preventScroll: true }); el.classList.add('pris', 'vu'); el.dataset.doigt = 1; });
+  el.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
+  el.addEventListener('pointermove', (e) => { if (on) s(o.at(e)); });
+  const fin = () => { if (!on) return; on = tient = false; el.classList.remove('pris'); o.fin(v); if (pending) { pending = false; schedule(); } };
+  for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(n, fin);
+  el.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (!d) return; e.preventDefault(); delete el.dataset.doigt; cancelAnimationFrame(vaT[o.k]); el.classList.add('vu'); v = va[o.k]; s((o.cran ? o.cran(v) : v) + d * o.pas); o.fin(v); const n = document.getElementById(el.id); if (n) n.focus({ preventScroll: true }); });
+}
+const SOLEIL = (id, lab, min, max, lune) => `<button type="button" class="sol" id="${id}" role="slider" aria-label="${lab}" aria-valuemin="${min}" aria-valuemax="${max}"><img class="so ra" src="img/soleil.webp" alt="" draggable="false"><img class="so fa" src="img/soleil.webp" alt="" draggable="false">${lune ? '<img class="lu ra" src="img/lune.webp" alt="" draggable="false"><img class="lu fa" src="img/lune.webp" alt="" draggable="false">' : ''}</button>`;
+const cart = (em, b, s, plus) => `<div class="${em === '' ? 'seul' : ''}">${em === '' ? '' : `<em>${em}</em>`}<span><b>${b}</b><small>${s}</small></span></div>${plus || ''}`;
+const boite = (el, e) => { const r = el.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, r]; };
+const DEC = {};
+function decor(debut) { if (debut) { tient = false; for (const k in vaT) cancelAnimationFrame(vaT[k]); } const f = DEC[route]; if (f) f(debut); }
+
+/* rétroplanning : le soleil fait le tour des sept pétales */
+const mod7 = (x) => ((x % 7) + 7) % 7;
+const tPos = () => { const c = curPhase(), d = (p) => +new Date(p[0], p[1] - 1, p[2]), a = d(PH[c].s), b = c < 6 ? d(PH[c + 1].s) : +new Date(dateISO() + 'T14:30:00'); return mod7(c - .46 + .92 * Math.min(1, Math.max(0, (Date.now() - a) / (b - a)))); };
+const planLeg = (k) => { const t = S.tasks.filter((x) => x.p === k), d = t.filter((x) => x.done).length, n = t.filter((x) => !x.done).sort((a, b) => (a.o || 0) - (b.o || 0))[0]; return cart(d + '/' + t.length, esc(PH[k].n) + (k === curPhase() ? ' <span class="tag">· nous y sommes</span>' : ''), esc(PH[k].d) + (n ? '<br>Ensuite : ' + esc(n.t) : t.length ? '<br>Tout est fait. Bravo !' : ''), phaseSel >= 0 ? '<p class="suite"><button type="button" class="chip" data-act="phase" data-p="-1">Revoir toutes les étapes</button></p>' : ''); };
+const decPlan = () => `<section class="vue"><div class="couronne" id="cour">${cycleSVG()}${SOLEIL('solP', 'Le soleil : faites-le tourner pour choisir une étape', 1, 7)}</div><div class="cart" id="legP" aria-live="polite">${planLeg(phaseSel >= 0 ? phaseSel : Math.round(tPos()) % 7)}</div><p class="aide">Faites tourner le soleil : les tâches suivent l’étape.</p></section>`;
+DEC.planning = () => {
+  const b = $('#cour'), s = $('#solP'); if (!b) return; let k0 = -1;
+  const set = (v) => { const a = v * 2 * Math.PI / 7, k = Math.round(mod7(v)) % 7; s.style.left = (50 + 43.5 * Math.sin(a)).toFixed(2) + '%'; s.style.top = (50 - 43.5 * Math.cos(a)).toFixed(2) + '%'; if (k !== k0) { const neuf2 = k0 >= 0; k0 = k; b.querySelectorAll('.petal').forEach((p, i) => p.classList.toggle('sel', i === k)); s.setAttribute('aria-valuenow', k + 1); s.setAttribute('aria-valuetext', PH[k].n); if (neuf2 && tient) $('#legP').innerHTML = planLeg(k); } };
+  const but = phaseSel >= 0 ? phaseSel : tPos(); if (va.plan === undefined) va.plan = but - 1.6;
+  vers('plan', va.plan + mod7(but - va.plan + 3.5) - 3.5, 1100, set);
+  tire(s, { k: 'plan', tour: true, max: 7, pas: 1, cran: Math.round, set, at: (e) => { const [x, y] = boite(b, e); return mod7(Math.atan2(x - .5, .5 - y) / (2 * Math.PI) * 7); }, fin: (v) => { phaseSel = Math.round(v) % 7; render(); } });
+};
+
+/* réunions : la lettre cachetée de la prochaine réunion */
+let lettre = '', tampon = '';
+const decLettre = (x) => {
+  if (!x) return ''; const mine = (x.rsvp && x.rsvp[me] && x.rsvp[me].st) || '', yes = rsvpOf(x).filter(([, r]) => r.st === 'oui').map(([u]) => who(u)), link = (String(x.lieu || '').match(/https?:\/\/\S+/) || [])[0], n = topicsOf(x.id).length + agendaOf(x).length, d = x.date ? new Date(x.date + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) : moisLbl(x.mo);
+  const b = (v, l) => `<button type="button" class="chip" data-act="rsvp" data-id="${esc(x.id)}" data-v="${v}" aria-pressed="${mine === v}">${l}</button>`;
+  return `<section class="vue pli ${lettre === x.id ? 'ouvert' : ''}" id="pli"><div class="env"><img class="e-rabat" src="img/env-rabat.webp" alt=""><img class="e-fond" src="img/env-fond.webp" alt=""><div class="fente"><div class="lettre" id="lettre" ${lettre === x.id ? '' : 'inert'}>${mine === 'oui' ? `<img class="tampon ${tampon === x.id ? 'frais' : ''}" src="img/sceau.webp" alt="Votre présence est notée">` : ''}<small class="sc">${esc(x.g === 'maman' ? 'Avec maman' : 'Avec les témoins')}</small><h2>${esc(d.charAt(0).toUpperCase() + d.slice(1))}${x.heure ? '<br>à ' + esc(hLbl(x.heure)) : ''}</h2><p>${esc(x.th)}</p><p class="note">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">Rejoindre la visio</a>` : x.lieu ? esc(x.lieu) : 'Lieu à préciser'}${yes.length ? ' · déjà ' + yes.length + ' présent' + (yes.length > 1 ? 's' : '') : ''}</p><div class="chips">${b('oui', 'Je serai là')}${b('peut-être', 'Peut-être')}${b('non', 'Je ne peux pas')}</div><p class="liens"><button type="button" class="lk2" data-act="goto" data-to="m-${esc(x.id)}">${n ? n + ' sujet' + (n > 1 ? 's' : '') + ' à lire' : 'L’ordre du jour'}</button><button type="button" class="lk2" data-act="lettre" data-id="">Replier</button></p></div></div><img class="e-poche" src="img/env-poche.webp" alt=""><img class="e-ferme" src="img/env-ferme.webp" alt=""><button type="button" class="e-sceau" id="sceau" data-act="lettre" data-id="${esc(x.id)}" aria-label="Ouvrir la lettre de la prochaine réunion"><img src="img/sceau.webp" alt=""></button></div><p class="aide" id="pliA">${lettre === x.id ? 'Votre réponse part tout de suite aux autres.' : 'Une lettre vous attend. Touchez le sceau.'}</p></section>`;
+};
+DEC.reunions = () => { const p = $('#pli'); if (!p) return; const m = () => p.style.setProperty('--lh', $('#lettre').offsetHeight + 'px'); m(); if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { if (p.isConnected) m(); }); tampon = ''; };
+
+/* missions : une clé par personne, une perle par mission */
+const FCLE = ['trefle', 'coeur', 'couronne', 'fleur', 'papillon'];
+const decCles = (ppl, mis, td) => ppl.length ? `<section class="vue"><div class="tringle ${miWho ? 'choix' : ''}" id="tringle" style="--n:${ppl.length <= 5 ? ppl.length : Math.min(5, Math.ceil(ppl.length / 2))};--m:${Math.min(9, ppl.length)}">${ppl.map((w) => { const l = mis.filter((t) => (t.who || 'Les deux') === w), d = l.filter((t) => t.done).length, h = l.some((t) => mState(t) === 'help'), lt = l.filter((t) => !t.done && t.due && t.due < td).length, i = gens(w).indexOf(w); return `<button type="button" class="crochet ${d === l.length ? 'fini' : ''}" data-act="miwho" data-w="${esc(w)}" aria-pressed="${miWho === w}"><span class="cle"><img src="img/cle-${FCLE[i % 5]}.webp" alt=""></span><b>${esc(gLbl(w))}</b>${l.length <= 8 ? `<span class="perles" aria-hidden="true">${l.map((t, j) => `<i class="${j < d ? 'on' : ''}"></i>`).join('')}</span>` : ''}<small>${d} sur ${l.length}</small>${h || lt ? `<small class="neg">${h ? 'besoin d’aide' : lt + ' en retard'}</small>` : ''}</button>`; }).join('')}</div><p class="aide">${miWho ? 'Touchez la même clé pour revoir tout le monde.' : 'Chacun a sa clé. Touchez-la pour voir ses missions ; une perle se dore à chaque mission faite.'}</p></section>` : '';
+const balance = (c, cl) => { if (reduce || c.classList.contains(cl)) return; c.classList.add(cl); setTimeout(() => c.classList.remove(cl), 2700); };
+DEC.missions = (debut) => { const t = $('#tringle'); if (!t) return; const C = [...t.children]; if (debut) C.forEach((c, i) => setTimeout(() => balance(c, 'bal'), 250 + i * 130)); t.addEventListener('pointermove', (e) => { const c = document.elementFromPoint(e.clientX, e.clientY), k = c && c.closest('.crochet'); if (k) balance(k, 'bal'); }); };
+
+/* budget : dix coupes pour tout le budget, et la part de chaque invité */
+let simN = 0;
+const estPour = (n) => { const v = trait(), t = EST.reduce((x, e) => x + (e.pp ? e[v] * n / 200 : e[v]), 0); return Math.round(t * 1.1 / 100) * 100; };
+const simB = () => [60, Math.max(240, gMax() + 40)];
+const decCoupes = (all) => {
+  const T = all.tot || estPour(gMax()), [a, z] = simB(), C = []; for (let r = 0; r < 4; r++) for (let i = 0; i <= r; i++) C.push([1.5 - r / 2 + i, r]);
+  return `<div class="pyr" id="pyr" role="img" aria-label="Pyramide de dix coupes : payé ${eur(all.paid)}, signé ${eur(all.sign)}, estimé ${eur(all.est)}" data-t="${T}" data-p="${all.paid}" data-s="${all.sign}">${C.map(([x, r]) => `<div class="coupe" style="left:calc(var(--c)*${x});top:calc(var(--c)*${(r * 1.155).toFixed(3)});z-index:${r + 1}"><div class="vin"><i class="paid"></i><i class="sign"></i><i class="est"></i></div><img src="img/coupe.webp" alt=""></div>`).join('')}</div><p class="note" style="margin:10px 0 0">Une coupe représente ${eur(Math.round(T / 10))}. Le champagne monte à mesure que vous payez.</p>`;
+};
+const decSim = () => { const [a, z] = simB(); return `<div class="sim"><h3>Et si nous étions moins nombreux ?</h3><div class="fil" id="fil">${[100, 150, 200].map((n) => `<u style="left:${(n - a) / (z - a) * 100}%"></u><span style="left:${(n - a) / (z - a) * 100}%">${n}</span>`).join('')}${SOLEIL('solB', 'Le soleil : faites-le glisser pour essayer un autre nombre d’invités', a, z)}</div><p id="simT" aria-live="polite"></p><p class="note" style="margin-top:2px">C’est un essai : rien n’est modifié.</p></div>`; };
+DEC.budget = (debut) => {
+  const p = $('#pyr'), s = $('#solB'); if (!p || !s) return; if (debut) simN = 0;
+  const T = +p.dataset.t, P = +p.dataset.p / T * 10, Q = P + +p.dataset.s / T * 10, V = [...p.querySelectorAll('.vin')], rec = (a, b, c, d) => Math.max(0, Math.min(b, d) - Math.max(a, c));
+  const verse = (t) => V.forEach((v, i) => { const h = Math.min(i + 1, t), z = [rec(i, h, 0, P), rec(i, h, P, Q), rec(i, h, Q, 10)]; let y = 0; [...v.children].forEach((e, j) => { e.style.bottom = y * 100 + '%'; e.style.height = z[j] * 100 + '%'; y += z[j]; }); v.classList.toggle('plein', z[0] + z[1] > .15); });
+  const [a, z] = simB(), g = gMax(), tot = (n) => Math.max(0, T + estPour(n) - estPour(g));
+  const set = (n) => { const m = Math.round(n / 5) * 5, t = tot(m), d = t - T; s.style.left = (n - a) / (z - a) * 100 + '%'; s.style.top = '50%'; s.setAttribute('aria-valuenow', m); s.setAttribute('aria-valuetext', m + ' invités, environ ' + eur(t)); $('#simT').innerHTML = `<b>${m} invités : environ ${eur(t)}</b><br><span class="note">${Math.abs(d) < 50 ? 'votre budget actuel' : eur(Math.abs(d)) + (d < 0 ? ' de moins qu’à ' : ' de plus qu’à ') + g}</span>`; };
+  const niv = () => Math.min(10, tot(Math.round((simN || g) / 5) * 5) / T * 10);
+  if (debut || va.tour === undefined) va.tour = 0; vers('tour', niv(), 1900, verse);
+  va.inv = simN || g; set(va.inv);
+  tire(s, { k: 'inv', min: a, max: z, pas: 5, set: (n) => { simN = n; set(n); vers('tour', niv(), 260, verse); }, at: (e) => a + boite($('#fil'), e)[0] * (z - a), fin: (n) => { simN = Math.round(n / 5) * 5; vers('inv', simN, 200, set); } });
+};
+
+/* invités : une rose par foyer sur l'arche, et le soleil passe de la mairie au dîner */
+const ROSE = { Cathy: 'lilas', Baptiste: 'rose', Commun: 'ivoire' }, vusF = new Set();
+const archPt = (i, pas, j) => { const c = i % 2 ? 1 : -1, d = Math.ceil(i / 2) * pas, R = 262 + j; if (d < 411) { const f = d / 262; return [416 + c * R * Math.sin(f), 332 - R * Math.cos(f)]; } return [416 + c * R, 332 + d - 411]; };
+const arcLeg = (k) => { const act = guestsIn(), m = MO[k - 1], n = sumN(m ? act.filter((x) => gm(x).includes(m)) : act), cf = sumN(S.guests.filter((x) => x.st === 'confirmé' && (!m || gm(x).includes(m)))); return cart(n, m ? 'attendus ' + { Mairie: 'à la mairie', Église: 'à l’église', Dîner: 'au dîner' }[m] : 'attendus toute la journée', act.length ? cf + ' confirmé' + (cf > 1 ? 's' : '') + ' · maximum ' + gMax() : 'Ajoutez un premier foyer : son bouton de rose poussera sur l’arche.', `<div class="pas">${['Toute la journée', ...MO].map((x, i) => `<button type="button" data-act="arc" data-k="${i}" aria-label="${x}" aria-current="${i === k}"><i></i></button>`).join('')}</div>`); };
+const decArche = () => {
+  const L = guestsIn().slice().sort((a, b) => (a.o || 0) - (b.o || 0)).slice(0, 150), pas = Math.min(50, 1980 / Math.max(1, L.length)), w = L.length > 70 ? 74 : L.length > 36 ? 88 : 100; let h = 7; const al = () => (h = (h * 16807) % 2147483647) / 2147483647;
+  const fl = L.map((g, i) => { const [x, y] = archPt(i, pas, (al() - .5) * (L.length > 30 ? 84 : 36)), ok = g.st === 'confirmé', c = ROSE[g.side] || 'ivoire', q = w * (.86 + al() * .28) * (ok ? 1 : .55), neu = !vusF.has(g.id); vusF.add(g.id); return `<image href="img/${ok ? 'rose' : 'bouton'}-${c}.webp" x="${(x - q / 2).toFixed(0)}" y="${(y - q / 2).toFixed(0)}" width="${q.toFixed(0)}" height="${(q * (ok ? .96 : 1.7)).toFixed(0)}" class="${neu ? 'eclos' : ''} ${gMoment && !gm(g).includes(gMoment) ? 'loin' : ''}" style="--d:${Math.min(1.6, i * .035).toFixed(2)}s" data-act="fleur" data-id="${esc(g.id)}"/>`; }).join('');
+  const act = guestsIn(), sd = (k) => sumN(act.filter((x) => (x.side || 'Commun') === k));
+  return `<section class="vue"><div class="arche" id="arche"><div class="ciel"></div><img src="img/arche.webp" width="820" height="1040" alt="">${`<svg viewBox="0 0 820 1040" role="group" aria-label="Une fleur par foyer">${fl}</svg>`}${SOLEIL('solI', 'Le soleil : de toute la journée à la mairie, à l’église, puis au dîner', 1, 4)}</div><div class="cart" id="legI" aria-live="polite">${arcLeg(MO.indexOf(gMoment) + 1)}</div><p class="lgd"><span><img src="img/rose-lilas.webp" alt="">Côté Cathy ${sd('Cathy')}</span><span><img src="img/rose-rose.webp" alt="">Côté Baptiste ${sd('Baptiste')}</span><span><img src="img/rose-ivoire.webp" alt="">Amis communs ${sd('Commun')}</span></p><p class="aide">${L.length ? 'Un bouton s’ouvre quand la famille confirme. Touchez une fleur pour savoir à qui elle est.' : 'Lilas pour Cathy, vieux rose pour Baptiste, ivoire pour les amis communs.'}</p></section>`;
+};
+DEC.invites = (debut) => {
+  const b = $('#arche'), s = $('#solI'); if (!b) return; let k0 = -1;
+  const set = (v) => { const t = v / 3, x = 32 + 36 * t, y = 45 - 19 * Math.sin(Math.PI * (t * .86 + .07)), k = Math.round(v), rgb = (a) => 'rgb(' + a.map(Math.round).join(',') + ')'; s.style.left = x + '%'; s.style.top = y + '%'; const c = b.firstElementChild.style; c.setProperty('--sx', (x - 20) / .6 + '%'); c.setProperty('--sy', (y - 8) / .76 + '%'); c.setProperty('--c1', rgb(mel([207, 230, 242], [214, 196, 230], t))); c.setProperty('--c2', rgb(mel([255, 253, 248], [250, 218, 205], t))); if (k !== k0) { const n = k0 >= 0; k0 = k; s.setAttribute('aria-valuenow', k + 1); s.setAttribute('aria-valuetext', ['Toute la journée', ...MO][k]); if (n && tient) { $('#legI').innerHTML = arcLeg(k); b.querySelectorAll('image').forEach((i) => { const g = S.guests.find((q) => q.id === i.dataset.id); i.classList.toggle('loin', k > 0 && !(g && gm(g).includes(MO[k - 1]))); }); } } };
+  if (va.arc === undefined || debut) va.arc = 0; vers('arc', MO.indexOf(gMoment) + 1, 900, set);
+  tire(s, { k: 'arc', max: 3, pas: 1, cran: Math.round, set, at: (e) => (boite(b, e)[0] * 100 - 32) / 36 * 3, fin: (v) => { gMoment = MO[Math.round(v) - 1] || ''; render(); } });
+};
+
+/* plan de table : le jardin vu du ciel, une bougie par convive quand le soir tombe */
+let soirP = null, tabSel = '';
+const nomTable = (t) => { const R = S.tables.filter((x) => x.shape !== 'honneur').sort((a, b) => (+a.num || 0) - (+b.num || 0) || (a.o || 0) - (b.o || 0)); return t.shape === 'honneur' ? 'Table d’honneur' : (S.config.plan || {}).nom === 'age' ? 'Table ' + (+t.num || 0) : keyName(keyOf(t, R.indexOf(t))); };
+const planVu = (t) => { const n = +t.seats || 8; if (t.shape !== 'honneur') return plan2D(FORMES[t.shape] ? t.shape : 'ronde', n); if (t.hs !== 'droite') return plan2D('lune', n); const L = n * 16; return { P: [[-L / 2, -11], [L / 2, -11], [L / 2, 11], [-L / 2, 11]], C: Array.from({ length: n }, (_, i) => [(i + .5) * 16 - L / 2, -20]), box: [-L / 2 - 9, -30, L / 2 + 9, 20] }; };
+function chandelles(t, m) {
+  const n = +t.seats || 8, f = t.shape === 'honneur' ? (t.hs !== 'droite' ? 'lune' : 'droite') : FORMES[t.shape] ? t.shape : 'ronde', U = Array.from({ length: m }, (_, i) => (i + .5) / m), TAU = Math.PI * 2;
+  if (f === 'vague') { const L = Math.max(120, (n - 2) / 2 * 15), k = Math.max(1, Math.round(L / 210)); return U.map((u) => [(u - .5) * L, 26 * Math.sin(TAU * k * u)]); }
+  if (f === 'lune') { const R = Math.max(46, n * 17 / Math.PI); return U.map((u) => { const a = Math.PI * (1.06 + .88 * u); return [R * Math.cos(a), R * .5 + R * Math.sin(a)]; }); }
+  if (f === 'droite') return U.map((u) => [(u - .5) * n * 16, 0]);
+  const per = n * 17 / TAU, an = f === 'anneau', ov = f === 'ovale', rx = ov ? Math.max(48, per * 1.28) * .55 : an ? Math.max(34, per - 9) - 13 : 9, ry = ov ? 0 : rx; return U.map((u) => [ov ? (u - .5) * 2 * rx : rx * Math.cos(TAU * u), ov ? 0 : ry * Math.sin(TAU * u)]);
+}
+function poseTables() {
+  const X = 172, Y = 196, W = 956, H = 606, hon = S.tables.find((t) => t.shape === 'honneur'), R = S.tables.filter((t) => t !== hon).sort((a, b) => (+a.num || 0) - (+b.num || 0) || (a.o || 0) - (b.o || 0)).map((t) => ({ t, g: planVu(t) })), h = hon ? { t: hon, g: planVu(hon) } : null, tl = (o) => [o.g.box[2] - o.g.box[0], o.g.box[3] - o.g.box[1]];
+  for (let s = 2.1; s > .2; s -= .04) {
+    const L = h ? [[h]] : []; let r = [], w = 0; for (const o of R) { const q = tl(o)[0] * s + 24; if (r.length && w + q > W + 24) { L.push(r); r = []; w = 0; } r.push(o); w += q; } if (r.length) L.push(r);
+    const hs = L.map((l) => Math.max(...l.map((o) => tl(o)[1] * s))), ht = hs.reduce((a, b) => a + b, 0); if (ht + (L.length - 1) * 14 > H || L.some((l) => l.reduce((a, o) => a + tl(o)[0] * s, 0) > W)) continue;
+    const gap = Math.min(60, (H - ht) / Math.max(1, L.length)); let y = Y + (H - ht - gap * (L.length - 1)) / 2; const out = [];
+    L.forEach((l, i) => { const lw = l.reduce((a, o) => a + tl(o)[0] * s, 0), g = Math.min(70, (W - lw) / Math.max(1, l.length)); let x = X + (W - lw - g * (l.length - 1)) / 2; for (const o of l) { const [a, b] = tl(o); out.push({ ...o, s, x: x - o.g.box[0] * s, y: y + (hs[i] - b * s) / 2 - o.g.box[1] * s }); x += a * s + g; } y += hs[i] + gap; }); return out;
+  }
+  return [];
+}
+const tabLeg = () => { const din = guestsIn().filter((g) => gm(g).includes('Dîner')), t = S.tables.find((x) => x.id === tabSel), pl = din.filter((g) => S.tables.some((q) => q.id === g.table)); if (pick) { const g = S.guests.find((x) => x.id === pick); if (g) return cart('', 'Où installer « ' + esc(g.name) + ' » ?', 'Touchez une table du jardin.'); } if (t) { const G = din.filter((g) => g.table === t.id); return cart(sumN(G) + '/' + (+t.seats || 0), esc(nomTable(t)) + (t.kids ? ' <span class="tag">· enfants</span>' : ''), G.length ? G.map((g) => esc(g.name)).join(', ') : 'Personne pour l’instant.', `<p class="suite"><button type="button" class="chip" data-act="tvoir" data-t="${esc(t.id)}">Ouvrir cette table</button></p>`); } return S.tables.length ? cart(sumN(pl) + '/' + sumN(din), 'invités placés', pl.length ? 'Chaque convive placé allume une bougie. Touchez une table.' : din.length ? 'Touchez un nom, puis une table : une bougie s’allumera.' : 'Les invités du dîner viendront s’asseoir ici.') : cart('', 'Le jardin attend ses tables', 'Choisissez une forme juste en dessous.'); };
+const decJardin = () => {
+  const din = guestsIn().filter((g) => gm(g).includes('Dîner')), f = (n) => n.toFixed(1), d = (L) => 'M' + L.map((p) => f(p[0]) + ' ' + f(p[1])).join('L') + 'Z', R = S.tables.filter((x) => x.shape !== 'honneur').sort((a, b) => (+a.num || 0) - (+b.num || 0) || (a.o || 0) - (b.o || 0)), A = (S.config.plan || {}).nom === 'age'; let feux = '';
+  const T = poseTables().map(({ t, g, s, x, y }) => { const n = sumN(din.filter((q) => q.table === t.id)), cap = +t.seats || 8, m = Math.min(9, Math.max(3, Math.round(cap / 4))), li = n ? Math.max(1, Math.round(m * Math.min(1, n / cap))) : 0, col = t.shape === 'honneur' ? '#CFA3A5' : A ? '#CDBFE0' : RUB[keyOf(t, R.indexOf(t)).c][1], tr = `transform="translate(${f(x)} ${f(y)}) scale(${s.toFixed(2)})"`; if (li) feux += `<g ${tr}>${chandelles(t, m).slice(0, li).map(([a, b]) => `<circle cx="${f(a)}" cy="${f(b)}" r="${li === m ? 34 : 26}" fill="url(#feu)"/><circle cx="${f(a)}" cy="${f(b)}" r="2.4" fill="#FFFDF0"/>`).join('')}</g>`; const [a, b, c, e] = g.box; return `<g class="tb ${tabSel === t.id ? 'on' : ''}" data-act="tgo" data-t="${esc(t.id)}" role="button" tabindex="0" aria-label="${esc(nomTable(t))}, ${n} sur ${cap}" ${tr}><rect x="${f(a - 4)}" y="${f(b - 4)}" width="${f(c - a + 8)}" height="${f(e - b + 8)}" fill="transparent"/><path d="${d(g.P.map((p) => [p[0] + 2, p[1] + 5]))}" fill="#6B567A" opacity=".16"/><path class="nap" d="${d(g.P)}${g.P.hole ? d(g.P.hole) : ''}" fill-rule="evenodd" fill="${t.kids ? '#EDF6F0' : '#FFFDF8'}" stroke="#C2A06A" stroke-width="1.4"/>${g.C.map((p, i) => `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="5.6" fill="${i < n ? col : '#FFFDF8'}" stroke="${i < n ? '#8E7FA8' : '#B99A68'}" stroke-width="1"/>`).join('')}</g>`; }).join('');
+  return `<section class="vue" id="jard"><div class="jardin" id="jardin"><img src="img/jardin.webp" alt=""><div class="soir"></div><svg viewBox="0 0 1300 1003" role="group" aria-label="Les tables dans le jardin"><defs><radialGradient id="feu"><stop offset="0" stop-color="#FFF1BE" stop-opacity=".95"/><stop offset=".3" stop-color="#FFDD8A" stop-opacity=".55"/><stop offset="1" stop-color="#FFC66B" stop-opacity="0"/></radialGradient></defs>${T}<g class="feux">${feux}</g></svg>${SOLEIL('solT', 'Le soleil : faites-le descendre pour voir le jardin aux bougies', 0, 100, true)}</div><div class="cart" id="legT" aria-live="polite">${tabLeg()}</div><p class="aide">Faites glisser le soleil jusqu’au soir.</p></section>`;
+};
+DEC.tables = (debut) => {
+  const b = $('#jardin'), s = $('#solT'); if (!b) return; const pl = S.guests.some((g) => g.table && g.st !== 'décliné');
+  const set = (p) => { b.style.setProperty('--p', p.toFixed(3)); b.style.setProperty('--x', (9 + 82 * p).toFixed(1) + '%'); b.style.setProperty('--y', (13 - 5 * Math.sin(Math.PI * p)).toFixed(1) + '%'); b.style.setProperty('--om', dou(p, .72, .88).toFixed(3)); s.setAttribute('aria-valuenow', Math.round(p * 100)); s.setAttribute('aria-valuetext', p < .35 ? 'Plein jour' : p < .75 ? 'Fin d’après-midi' : 'Le soir'); };
+  if (va.soir === undefined || (debut && soirP === null)) va.soir = 0; vers('soir', soirP !== null ? soirP : pl ? .9 : .12, 2600, set, ina);
+  tire(s, { k: 'soir', max: 1, pas: .1, set: (p) => { soirP = p; set(p); }, at: (e) => (boite(b, e)[0] * 100 - 9) / 82, fin: () => {} });
+};
+
+/* lieux : la voiture des mariés, de la mairie au dîner */
+let routeV = '', routeQ = '';
+const TALA = [42.4080, 9.4800], CITA = [42.6935, 9.4518];
+const ptLieu = (v, d) => (v && v.lat && v.lng ? [+v.lat, +v.lng] : d);
+const vol = (a, b) => { const r = Math.PI / 180, h = Math.sin((b[0] - a[0]) * r / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin((b[1] - a[1]) * r / 2) ** 2; return Math.round(12742 * Math.asin(Math.sqrt(h))); };
+/* la voiture s'arrête juste avant le repère */
+const bord = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, k = Math.max(.35, 1 - 24 / l); return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; };
+const trajet = () => {
+  const L = S.venues.filter((v) => vKind(v) === 'diner' && v.lat && v.lng && v.st !== 'Écarté').sort((a, b) => (vScore(b) ?? -1) - (vScore(a) ?? -1) || (a.o || 0) - (b.o || 0)); if (!L.some((v) => v.id === routeV)) routeV = (L[0] || {}).id || '';
+  const g = [ptLieu(S.venues.find((v) => vKind(v) === 'mairie'), TALA), ptLieu(S.venues.find((v) => vKind(v) === 'eglise'), CITA)], v = L.find((x) => x.id === routeV); if (v) g.push([+v.lat, +v.lng]);
+  const P = g.map((x) => proj(...x)), arc = (a, b, k) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return `Q${((a[0] + b[0]) / 2 - dy / l * k).toFixed(1)} ${((a[1] + b[1]) / 2 + dx / l * k).toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`; };
+  return { L, v, g, P, d1: `M${P[0].map((x) => x.toFixed(1)).join(' ')}` + arc(P[0], P[1], 15), d2: v ? arc(P[1], bord(P[1], P[2]), P[2][1] < P[1][1] ? 12 : -14) : '' };
+};
+const routeLeg = (q, t) => { const { v, g } = t, km = (a, b) => 'environ ' + vol(a, b) + ' km à vol d’oiseau'; const o = { a: ['14 h 30', 'Mairie de Talasani', 'Le mariage civil, puis la pluie de pétales'], b: ['15 h 30', 'La route', 'De Talasani à Bastia, ' + km(g[0], g[1])], c: ['17 h', 'Église de la citadelle', 'La cérémonie, puis le parvis'], d: ['18 h 45', 'La route', v ? 'De Bastia au dîner, ' + km(g[1], g[2]) : ''], e: ['21 h', v ? esc(v.name) : 'Le dîner', v ? [v.ville, v.st].filter(Boolean).map(esc).join(' · ') : ''] }[q]; return cart(o[0], o[1], o[2], q === 'e' && v ? `<p class="suite"><a class="btn sm" href="#lieu-${esc(v.id)}">Ouvrir sa fiche</a></p>` : ''); };
+const decRoute = () => { const t = trajet(), W = S.venues.filter((v) => vKind(v) === 'diner' && !(v.lat && v.lng) && !['À trouver', 'Écarté'].includes(v.st)); return `<section class="vue"><div class="carte">${mapSVG(false)}</div><div class="cart" id="legL" aria-live="polite">${routeLeg('e', t)}</div>${t.L.length ? `<p class="aide">Déplacez la voiture, ou choisissez où dîner :</p><div class="chips" style="justify-content:center;margin-top:8px">${t.L.map((v) => `<button type="button" class="chip" data-act="versv" data-id="${esc(v.id)}" aria-pressed="${v.id === routeV}">${esc(v.name.split(',')[0])}</button>`).join('')}</div>` : ''}${W.length ? `<p class="note" style="margin:12px 0 0">Pas encore sur la carte : ${W.map((v) => `<button type="button" class="lk2" style="padding:0" data-act="placeon" data-id="${esc(v.id)}">placer ${esc(v.name.split(',')[0])}</button>`).join(', ')}</p>` : ''}</section>`; };
+DEC.lieux = (debut) => {
+  const c = $('#voit'), p = $('#chemin'), fait = $('#fait'), leg = $('#legL'); if (!c || placing) return; const t = trajet(), m = $('#map'), T = p.getTotalLength(), l1 = document.createElementNS('http://www.w3.org/2000/svg', 'path'); l1.setAttribute('d', t.d1); const a = t.v ? l1.getTotalLength() / T : 1, im = c.querySelector('image'), N = 140, E = Array.from({ length: N + 1 }, (_, i) => p.getPointAtLength(T * i / N)); let q0 = '';
+  const set = (v) => { const o = p.getPointAtLength(T * v), n = p.getPointAtLength(T * Math.min(1, v + .012)), b = p.getPointAtLength(T * Math.max(0, v - .012)), g = n.x < b.x; c.setAttribute('transform', `translate(${o.x.toFixed(1)} ${(o.y - 8).toFixed(1)})`); im.setAttribute('transform', g ? 'scale(-1 1)' : ''); fait.setAttribute('stroke-dasharray', (v * 100).toFixed(2) + ' 200'); const q = v < .05 ? 'a' : v < a - .05 ? 'b' : v <= a + .05 ? 'c' : v < .95 ? 'd' : 'e'; if (q !== q0) { q0 = q; leg.innerHTML = routeLeg(q, t); c.setAttribute('aria-valuetext', leg.querySelector('b').textContent); } c.setAttribute('aria-valuenow', Math.round(v * 100)); };
+  if (va.route === undefined || debut) { va.route = 0; routeQ = ''; } if (routeQ && routeQ !== routeV) va.route = a; const nouveau = routeQ !== routeV; routeQ = routeV;
+  vers('route', nouveau ? 1 : va.route, va.route > .1 ? 2600 : 5200, set, ina); if (!nouveau && va.route < 1 && !tient) set(va.route);
+  tire(c, { k: 'route', max: 1, pas: .1, set, at: (e) => { const o = m.createSVGPoint(); o.x = e.clientX; o.y = e.clientY; const z = o.matrixTransform(m.getScreenCTM().inverse()); let bi = 0, bd = 1e9; const cur = Math.round(va.route * N); E.forEach((h, i) => { const d = Math.hypot(h.x - z.x, h.y - z.y - 8) + Math.abs(i - cur) * .25; if (d < bd) { bd = d; bi = i; } }); return bi / N; }, fin: () => {} });
+};
+
+/* comparatifs : deux options sur la balance */
+const balSel = {}; let balMode = 'note';
+const prixDe = (c) => { const v = c.vid && S.venues.find((x) => x.id === c.vid); return v ? vBud(v).tot : num(c.price); };
+const duo = (cat, list) => { const o = balSel[cat.id] || [], g = (i, no) => list.find((r) => r.c.id === o[i]) || list.find((r) => r.c.id !== no); const A = g(0, (list.find((r) => r.c.id === o[1]) || { c: {} }).c.id), B = list.find((r) => r.c.id === o[1] && r !== A) || list.find((r) => r !== A); return [A, B]; };
+const decBalance = (cat, list) => {
+  if (!cat || list.length < 2) return ''; const [A, B] = duo(cat, list), prix = balMode === 'prix', va1 = prix ? prixDe(A.c) : A.score, vb1 = prix ? prixDe(B.c) : B.score, ok = prix ? va1 && vb1 : va1 != null && vb1 != null, d = ok ? va1 - vb1 : 0, G = d > 0 ? A : B, n = (r) => esc(r.c.name.split(',')[0]);
+  const but = !ok ? (prix ? 0 : va1 != null ? -4 : vb1 != null ? 4 : 0) : Math.max(-13, Math.min(13, prix ? -d / Math.max(va1, vb1) * 40 : -d * 3.4));
+  const txt = prix ? (!ok ? ['', 'Il manque un prix', 'Notez le prix des deux options pour les peser.'] : Math.abs(d) < 50 ? ['', 'Le même prix', eur(va1) + ' de chaque côté.'] : [eur(Math.abs(d)), 'de plus chez ' + n(G), 'Le plateau le plus lourd est le plus cher.']) : (!ok ? ['', 'La balance attend vos étoiles', va1 == null && vb1 == null ? 'Notez les deux options plus bas : chaque critère déposera une rose.' : 'Il manque la note de ' + n(va1 == null ? A : B) + '.'] : Math.abs(d) < .05 ? ['', 'Égalité parfaite', f1(va1) + ' sur 20 de chaque côté.'] : ['+' + f1(Math.abs(d)), n(G) + ' l’emporte', f1(va1) + ' contre ' + f1(vb1) + ' sur 20']);
+  const roses = (r, c) => { const L = prix ? (prixDe(r.c) ? Array.from({ length: Math.max(1, Math.min(9, Math.round(prixDe(r.c) / Math.max(va1, vb1, 1) * 8))) }, () => 1) : []) : cat.crits.filter((k) => r.per[k.k]).map((k) => r.per[k.k] / 5 * (.7 + .15 * (+k.w || 1))); return L.map((z, i) => { const w = prix ? 62 : 40 + 52 * z, m = L.length, x = m === 1 ? 0 : (i / (m - 1) - .5) * 190, y = 452 - 19 - Math.abs(i % 2) * 26 - w / 2 + 14; return `<image href="img/${c}.webp" x="${(178 + x - w / 2).toFixed(0)}" y="${(y - w / 6).toFixed(0)}" width="${w.toFixed(0)}" height="${(w * .96).toFixed(0)}"/>`; }).join(''); };
+  const pan = (i, r, c) => `<g class="pan" data-i="${i}" id="pan${i}"><g transform="translate(-178 -19)"><image href="img/bal-plateau.webp" width="359" height="532" pointer-events="none"/><rect class="prise" x="0" y="372" width="359" height="160" fill="transparent"/><g class="roses" pointer-events="none">${roses(r, c)}</g></g></g>`, op = (r, i) => `<select class="sel" data-bal="${i}" aria-label="${i ? 'Plateau de droite' : 'Plateau de gauche'}">${list.map((q) => `<option value="${esc(q.c.id)}" ${q === r ? 'selected' : ''}>${esc(q.c.name)}</option>`).join('')}</select>`;
+  return `<section class="vue"><div class="bala" id="bala" data-b="${but.toFixed(2)}"><svg viewBox="0 0 940 900" role="img" aria-label="${esc(txt[1])}"><image href="img/bal-pied.webp" x="${470 - 132}" y="8" width="262" height="889"/>${pan(0, A, 'rose-lilas')}${pan(1, B, 'rose-rose')}<g id="fleau"><image href="img/bal-fleau.webp" x="-298" y="-143" width="595" height="205"/></g></svg></div><div class="duel">${op(A, 0)}${op(B, 1)}</div><div class="cart" aria-live="polite">${cart(...txt)}</div><div class="chips modes">${[['note', 'Peser les notes'], ['prix', 'Peser les prix']].map(([k, l]) => `<button type="button" class="chip" data-act="balm" data-k="${k}" aria-pressed="${balMode === k}">${l}</button>`).join('')}</div></section>`;
+};
+DEC.comparatifs = (debut) => {
+  const b = $('#bala'); if (!b) return; const but = +b.dataset.b, F = $('#fleau'), P = [$('#pan0'), $('#pan1')];
+  const set = (t) => { const r = t * Math.PI / 180, X = 470, Y = 134, bout = (x, y) => [X + x * Math.cos(r) - y * Math.sin(r), Y + x * Math.sin(r) + y * Math.cos(r)]; F.setAttribute('transform', `translate(${X} ${Y}) rotate(${t.toFixed(3)})`); [[-279, 31], [277, 31]].forEach(([x, y], i) => { const q = bout(x, y); P[i].setAttribute('transform', `translate(${q[0].toFixed(1)} ${(q[1] - 2).toFixed(1)}) rotate(${(-(t - va.balV) * .5 || 0).toFixed(2)})`); }); };
+  va.balV = but; if (va.bal === undefined || debut) va.bal = 0; vers('bal', but, debut || Math.abs(va.bal - but) > .2 ? 2600 : 0, set, ela);
+  P.forEach((p, i) => { let y0 = null, a0 = 0; const q = (e) => { const k = 940 / b.getBoundingClientRect().width; va.bal = Math.max(-15, Math.min(15, a0 + (e.clientY - y0) * k / 279 * 57 * (i ? 1 : -1))); set(va.bal); }; p.addEventListener('pointerdown', (e) => { e.preventDefault(); cancelAnimationFrame(vaT.bal); y0 = e.clientY; a0 = va.bal; tient = true; try { p.setPointerCapture(e.pointerId); } catch (x) {} }); p.addEventListener('pointermove', (e) => { if (y0 !== null) q(e); }); const fin = () => { if (y0 === null) return; y0 = null; tient = false; vers('bal', but, 2600, set, ela); if (pending) { pending = false; schedule(); } }; p.addEventListener('pointerup', fin); p.addEventListener('pointercancel', fin); p.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false }); });
+};
+
+/* prestataires : une lanterne par métier */
+const LUM = [0, .38, .7, 1], LTX = ['à contacter', 'devis demandé', 'rendez-vous pris', 'réservé']; let lantS = ''; const lantV = {};
+const LANT = (g) => `<i class="halo"></i><img src="img/lanterne.webp" alt="" draggable="false"><i class="flam"></i>`;
+const lantLeg = () => { const v = S.vendors.find((x) => x.id === lantS), n = S.vendors.filter((x) => x.st === 3).length, c = S.vendors.filter((x) => x.st === 1 || x.st === 2).length; return v ? cart('', esc(v.cat), LTX[v.st || 0] + (v.name ? ' · ' + esc(v.name) : '') + (num(v.price) ? ' · ' + eur(num(v.price)) : ''), `<p class="suite"><button type="button" class="chip" data-act="lvoir" data-id="${esc(v.id)}">Ouvrir sa carte</button></p>`) : cart(n + '/' + S.vendors.length, n > 1 ? 'lanternes allumées' : 'lanterne allumée', c ? c + ' en cours : leur flamme grandit à chaque étape.' : 'La flamme grandit du premier appel à la réservation.'); };
+const decTerrasse = () => {
+  const V = S.vendors, W = Math.min(innerWidth, 1100), per = W < 520 ? 5 : W < 860 ? 7 : 9, R = Math.max(1, Math.ceil(V.length / per)), lw = W < 520 ? 43 : 50, lh = lw * 528 / 230, pas = lh + (W < 520 ? 22 : 26), H = Math.round(44 + R * pas + (W < 520 ? 74 : 96)); let k = 0, fils = '', L = '';
+  for (let r = 0; r < R; r++) { const n = r < R - 1 ? per : V.length - per * (R - 1), y0 = 26 + r * pas, sag = W < 520 ? 20 : 26, yy = (x) => y0 + sag * 4 * x * (1 - x); fils += `<path d="M-6 ${y0}Q${W / 2} ${y0 + sag * 2} ${W + 6} ${y0}" fill="none" stroke="#8A6B43" stroke-width="1.3" opacity=".75"/>`; for (let i = 0; i < n; i++, k++) { const v = V[k], x = (i + .5 + (R > 1 && n === per && r % 2 ? .16 : R > 1 && n === per ? -.1 : 0)) / n; L += `<button type="button" class="lant ${lantS === v.id ? 'on' : ''}" data-act="lant" data-id="${esc(v.id)}" style="left:${(x * 100).toFixed(2)}%;top:${(yy(x) - lw * .06).toFixed(1)}px;width:${lw}px;margin-left:${-lw / 2}px;--g:${LUM[lantV[v.id] ?? (v.st || 0)]}" aria-label="${esc(v.cat)} : ${LTX[v.st || 0]}">${LANT()}</button>`; } }
+  return `<section class="vue"><div class="terr" id="terr" style="height:${H}px"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${fils}</svg>${L}</div><div class="cart" id="legV" aria-live="polite">${lantLeg()}</div><p class="aide">Passez le doigt sur les lanternes pour lire leur nom.</p></section>`;
+};
+DEC.prestataires = (debut) => {
+  const t = $('#terr'); if (!t) return; const B = [...t.querySelectorAll('.lant')];
+  const all = () => B.forEach((b) => { const v = S.vendors.find((x) => x.id === b.dataset.id); if (v) { lantV[v.id] = v.st || 0; b.style.setProperty('--g', LUM[v.st || 0]); } }); if (reduce) all(); else requestAnimationFrame(() => requestAnimationFrame(all));
+  if (debut) B.forEach((b, i) => setTimeout(() => balance(b, 'vent'), 200 + (i % 9) * 110));
+  const mv = (e) => { const c = document.elementFromPoint(e.clientX, e.clientY), b = c && c.closest('#terr .lant'); if (!b || b.dataset.id === lantS) return; lantS = b.dataset.id; B.forEach((x) => x.classList.toggle('on', x === b)); balance(b, 'vent'); $('#legV').innerHTML = lantLeg(); };
+  t.addEventListener('pointermove', mv); t.addEventListener('pointerdown', mv); for (const b of B) b.addEventListener('focus', () => { lantS = b.dataset.id; $('#legV').innerHTML = lantLeg(); });
+};
+
+/* thème : chaque branche de l'éventail est un chapitre */
+const chaps = () => [...BK.map(([k, n]) => [k, n]), ['idees', 'Nos idées et images']];
+const evLeg = (i) => { const C = chaps(), n = C.length; return `<div class="tourne"><button type="button" data-act="bk" data-k="${C[(i + n - 1) % n][0]}" aria-label="Page précédente">‹</button><span><b style="font-family:'Cormorant Garamond',serif;font-size:27px;color:var(--head)">${C[i][1]}</b><small>${i + 1} sur ${n}</small></span><button type="button" data-act="bk" data-k="${C[(i + 1) % n][0]}" aria-label="Page suivante">›</button></div>`; };
+const EVA = -76, EVZ = 77;
+const decEventail = () => {
+  const C = chaps(), n = C.length, w = (EVZ - EVA) / n, cur = Math.max(0, C.findIndex(([k]) => k === bkSel)), pt = (a, R) => `${(49.64 + R * Math.sin(a * Math.PI / 180) / 13.86).toFixed(2)}% ${(77.75 - R * Math.cos(a * Math.PI / 180) / 9.17).toFixed(2)}%`;
+  return `<section class="vue bkt"><div class="evt" id="evt" role="group" aria-label="L’éventail des chapitres"><div class="main">${C.map((c, i) => { const a = i ? EVA + w * i - .15 : EVA - 6, b = i < n - 1 ? EVA + w * (i + 1) + .15 : EVZ + 6; return `<div class="lame" data-i="${i}"><i style="clip-path:polygon(${pt((a + b) / 2, -8)},${pt(a, 14)},${pt(a, 900)},${pt((a + b) / 2, 1000)},${pt(b, 900)},${pt(b, 14)})"></i></div>`; }).join('')}</div><button type="button" class="gland" id="gland" aria-label="Refermer ou rouvrir l’éventail"></button></div><div class="cart" id="legE" aria-live="polite">${evLeg(cur)}</div><p class="aide">Glissez le doigt sur l’éventail : chaque branche ouvre une page.</p></section>`;
+};
+DEC.theme = (debut) => {
+  const e = $('#evt'); if (!e) return; const M = e.firstElementChild, B = [...M.querySelectorAll('.lame')], C = chaps(), n = C.length, w = (EVZ - EVA) / n, cur = Math.max(0, C.findIndex(([k]) => k === bkSel)); let vis = -1, bas = false;
+  const set = (f) => { M.style.transform = `rotate(${(1 - f) * (EVA + w / 2) * .9}deg)`; B.forEach((b, i) => { b.style.transform = `rotate(${(1 - f) * w * (n - 1 - i)}deg)`; }); };
+  const leve = (i) => { if (i === vis) return; vis = i; B.forEach((b, j) => { const a = (EVA + w * (j + .5)) * Math.PI / 180; b.firstElementChild.style.transform = j === i ? `translate(${(3.1 * Math.sin(a)).toFixed(2)}%,${(-3.1 * Math.cos(a) * 1386 / 917).toFixed(2)}%)` : ''; }); $('#legE').innerHTML = evLeg(i); };
+  if (va.evt === undefined || debut) va.evt = 0; leve(cur); vers('evt', 1, 1700, set, ina);
+  const ou = (ev) => { const [x, y, r] = boite(M, ev), dx = (x - .4964) * r.width, dy = (y - .7775) * r.height, d = Math.hypot(dx, dy) / r.width, a = Math.atan2(dx, -dy) * 180 / Math.PI; return va.evt < .9 || d < .1 || d > .56 || a < EVA - 4 || a > EVZ + 4 ? -1 : Math.min(n - 1, Math.max(0, Math.floor((a - EVA) / w))); };
+  e.addEventListener('pointerdown', (ev) => { if (ev.target.closest('.gland')) return; bas = true; const i = ou(ev); if (i >= 0) leve(i); });
+  e.addEventListener('pointermove', (ev) => { if (!bas && ev.pointerType !== 'mouse') return; const i = ou(ev); if (i >= 0) leve(i); });
+  e.addEventListener('pointerup', (ev) => { if (!bas) return; bas = false; if (va.evt < .5) { vers('evt', 1, 1300, set, ina); return; } const i = ou(ev); if (i < 0) { leve(cur); return; } if (C[i][0] !== bkSel) { bkSel = C[i][0]; render(); } });
+  e.addEventListener('pointerleave', () => { bas = false; leve(cur); }); e.addEventListener('pointercancel', () => { bas = false; leve(cur); });
+  $('#gland').addEventListener('click', () => vers('evt', va.evt > .5 ? 0 : 1, 1300, set, ina));
+};
+let largD = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - largD) > 60) { largD = innerWidth; if (route === 'prestataires') schedule(); } });
 
 /* ---------- démarrage ---------- */
 {
