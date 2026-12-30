@@ -9,7 +9,7 @@ Le site est hébergé sur GitHub Pages. Les données (tâches, invités, budget,
 - `firebase-config.js` : la configuration Firebase, à remplir une fois.
 - `firestore.rules` : les règles d'accès, avec la liste des adresses autorisées.
 - `data-depart.json` : les données déjà préparées, importées à la première connexion.
-- `img/` : les visuels créés pour le site (tables, clés, fleurs, bouquets, chats).
+- `img/` : les visuels créés pour le site (tables, clés, fleurs, bouquets, chats, aquarelles de Talasani et de Bastia, cadran solaire, volets, fenêtre).
 - `book.bin` : le book en PDF, chiffré. Il s'ouvre dans l'onglet Réunions avec un code entré une seule fois et gardé dans la base privée.
 - `tenues.bin` : le book des tenues de la famille en PDF, chiffré lui aussi, avec son propre code.
 - `carnet.bin` : un carnet privé, chiffré. Son code se demande sur chaque appareil et n'est jamais gardé dans la base partagée.
