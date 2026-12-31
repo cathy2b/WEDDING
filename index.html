@@ -61,6 +61,7 @@ body.glisse{cursor:grabbing;-webkit-user-select:none;user-select:none}body.gliss
 /* invités */
 .gl3{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:7px 2px;border:0;border-top:1px solid var(--line);background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer}.gl3>span:nth-child(2){flex:1;min-width:0}.gl3 b{display:block;font-weight:500;font-size:18px;line-height:1.2}.gl3 b i{font-style:normal;color:var(--muted);font-weight:400}.gl3 small{color:var(--muted);font-size:15px}.gl3 em{font-style:normal;font-size:15px;white-space:nowrap;color:var(--muted)}.gl3 .st-ok{color:#4E6B4A}.gl3 .st-no{color:#8F4449}.gl3 .st-inv{color:#6B5A86}.gl3.out{opacity:.55}@media(hover:hover){.gl3:hover{background:var(--soft)}}
 .ggr{border-top:1px solid var(--line)}.ggr>summary{font-style:normal;display:flex;align-items:baseline;gap:10px;padding:13px 2px;min-height:48px;cursor:pointer;list-style:none}.ggr>summary::-webkit-details-marker{display:none}.ggr>summary b{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:23px;color:var(--head);white-space:nowrap}.ggr>summary span{color:var(--goldInk);font-variant-numeric:lining-nums}.ggr>summary small{flex:1;min-width:0;color:var(--muted);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}.ggr[open]>summary small{visibility:hidden}
+.cpt3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;margin:0 0 10px}.cpt3 span{padding:0 6px;color:var(--muted);font-size:15px;line-height:1.25}.cpt3 span+span{border-left:1px solid var(--line)}.cpt3 b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:40px;line-height:1.05;color:var(--head);font-variant-numeric:lining-nums}.gl3 .st-sb{color:var(--goldInk)}#gtxt{height:150px;max-height:150px;field-sizing:fixed}
 .pli2{margin-bottom:16px;border-left:3px solid var(--gold)}
 .etapeG h2{display:flex;align-items:center;gap:12px;font-size:27px}.etapeG h2 i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-content:center;background:var(--soft);color:var(--goldInk);font-size:19px;flex:none}.etapeG{margin-top:16px}
 .gprop{border-top:1px solid var(--line);padding:14px 0}.gprop>b,.deuxg b{display:block;font-size:20px;font-weight:500}.gprop>small,.deuxg small{display:block;color:var(--muted);font-size:15px;margin-bottom:8px}.gprop .fgrid{margin-bottom:10px}.apg{margin:0 0 12px}.apg .chip[aria-pressed=true]{background:#E3EFE6;color:#3F5B42;border-color:#9DBCA2}.apg .inc{border-style:dashed;color:var(--muted)}.cats .chip{min-height:42px}
@@ -701,7 +702,7 @@ details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
       get: () => ref.get(),
       onSnapshot: (next, err) => ref.onSnapshot(next, (e) => err && err(map(e)))
     });
-    const DB = { doc: (p) => wrapDoc(fs.doc(p)), collection: (p) => wrapCol(fs.collection(p)) };
+    const DB = { doc: (p) => wrapDoc(fs.doc(p)), collection: (p) => wrapCol(fs.collection(p)), lot: async (ops) => { const b = fs.batch(); for (const [t, col, id, d] of ops) { const q = fs.doc(col + '/' + id); if (t === 'set') b.set(q, d); else if (t === 'upd') b.update(q, flat(d, '', {})); else b.delete(q); } try { await b.commit(); } catch (e) { throw map(e); } } };
     const people = {};
     const shrink = (file, max, q) => new Promise((ok, ko) => {
       const img = new Image(); const url = URL.createObjectURL(file);
@@ -859,6 +860,14 @@ async function del(col, id) {
   S[col] = S[col].filter((x) => x.id !== id); render();
   if (db) { try { await db.doc(col + '/' + id).delete(); } catch (e) { fail(e); } }
 }
+/* plusieurs lignes d'un coup : tout passe, ou rien */
+async function lot(ops) {
+  if (readOnly) return false;
+  if (db && db.lot) { try { await db.lot(ops); return true; } catch (e) { fail(e); return false; } }
+  tient = true;
+  try { for (const [t, col, id, d] of ops) { if (t === 'upd') await upd(col, id, d); else if (t === 'del') await del(col, id); else if (db) await db.doc(col + '/' + id).set(d); else S[col].push({ id, ...d }); } } catch (e) { fail(e); return false; } finally { tient = false; pending = false; }
+  schedule(); return true;
+}
 async function setCfg(patch) {
   if (readOnly) return;
   S.config = { ...S.config, ...patch }; applyCfg(); render();
@@ -885,7 +894,7 @@ const gm = (g) => (Array.isArray(g.m) ? g.m : []).filter((m) => MO.includes(m));
 const gMax = () => num(S.config.gmax) || 200;
 function stats() {
   const done = S.tasks.filter((x) => x.done).length;
-  const act = S.guests.filter((g) => g.st !== 'décliné');
+  const act = guestsIn();
   const env = num(S.config.budget);
   const plan = S.bitems.reduce((a, b) => a + amtOf(b), 0), eng = S.bitems.reduce((a, b) => a + num(b.eng), 0), paid = S.bitems.reduce((a, b) => a + num(b.paid), 0);
   return { done, total: S.tasks.length, pct: S.tasks.length ? Math.round(done / S.tasks.length * 100) : 0, pers: sumN(act), conf: sumN(S.guests.filter((g) => g.st === 'confirmé')), env, plan, eng, paid, booked: S.vendors.filter((v) => v.st === 3).length };
@@ -1017,7 +1026,7 @@ function conseils(env, tot) {
 }
 V.budget = () => {
   const env = num(S.config.budget), all = bParts(S.bitems), tot = all.tot, rest = env - tot;
-  const pers = sumN(S.guests.filter((g) => g.st !== 'décliné')), nb = pers >= 120 ? pers : gMax();
+  const pers = Math.min(gMax(), siTous()), nb = pers >= 120 ? pers : gMax();
   const cats = S.budget.map((c) => { const it = S.bitems.filter((b) => b.cat === c.id); return { c, it, p: bParts(it), rep: estCat(c.id, trait()) }; });
   const orphan = S.bitems.filter((b) => !S.budget.some((c) => c.id === b.cat));
   const dues = S.bitems.filter((b) => b.due && dueAmt(b) > 0).sort((a, b) => (a.due < b.due ? -1 : 1));
@@ -1133,7 +1142,9 @@ V.missions = () => {
   ${doneL.length ? `<details data-k="midone" ${openSet.has('midone') ? 'open' : ''} style="margin-top:14px"><summary>Missions terminées (${doneL.length})</summary>${doneL.map(missionCard).join('')}</details>` : ''}
   ${free.length && !miWho ? `<div class="card" style="margin-top:26px"><h2 style="font-size:24px">Encore à répartir</h2><p class="note" style="margin:-8px 0 8px">Ces tâches viennent du rétroplanning. Choisissez une personne : la tâche passe dans ses missions.</p>${now.map(give).join('') || '<p class="note">Rien à répartir pour l’étape en cours.</p>'}${next.length ? `<details data-k="minext" ${openSet.has('minext') ? 'open' : ''}><summary>Étapes suivantes (${next.length})</summary>${next.map(give).join('')}</details>` : ''}</div>` : ''}`;
 };
-const guestsIn = () => S.guests.filter((x) => x.st !== 'décliné');
+const vient = (g) => g.st !== 'décliné' && g.st !== 'stand by', guestsIn = () => S.guests.filter(vient), attente = () => S.guests.filter((g) => g.st === 'stand by');
+const plusUn = () => guestsIn().filter((g) => g.p1).length, siTous = () => sumN(guestsIn()) + sumN(attente()) + plusUn();
+const outV = () => S.outg.filter((x) => !x.impo);
 const cutList = () => guestsIn().filter((x) => x.cut).sort((a, b) => a.cut - b.cut);
 const nPers = (n) => n + ' personne' + (n > 1 ? 's' : '');
 function cutPlan() {
@@ -1148,19 +1159,20 @@ function cutView() {
   return `<div class="card" style="text-align:center">
     <div class="cuts"><label class="note" for="gmax">Maximum d’invités<input class="in" id="gmax" inputmode="numeric" value="${p.max}" data-f="config::gmax:n"></label><span class="note">Aujourd’hui<b>${p.tot}</b></span></div>
     <p class="bbig ${p.over > 0 ? 'neg' : ''}">${p.over > 0 ? nPers(p.over) + ' de trop' : p.over < 0 ? 'Encore ' + nPers(-p.over) + ' possible' + (p.over < -1 ? 's' : '') : 'Vous êtes juste au maximum'}</p>
+    ${attente().length || plusUn() ? `<p class="note" style="margin:4px 0 0">Sans compter ${[attente().length ? sumN(attente()) + ' en stand by' : '', plusUn() ? plusUn() + ' « +1 » possible' + (plusUn() > 1 ? 's' : '') : ''].filter(Boolean).join(' et ')}.</p>` : ''}
     ${p.over > 0 ? (p.enough ? `<p class="note" style="margin:8px 0 14px">En enlevant ${p.k > 1 ? 'les ' + p.k + ' premières invitations' : 'la première invitation'} de la liste, vous passez à ${p.tot - p.acc}.</p><button type="button" class="btn" data-act="cutgo">Enlever ${p.k > 1 ? 'ces ' + p.k + ' invitations' : 'cette invitation'}</button>` : `<p class="note" style="margin:8px 0 0">Votre liste couvre ${nPers(p.acc)} sur ${p.over}. Ajoutez-en encore ci-dessous.</p>`) : '<p class="note" style="margin:8px 0 0">Rien à enlever pour l’instant. Préparez la liste au calme, elle servira si besoin.</p>'}
   </div>
   <div class="card" style="margin-top:16px"><h2 style="font-size:24px">Dans quel ordre</h2>
     ${p.L.length ? '<p class="note" style="margin:-8px 0 8px">Le premier de la liste est le premier à partir. Changez l’ordre avec les flèches.</p>' + p.L.map(row).join('') : '<p class="note" style="margin:-8px 0 8px">Personne pour l’instant.</p>'}
     ${free.length ? `<label class="note" style="display:block;margin-top:16px">Ajouter quelqu’un à cette liste<select class="sel" data-cutadd><option value="">Choisir dans vos invités…</option>${grps.map((k) => `<optgroup label="${esc(k)}">${free.filter((x) => (x.grp || 'Autre') === k).map((x) => `<option value="${esc(x.id)}">${esc(x.name)} (${+x.n || 1})</option>`).join('')}</optgroup>`).join('')}</select></label>` : ''}
     <p class="note" style="margin:14px 0 0">Conseil : tranchez avant l’envoi des save the date, en juin 2028. Une fois la personne prévenue, on ne l’enlève plus.</p></div>
-  ${S.outg.length ? `<details class="card mnew" style="margin-top:16px" data-k="gout" ${openSet.has('gout') ? 'open' : ''}><summary>Enlevés de la liste (${S.outg.length})</summary><p class="note" style="margin:0 0 6px">Ils ne comptent plus nulle part. Si des places se libèrent, remettez-les d’ici.</p>${S.outg.slice().sort((x, y) => (y.offAt || 0) - (x.offAt || 0)).map((x) => `<div class="pay"><span><b>${esc(x.name)}</b><small>${nPers(+x.n || 1)}</small></span><button type="button" class="btn sm" data-act="cutback" data-id="${esc(x.id)}">Remettre</button><button type="button" class="x" data-act="cutdel" data-id="${esc(x.id)}" aria-label="Effacer définitivement ${esc(x.name)}">×</button></div>`).join('')}</details>` : ''}`;
+  ${outV().length ? `<details class="card mnew" style="margin-top:16px" data-k="gout" ${openSet.has('gout') ? 'open' : ''}><summary>Enlevés de la liste (${outV().length})</summary><p class="note" style="margin:0 0 6px">Ils ne comptent plus nulle part. Si des places se libèrent, remettez-les d’ici.</p>${outV().sort((x, y) => (y.offAt || 0) - (x.offAt || 0)).map((x) => `<div class="pay"><span><b>${esc(x.name)}</b><small>${nPers(+x.n || 1)}</small></span><button type="button" class="btn sm" data-act="cutback" data-id="${esc(x.id)}">Remettre</button><button type="button" class="x" data-act="cutdel" data-id="${esc(x.id)}" aria-label="Effacer définitivement ${esc(x.name)}">×</button></div>`).join('')}</details>` : ''}`;
 }
 function conflictsActive() {
   return S.conflicts.map((c) => { const A = S.guests.find((g) => g.id === c.a), B = S.guests.find((g) => g.id === c.b); return { c, A, B, same: !!(A && B && A.table && A.table === B.table) }; }).filter((x) => x.A && x.B);
 }
 V.tables = () => {
-  const din = S.guests.filter((g) => g.st !== 'décliné' && gm(g).includes('Dîner'));
+  const din = guestsIn().filter((g) => gm(g).includes('Dîner'));
   const tabs = S.tables, honor = tabs.find((t) => t.shape === 'honneur');
   const rounds = tabs.filter((t) => t.shape !== 'honneur').sort((a, b) => (+a.num || 0) - (+b.num || 0) || (a.o || 0) - (b.o || 0));
   const free = din.filter((g) => !tabs.some((t) => t.id === g.table)), cfg = S.config.plan || {}, byAge = cfg.nom === 'age';
@@ -1208,7 +1220,7 @@ async function makePDF() {
   if (!window.jspdf) { toast('Impossible de préparer le PDF pour le moment.'); return; }
   const T = (x) => String(x || '').replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/[^\x20-\x7E -ÿ]/g, '');
   const doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
-  const din = S.guests.filter((g) => g.st !== 'décliné' && gm(g).includes('Dîner'));
+  const din = guestsIn().filter((g) => gm(g).includes('Dîner'));
   const honor = S.tables.find((t) => t.shape === 'honneur');
   const rounds = S.tables.filter((t) => t.shape !== 'honneur').sort((a, b) => (+a.num || 0) - (+b.num || 0));
   const gold = [194, 160, 106], plum = [91, 79, 115], byAge = (S.config.plan || {}).nom === 'age', lab = (t, i) => (byAge ? 'Table ' + (+t.num || i + 1) : keyName(keyOf(t, i)).replace('œ', 'oe')) + (t.kids ? ' (enfants)' : '');
@@ -1304,7 +1316,7 @@ function planChaine(n, nt) {
   return { P: [], Q: O.map(([x, y]) => Array.from({ length: 48 }, (_, i) => [x + R * Math.cos(T2 * i / 48), y + R * Math.sin(T2 * i / 48)])), O, C, F: O.slice(1).map((p, i) => [(p[0] + O[i][0]) / 2, (p[1] + O[i][1]) / 2]) };
 }
 const tabO = () => S.tables.slice().sort((a, b) => (a.shape === 'honneur' ? -1 : 0) - (b.shape === 'honneur' ? -1 : 0) || (+a.num || 0) - (+b.num || 0) || (a.o || 0) - (b.o || 0));
-const aTable = (id) => S.guests.filter((g) => g.st !== 'décliné' && gm(g).includes('Dîner') && g.table === id);
+const aTable = (id) => guestsIn().filter((g) => gm(g).includes('Dîner') && g.table === id);
 const enPlace = (g) => !!(g.table && S.tables.some((t) => t.id === g.table));
 const libres = (t) => (+t.seats || 0) - sumN(aTable(t.id));
 const face = (g, w) => `<span class="face" style="--w:${w || 30}px">${g.ph ? `<img src="${assetURL(g.ph)}" alt="">` : esc((String(g.name || '?').replace(/^(la\s+)?famille\s+/i, '').split(/\s+/).slice(0, 2).map((x) => x[0]).join('') || '?').toUpperCase())}</span>`;
@@ -1318,10 +1330,10 @@ function feuille(html) { const d = $('#dlg'); d.className = 'feuille'; d.oninput
 /* la feuille d'une personne : toutes les tables, avec les places qui restent */
 let avecF = false;
 function ouPlacer(gid, garde) {
-  const g = S.guests.find((x) => x.id === gid); if (!g) return; const fam = foyDe(g).filter((x) => x.st !== 'décliné' && gm(x).includes('Dîner')); if (!garde) avecF = false; const ids = avecF && fam.length > 1 ? fam.map((x) => x.id) : [gid], n = sumN(ids.map((i) => S.guests.find((x) => x.id === i))), cur = S.tables.find((t) => t.id === g.table);
+  const g = S.guests.find((x) => x.id === gid); if (!g) return; const fam = foyDe(g).filter((x) => vient(x) && gm(x).includes('Dîner')); if (!garde) avecF = false; const ids = avecF && fam.length > 1 ? fam.map((x) => x.id) : [gid], n = sumN(ids.map((i) => S.guests.find((x) => x.id === i))), cur = S.tables.find((t) => t.id === g.table);
   const enn = (t) => aTable(t.id).filter((x) => !ids.includes(x.id) && S.conflicts.some((c) => (ids.includes(c.a) && c.b === x.id) || (ids.includes(c.b) && c.a === x.id)));
   const ligne = (t) => { const l = libres(t), G = aTable(t.id), e = enn(t), ici = cur === t && ids.length === 1; return `<button type="button" class="ftab ${ici ? 'ici' : ''}" data-act="fposer" data-t="${esc(t.id)}">${t.shape === 'honneur' ? '<span class="face" style="--w:34px">♡</span>' : (S.config.plan || {}).nom === 'age' ? `<span class="face" style="--w:34px">${+t.num || ''}</span>` : keySVG(keyOf(t, tabO().filter((x) => x.shape !== 'honneur').indexOf(t)), 22)}<span><b>${esc(nomTable(t))}</b><small>${e.length ? '<i class="neg">Alerte avec ' + esc(e.map((x) => x.name).join(', ')) + '</i>' : G.length ? esc(G.slice(0, 3).map((x) => x.name).join(', ')) + (G.length > 3 ? ' et ' + (G.length - 3) + ' autre' + (G.length > 4 ? 's' : '') : '') : 'Personne pour l’instant'}</small></span><em class="${l < n && !ici ? 'neg' : ''}">${ici ? 'est ici' : l <= 0 ? 'complète' : l + ' place' + (l > 1 ? 's' : '')}</em></button>`; };
-  const autres = S.guests.filter((x) => enPlace(x) && x.id !== gid && x.table !== g.table && x.st !== 'décliné').sort((a, b) => String(a.name).localeCompare(String(b.name), 'fr'));
+  const autres = S.guests.filter((x) => enPlace(x) && x.id !== gid && x.table !== g.table && vient(x)).sort((a, b) => String(a.name).localeCompare(String(b.name), 'fr'));
   const d = feuille(`<div class="ftete">${face(g, 54)}<span><b>${esc(g.name)}</b><small>${cur ? esc(nomTable(cur)) : 'Pas encore à une table'}${+g.n > 1 ? ' · ' + nPers(+g.n) : ''}</small></span></div>
   ${fam.length > 1 ? `<div class="chips deux"><button type="button" class="chip" data-act="favec" data-v="" aria-pressed="${!avecF}">Seulement ${esc(prenom(g))}</button><button type="button" class="chip" data-act="favec" data-v="1" aria-pressed="${avecF}">Tout le foyer (${sumN(fam)})</button></div>` : ''}
   ${S.tables.length ? `<div class="ftabs">${tabO().map(ligne).join('')}</div>` : '<p class="note">Créez d’abord des tables dans « Configurer la salle ».</p>'}
@@ -1331,7 +1343,7 @@ function ouPlacer(gid, garde) {
 }
 /* l'inverse : on part d'une table et on coche les invités */
 function remplirTable(tid) {
-  const t = S.tables.find((x) => x.id === tid); if (!t) return; const L = S.guests.filter((g) => g.st !== 'décliné' && gm(g).includes('Dîner') && !enPlace(g)), C = catsIn(L);
+  const t = S.tables.find((x) => x.id === tid); if (!t) return; const L = guestsIn().filter((g) => gm(g).includes('Dîner') && !enPlace(g)), C = catsIn(L);
   const d = feuille(`<div class="ftete"><span><b>${esc(nomTable(t))}</b><small id="fcpt"></small></span></div>${L.length ? C.map((c) => `<h3 class="fcat">${esc(c)}</h3>${L.filter((g) => catDe(g) === c).sort(parFoyer).map((g) => `<label class="fpers"><input type="checkbox" value="${esc(g.id)}">${face(g, 34)}<span>${esc(g.name)}${+g.n > 1 ? ' <i>' + +g.n + '</i>' : ''}${g.foy ? `<small>${esc(g.foy)}</small>` : ''}</span></label>`).join('')}`).join('') + `<div class="fbas"><button type="button" class="btn" id="fok" data-act="fremplir" data-t="${esc(tid)}">Installer</button></div>` : '<p class="note">Tout le monde a déjà une table.</p>'}`);
   const maj = () => { const ids = [...d.querySelectorAll('.fpers input:checked')].map((i) => i.value), n = sumN(ids.map((i) => S.guests.find((g) => g.id === i))), l = libres(t) - n, b = $('#fok'); $('#fcpt').innerHTML = l >= 0 ? l + ' place' + (l > 1 ? 's' : '') + ' libre' + (l > 1 ? 's' : '') + ' sur ' + (+t.seats || 0) : `<i class="neg">${-l} de trop</i>`; if (b) { b.textContent = n ? 'Installer ' + nPers(n) : 'Cochez les invités'; b.disabled = !n; } };
   d.oninput = maj; maj();
@@ -2056,7 +2068,7 @@ const ACT = {
   pick: (t) => { pick = pick === t.dataset.g ? '' : t.dataset.g; render(); },
   lettre: (t) => { const p = $('#pli'), v = t.dataset.id; if (!p) return; lettre = v; p.classList.toggle('ouvert', !!v); const l = $('#lettre'); l.toggleAttribute('inert', !v); $('#pliA').textContent = v ? 'Votre réponse part tout de suite aux autres.' : 'Une lettre vous attend. Touchez le sceau.'; if (!v) $('#sceau').focus({ preventScroll: true }); },
   arc: (t) => { gMoment = MO[+t.dataset.k - 1] || ''; render(); },
-  fleur: (t) => { const g = S.guests.find((x) => x.id === t.dataset.id), F = g ? foyDe(g).filter((x) => x.st !== 'décliné') : []; if (g) $('#legI').innerHTML = cart(sumN(F) || +g.n || 1, F.length > 1 ? 'Foyer ' + esc(g.foy) : esc(g.name), [g.side === 'Commun' ? 'amis communs' : 'côté ' + g.side, g.st].filter(Boolean).map(esc).join(' · '), `<p class="suite"><button type="button" class="chip" data-act="fvoir" data-id="${esc(g.id)}">Voir dans la liste</button></p>`); },
+  fleur: (t) => { const g = S.guests.find((x) => x.id === t.dataset.id), F = g ? foyDe(g).filter(vient) : []; if (g) $('#legI').innerHTML = cart(sumN(F) || +g.n || 1, F.length > 1 ? 'Foyer ' + esc(g.foy) : esc(g.name), [g.side === 'Commun' ? 'amis communs' : 'côté ' + g.side, g.st].filter(Boolean).map(esc).join(' · '), `<p class="suite"><button type="button" class="chip" data-act="fvoir" data-id="${esc(g.id)}">Voir dans la liste</button></p>`); },
   fvoir: (t) => { const g = S.guests.find((x) => x.id === t.dataset.id); if (!g) return; gSearch = foyDe(g).length > 1 ? g.foy : g.name; gTab = 'liste'; gFilter = 'tous'; render(); const e = $('#gsearch'); if (e) window.scrollTo({ top: e.getBoundingClientRect().top + scrollY - 150, behavior: reduce ? 'auto' : 'smooth' }); },
   tgo: (t) => { if (pick) { if (soirP !== null && soirP < .5) soirP = null; poser([pick], t.dataset.t); return; } tabSel = tabSel === t.dataset.t ? '' : t.dataset.t; render(); },
   tvoir: (t) => { const e = document.querySelector('.tcard[data-t="' + CSS.escape(t.dataset.t) + '"],.htab[data-t="' + CSS.escape(t.dataset.t) + '"]'); if (!e) return; e.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); e.classList.add('vise'); setTimeout(() => e.classList.remove('vise'), 2600); },
@@ -2085,7 +2097,8 @@ const sansAcc = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]
 const motsG = (s) => sansAcc(s).split(/[\s-]+/).filter((x) => x && !['famille', 'les', 'la', 'le', 'et', 'de', 'du', 'des', 'd', 'l', 'm', 'mme', 'mr'].includes(x) && !/^\d+$/.test(x));
 const estFam = (n) => /^(la\s+)?famille\s|^les\s/i.test(n || '');
 const plusieurs = (g) => !g.uni && !g.inc && ((+g.n || 1) > 1 || estFam(g.name) || /\s(et|&|\+)\s|,|\+\s*\d/.test(g.name || ''));
-const prenom = (g) => (estFam(g.name) ? g.name : String(g.name || '').split(/\s+/)[0]);
+const sansNom = (g) => g.inc && !/\(personne \d+\)$/.test(g.name || '');
+const prenom = (g) => (estFam(g.name) || sansNom(g) ? g.name : String(g.name || '').split(/\s+/)[0]);
 const foyDe = (g) => (g.foy ? S.guests.filter((x) => x.foy && sansAcc(x.foy) === sansAcc(g.foy)) : [g]);
 const parFoyer = (a, b) => String(a.foy || a.name).localeCompare(String(b.foy || b.name), 'fr') || (a.o || 0) - (b.o || 0);
 const majus = (s) => String(s).trim().replace(/\s+/g, ' ').replace(/(^|[\s-])([a-zà-ÿ])/g, (m, a, b) => a + b.toUpperCase());
@@ -2099,8 +2112,8 @@ function devine(g) {
 const prop = {}, propDe = (g) => prop[g.id] || (prop[g.id] = { ...devine(g), k: new Set() });
 const nomsDe = (g) => { const q = propDe(g), L = lirePrenoms(q.p, q.nom), n = Math.max(L.length, +g.n || 1); return Array.from({ length: n }, (_, i) => (L[i] ? { t: L[i], k: q.k.has(i) } : { t: (q.nom || 'Invité') + ' (personne ' + (i + 1) + ')', inc: true, k: q.k.has(i) })); };
 /* deux lignes pour la même personne ? */
-function doublons() {
-  const L = guestsIn(), T = L.map((g) => motsG(g.name)), o = [];
+function doublons(L = guestsIn()) {
+  const T = L.map((g) => motsG(g.name)), o = [];
   for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) {
     const a = L[i], b = L[j], A = T[i], B = T[j]; if (!A.length || !B.length || a.inc || b.inc || (a.dif || {})[b.id] || (b.dif || {})[a.id]) continue; const pa = plusieurs(a), pb = plusieurs(b);
     if (!pa && !pb) { const [c, d] = A.length <= B.length ? [A, B] : [B, A]; if (c.length === d.length && c.every((x) => d.includes(x))) o.push({ a, b, s: 2 }); else if (c[0] === d[0] && c.every((x) => d.includes(x)) && (a.side === b.side || a.side === 'Commun' || b.side === 'Commun')) o.push({ a, b, s: 1 }); }
@@ -2120,7 +2133,7 @@ function propreView() {
   return `<div class="card" style="text-align:center"><p class="bbig">${!tot ? 'Votre liste est au propre' : m.det.length ? nPers(sumN(G)) + ' sur ' + G.length + ' ligne' + (G.length > 1 ? 's' : '') : 'Presque au propre'}</p><p class="note" style="margin:8px 0 0">${tot ? 'Le but : une ligne par personne. Rien ne change sans votre accord, et chaque geste s’annule.' : nPers(sumN(G)) + ', chacune sur sa ligne et dans sa catégorie.'}</p></div>
   ${et(1, 'Les familles à détailler', 'Écrivez les prénoms, séparés par des virgules. Touchez un nom de l’aperçu pour dire que c’est un enfant.', m.det, (g) => { const q = propDe(g), id = esc(g.id); return `<div class="gprop"><b>${esc(g.name)}</b><small>${nPers(+g.n || 1)} · ${puceG(g)}</small><div class="fgrid"><label class="note">Prénoms<input class="in" value="${esc(q.p)}" placeholder="Paul, Marie, Anna" data-prop="${id}:p" autocapitalize="words"></label><label class="note">Nom de famille<input class="in" value="${esc(q.nom)}" placeholder="Santoni" data-prop="${id}:nom" autocapitalize="words"></label></div><div class="chips apg" id="ap-${id}">${apercu(g)}</div><div class="row"><button type="button" class="btn sm" data-act="detail" data-id="${id}" id="bt-${id}">${btnDet(g)}</button><button type="button" class="btn sm ghost" data-act="uni" data-id="${id}">Garder une seule ligne</button></div></div>`; }, 'Chaque personne a sa ligne.')}
   ${et(2, 'En double ?', 'Ces lignes désignent peut-être les mêmes personnes.', m.dou, ({ a, b, fam }) => `<div class="gprop deuxg"><span><b>${esc(a.name)}</b><small>${nPers(+a.n || 1)} · ${puceG(a)}</small></span><span><b>${esc(b.name)}</b><small>${nPers(+b.n || 1)} · ${puceG(b)}</small></span><div class="row">${fam ? `<button type="button" class="btn sm" data-act="dansfam" data-id="${esc(a.id)}" data-b="${esc(b.id)}">${esc(prenom(b))} est déjà dans « ${esc(a.name)} »</button>` : `<button type="button" class="btn sm" data-act="fusion" data-id="${esc(a.id)}" data-b="${esc(b.id)}">C’est la même personne</button>`}<button type="button" class="btn sm ghost" data-act="diff" data-id="${esc(a.id)}" data-b="${esc(b.id)}">Non, garder les deux</button></div></div>`, 'Aucun doublon repéré.')}
-  ${et(3, 'Les prénoms à trouver', 'Ces personnes sont comptées, mais il manque leur prénom.', m.inc, (g) => `<div class="gprop"><label class="note">${esc(g.foy ? 'Foyer ' + g.foy : g.name)}<input class="in" value="" placeholder="Prénom et nom" data-nomme="${esc(g.id)}" autocapitalize="words"></label></div>`, 'Tout le monde a un prénom.')}
+  ${et(3, 'Les prénoms à trouver', 'Ces personnes sont comptées, mais il manque leur prénom.', m.inc, (g) => `<div class="gprop"><label class="note">${esc(sansNom(g) || !g.foy ? g.name : 'Foyer ' + g.foy)}<input class="in" value="" placeholder="Prénom et nom" data-nomme="${esc(g.id)}" autocapitalize="words"></label></div>`, 'Tout le monde a un prénom.')}
   ${et(4, 'Qui est qui ?', 'Un seul geste par personne : touchez sa catégorie.', m.cat, (g) => `<div class="gprop"><b>${esc(g.name)}</b><small>${puceG(g)}</small>${chipsCat(g, 'catg')}</div>`, 'Tout le monde a sa catégorie.')}`;
 }
 /* la fiche d'une personne */
@@ -2128,11 +2141,65 @@ function ficheInv(id) {
   const g = S.guests.find((x) => x.id === id); if (!g) return; const i = esc(id), t = S.tables.find((x) => x.id === g.table), F = [...new Set(S.guests.map((x) => x.foy).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr')), op = (L, v) => L.map((o) => `<option ${v === o ? 'selected' : ''}>${esc(o)}</option>`).join('');
   feuille(`<div class="ftete">${face(g, 72)}<span><b>${esc(g.name)}</b><small>${puceG(g)}</small></span></div>
   ${assets ? `<div class="row" style="margin-bottom:12px"><label class="btn sm ghost" style="cursor:pointer">${g.ph ? 'Changer la photo' : 'Ajouter sa photo'}<input type="file" accept="image/*" hidden data-gph="${i}"></label>${g.ph ? `<button type="button" class="btn sm ghost" data-act="gphdel" data-id="${i}">Retirer la photo</button>` : ''}</div>` : ''}
-  <div class="fgrid"><label class="note">Prénom et nom<input class="in" value="${esc(g.name)}" data-f="guests:${i}:name"></label><label class="note">Foyer<input class="in" value="${esc(g.foy)}" list="foyers" placeholder="Santoni, Bastia" data-f="guests:${i}:foy"><datalist id="foyers">${F.map((x) => `<option value="${esc(x)}">`).join('')}</datalist></label><label class="note">Catégorie<select class="sel" data-f="guests:${i}:grp">${op([...new Set([...cats(), catDe(g)])], catDe(g))}</select></label><label class="note">Côté<select class="sel" data-f="guests:${i}:side">${op(['Cathy', 'Baptiste', 'Commun'], g.side)}</select></label><label class="note">Réponse<select class="sel" data-f="guests:${i}:st">${op(['à inviter', 'invité', 'confirmé', 'décliné'], g.st)}</select></label>${+g.n > 1 ? `<label class="note">Nombre de personnes<input class="in" type="number" min="1" value="${+g.n}" data-f="guests:${i}:n:n"></label>` : ''}<label class="note" style="grid-column:1/-1">Allergies, régime, remarque<input class="in" value="${esc(g.rem)}" data-f="guests:${i}:rem"></label></div>
-  <div class="chips" style="margin:14px 0 0">${MO.map((m) => `<button type="button" class="chip" data-act="mom2" data-id="${i}" data-k="${esc(m)}" aria-pressed="${gm(g).includes(m)}">${esc(m)}</button>`).join('')}<button type="button" class="chip" data-act="gkid" data-id="${i}" aria-pressed="${enfant(g)}">Enfant</button></div>
+  <div class="fgrid"><label class="note">Prénom et nom<input class="in" value="${esc(g.name)}" data-f="guests:${i}:name"></label><label class="note">Foyer<input class="in" value="${esc(g.foy)}" list="foyers" placeholder="Santoni, Bastia" data-f="guests:${i}:foy"><datalist id="foyers">${F.map((x) => `<option value="${esc(x)}">`).join('')}</datalist></label><label class="note">Catégorie<select class="sel" data-f="guests:${i}:grp">${op([...new Set([...cats(), catDe(g)])], catDe(g))}</select></label><label class="note">Côté<select class="sel" data-f="guests:${i}:side">${op(['Cathy', 'Baptiste', 'Commun'], g.side)}</select></label><label class="note">Réponse<select class="sel" data-f="guests:${i}:st">${op(['à inviter', 'stand by', 'invité', 'confirmé', 'décliné'], g.st)}</select></label>${+g.n > 1 ? `<label class="note">Nombre de personnes<input class="in" type="number" min="1" value="${+g.n}" data-f="guests:${i}:n:n"></label>` : ''}<label class="note" style="grid-column:1/-1">Allergies, régime, remarque<input class="in" value="${esc(g.rem)}" data-f="guests:${i}:rem"></label></div>
+  <div class="chips" style="margin:14px 0 0">${MO.map((m) => `<button type="button" class="chip" data-act="mom2" data-id="${i}" data-k="${esc(m)}" aria-pressed="${gm(g).includes(m)}">${esc(m)}</button>`).join('')}<button type="button" class="chip" data-act="gkid" data-id="${i}" aria-pressed="${enfant(g)}">Enfant</button><button type="button" class="chip" data-act="gp1" data-id="${i}" aria-pressed="${!!g.p1}">+1 possible</button></div>
   <div class="row" style="margin-top:16px"><button type="button" class="btn sm" data-act="gtable" data-id="${i}">${t ? esc(nomTable(t)) + ' : changer' : 'Choisir sa table'}</button><button type="button" class="btn sm ghost" data-act="gcut" data-id="${i}">${g.cut ? 'Ne plus l’enlever en premier' : 'Premier à enlever'}</button><button type="button" class="btn sm ghost" style="color:var(--rose)" data-act="gsup" data-id="${i}">Retirer de la liste</button></div>`);
 }
-const texteListe = () => { const G = guestsIn(); return 'Nos invités : ' + nPers(sumN(G)) + '\n' + catsIn(G).map((c) => '\n' + c.toUpperCase() + '\n' + G.filter((g) => catDe(g) === c).sort(parFoyer).map((g) => '- ' + g.name + (+g.n > 1 ? ' (' + +g.n + ')' : '') + (g.foy ? ', foyer ' + g.foy : '') + ', ' + (g.side === 'Commun' ? 'amis communs' : 'côté ' + (g.side || 'Cathy')) + (enfant(g) ? ', enfant' : '') + ', ' + (g.st || 'à inviter')).join('\n')).join('\n'); };
+/* une ligne par foyer, qu'on peut copier, corriger et recoller :
+   # Cousins et cousines, côté Cathy
+   - Paul, Anna, Léo (enfant)
+   - Santoni : Marie (+1 possible), Jean (Oncles) */
+const GST = ['à inviter', 'stand by', 'invité', 'confirmé', 'décliné'], nrm = (x) => sansAcc(x).replace(/\s+/g, ' ').trim();
+const coupe = (x, sep) => { const o = []; let p = 0, c = ''; for (const ch of x) { if (ch === '(') p++; if (ch === ')') p = Math.max(0, p - 1); if (ch === sep && !p) { o.push(c); c = ''; } else c += ch; } o.push(c); return o.map((y) => y.trim()).filter(Boolean); };
+function trait1(x) {
+  const n = nrm(x); let m; if (/^\d{1,3}$/.test(x)) return { n: +x }; if (/^\+\s*1(\s+possible)?$/i.test(x)) return { p1: true }; if (n === 'enfant') return { kid: true }; if (/^prenoms? (a trouver|\?)$/.test(n) || n === 'prenom') return { inc: true };
+  if ((m = GST.find((q) => nrm(q) === n))) return { st: m }; if ((m = cats().find((q) => nrm(q) === n))) return { grp: m }; if ((m = n.match(/^cote (cathy|baptiste|commun)$/))) return { side: majus(m[1]) }; if (n === 'amis communs') return { side: 'Commun' };
+  if ((m = x.match(/^note\s*:\s*(.+)$/i))) return { rem: m[1].trim() }; if ((m = x.match(/^foyer\s+(.+)$/i))) return { foy: m[1].trim() }; return null;
+}
+const nomFoy = (P) => { const A = P.filter((p) => !p.inc && !p.kid), n = (p) => String(p.name).replace(/\s*\(.*\)/g, ''); return (A.length ? A : P).slice(0, 2).map(n).join(' et '); };
+function lireListe(txt) {
+  const L = [], err = []; let T = { grp: 'Autre', side: 'Cathy' };
+  for (const l0 of String(txt || '').replace(/\u00a0/g, ' ').split(/\r?\n/)) {
+    const l = l0.trim(); if (!l || /^`+/.test(l) || /^nos invit/i.test(l)) continue; const puce = /^[-–•*]\s+/.test(l), di = /^#+/.test(l); let c = l.replace(/^(#+\s*|[-–•*]\s+)/, '');
+    if (!puce) { const [k, ...q] = coupe(c, ','), t = trait1(k); if (t && t.grp) { T = Object.assign({ grp: t.grp, side: 'Cathy' }, ...q.map((x) => trait1(x) || {})); continue; } if (di) { err.push(l); continue; } }
+    let foy = '', p = 0; for (let i = 0; i < c.length; i++) { if (c[i] === '(') p++; else if (c[i] === ')') p--; else if (c[i] === ':' && !p) { foy = c.slice(0, i).trim(); c = c.slice(i + 1); break; } }
+    const P = [], com = {};
+    for (let x of coupe(c, ',')) { const e = trait1(x); if (e) { Object.assign(com, e); continue; } const o = {}; for (let m; (m = x.match(/^(.+?)\s*\(([^()]*)\)$/));) { const t = coupe(m[2], ';').map(trait1); if (!t.length || t.some((q) => !q)) break; Object.assign(o, ...t); x = m[1].trim(); } P.push({ ...o, name: x.replace(/\s+/g, ' ') }); }
+    if (!P.length) { err.push(l); continue; } const f = foy || com.foy || (P.length > 1 ? nomFoy(P) : ''); P.forEach((q) => L.push({ ...T, ...com, ...q, foy: f }));
+  }
+  return { L, err };
+}
+const ecritUn = (g, c, sb) => { const m = [+g.n > 1 ? +g.n : '', catDe(g) !== c ? catDe(g) : '', enfant(g) ? 'enfant' : '', g.inc ? 'prénom à trouver' : '', g.p1 ? '+1 possible' : '', !sb && g.st && g.st !== 'à inviter' ? g.st : '', g.rem ? 'note : ' + String(g.rem).replace(/[();]/g, ' ').replace(/\s+/g, ' ').trim() : ''].filter(Boolean); return String(g.name).replace(/\s*,\s*/g, ' + ') + (m.length ? ' (' + m.join(' ; ') + ')' : ''); };
+const texteListe = () => {
+  const o = ['Nos invités : ' + nPers(sumN(guestsIn())) + (attente().length ? ', et ' + sumN(attente()) + ' en stand by' : '')];
+  for (const sb of [false, true]) { const L = S.guests.filter((g) => (g.st === 'stand by') === sb).sort((a, b) => (a.o || 0) - (b.o || 0)), vu = new Set(); for (const c of catsIn(L)) for (const [cote, lib] of [['Cathy', 'côté Cathy'], ['Baptiste', 'côté Baptiste'], ['Commun', 'amis communs']]) { const M = L.filter((g) => !vu.has(g) && catDe(g) === c && (g.side || 'Cathy') === cote), R = []; for (const g of M) { if (vu.has(g)) continue; const F = g.foy ? L.filter((x) => !vu.has(x) && x.foy && nrm(x.foy) === nrm(g.foy) && (x.side || 'Cathy') === cote) : [g]; F.forEach((x) => vu.add(x)); R.push('- ' + (g.foy && !(F.length > 1 && nrm(nomFoy(F)) === nrm(g.foy)) ? g.foy + ' : ' : '') + F.map((x) => ecritUn(x, c, sb)).join(', ')); } if (R.length) o.push('\n# ' + c + ', ' + lib + (sb ? ', stand by' : ''), ...R); } }
+  return o.join('\n');
+};
+/* la liste collée remplace l'autre ; les personnes retrouvées gardent leur table, leur photo et leur réponse */
+function planListe(txt) {
+  const { L, err } = lireListe(txt), k = Date.now(), A = S.guests.slice(), pris = new Set(), ops = [], N = [], cle = ['name', 'n', 'side', 'grp', 'foy', 'kid', 'inc', 'p1', 'catok', 'st', 'o', 'm', 'rem', 'impm', 'impa', 'imp'], libre = (g, p) => !pris.has(g.id) && nrm(g.name) === nrm(p.name); let gardes = 0;
+  const trouve = L.map((p) => { const e = A.find((g) => libre(g, p) && (g.side || 'Cathy') === p.side && catDe(g) === p.grp) || A.find((g) => libre(g, p) && (g.side || 'Cathy') === p.side); if (e) pris.add(e.id); return e; });
+  L.forEach((p, i) => { if (!trouve[i] && L.filter((q) => nrm(q.name) === nrm(p.name)).length === 1) { const e = A.find((g) => libre(g, p)); if (e) { trouve[i] = e; pris.add(e.id); } } });
+  const vieux = A.filter((g) => !pris.has(g.id)), phPris = new Set();
+  L.forEach((p, i) => {
+    const e = trouve[i], d = { name: p.name, n: +p.n || 1, side: p.side, grp: p.grp, foy: p.foy || '', kid: !!p.kid, inc: !!p.inc, p1: !!p.p1, catok: true, o: k + i }; if (p.rem) d.rem = p.rem;
+    if (e) { d.st = p.st || (e.st && e.st !== 'stand by' ? e.st : 'à inviter'); if (!gm(e).length) d.m = MO.slice(); const av = {}; for (const f of cle) if (f in d || f === 'impm' || f === 'impa' || f === 'imp') av[f] = e[f] ?? (['kid', 'inc', 'p1', 'catok'].includes(f) ? false : f === 'm' ? [] : ['n', 'o', 'impm', 'imp'].includes(f) ? 0 : ''); N.push({ ...e, ...d, _p: { ...d, imp: 0, impm: k, impa: JSON.stringify(av) }, _e: true }); gardes++; return; }
+    const un = motsG(p.name)[0], v = p.inc ? null : vieux.find((g) => (g.table || g.ph) && (g.side || 'Cathy') === p.side && motsG(g.name).includes(un)), ph = v && v.ph && !phPris.has(v.id) && motsG(v.name)[0] === un ? v.ph : ''; if (ph) phPris.add(v.id);
+    N.push({ id: 'g' + k.toString(36) + i.toString(36).padStart(2, '0') + Math.random().toString(36).slice(2, 10), ...d, st: p.st || 'à inviter', m: MO.slice(), table: (v && v.table) || '', ...(ph ? { ph } : {}), imp: k });
+  });
+  for (const { a, b } of doublons(N.filter(vient))) if (!(nrm(a.name) === nrm(b.name) && a.side === b.side && a.grp === b.grp)) { const c = a._p || a; c.dif = { ...(c.dif || {}), [b.id]: true }; }
+  for (const { id, _p, _e, ...d } of N) ops.push(_e ? ['upd', 'guests', id, _p] : ['set', 'guests', id, d]);
+  vieux.forEach((g) => ops.push(['upd', 'guests', g.id, { off: true, offAt: k, impo: k }]));
+  return { N, err, ops, k, vieux, gardes, sur: sumN(N.filter(vient)), att: sumN(N.filter((g) => g.st === 'stand by')), p1: N.filter((g) => vient(g) && g.p1).length };
+}
+const dernierColle = () => Math.max(0, ...S.guests.map((g) => Math.max(g.imp || 0, g.impm || 0)), ...S.outg.map((g) => g.impo || 0));
+async function revientListe(k) {
+  const ops = [...S.outg.filter((g) => g.impo === k).map((g) => ['upd', 'guests', g.id, { off: false, impo: 0 }]), ...S.guests.filter((g) => g.impm === k).map((g) => ['upd', 'guests', g.id, JSON.parse(g.impa || '{}')]), ...S.guests.filter((g) => g.imp === k).map((g) => ['del', 'guests', g.id])];
+  if (ops.length && await lot(ops)) toast('L’ancienne liste est revenue');
+}
+const tri3 = (a, b, c) => `<div class="cpt3"><span><b>${a}</b>${a > 1 ? 'sûrs' : 'sûr'}</span><span><b>${b}</b>en stand by</span><span><b>${c}</b>« +1 » possible${c > 1 ? 's' : ''}</span></div>`;
+const motTous = (t) => { const m = gMax(); return `<p class="note" style="margin:0;text-align:center">Si tout le monde vient : ${t}${t > m ? ', soit ' + (t - m) + ' de plus que votre maximum de ' + m : ', pour un maximum de ' + m}.</p>`; };
+const compteG = () => { const a = sumN(attente()), p = plusUn(); return a || p ? `<div class="card" style="margin-bottom:16px">${tri3(sumN(guestsIn()), a, p)}${motTous(siTous())}</div>` : ''; };
 let gVue = 'cat';
 V.invites = () => {
   const g = S.guests; let list = g.slice();
@@ -2141,23 +2208,35 @@ V.invites = () => {
   const top = head('Les invités', 'Qui vient', 'Une ligne par personne, rangée dans sa catégorie. Tout se passe le même jour : mairie, église, dîner.') + `
   <div class="chips gtabs">${[['liste', 'La liste'], ['propre', 'Mettre au propre' + (np ? ' (' + np + ')' : '')], ['cut', 'Premiers à enlever' + (nc ? ' (' + nc + ')' : '')]].map(([k, l]) => `<button type="button" class="chip" data-act="gtab" data-k="${k}" aria-pressed="${gTab === k}">${l}</button>`).join('')}</div>`;
   if (gTab === 'cut') return top + cutView(); if (gTab === 'propre') return top + propreView();
-  const row = (x) => `<button type="button" class="gl3 ${x.st === 'décliné' ? 'out' : ''}" data-act="gfic" data-id="${esc(x.id)}">${face(x, 42)}<span><b>${esc(x.name)}${+x.n > 1 ? ` <i>${+x.n}</i>` : ''}</b><small>${[gVue === 'cat' ? '' : catDe(x), x.foy && gVue !== 'foy' ? 'foyer ' + x.foy : '', enfant(x) ? 'enfant' : '', tname(x.table)].filter(Boolean).map(esc).join(' · ') || (x.side === 'Commun' ? 'amis communs' : 'côté ' + esc(x.side || 'Cathy'))}</small></span><em class="st-${{ 'confirmé': 'ok', 'décliné': 'no', 'invité': 'inv' }[x.st] || 'a'}">${esc(x.st || 'à inviter')}</em></button>`;
-  const az = (a, b) => String(a.name).localeCompare(String(b.name), 'fr'), foyers = [...new Set(list.map((x) => x.foy || ''))].sort((a, b) => !a - !b || a.localeCompare(b, 'fr')), grp = gVue === 'cat' ? catsIn(list).map((c) => [c, list.filter((x) => catDe(x) === c).sort(parFoyer)]) : gVue === 'foy' ? foyers.map((f) => [f || 'Sans foyer', list.filter((x) => (x.foy || '') === f).sort((a, b) => (a.o || 0) - (b.o || 0))]) : [['', list.slice().sort(az)]], ouv = list.length <= 30 || !!gSearch, enf = sumN(guestsIn().filter(enfant));
+  const row = (x) => `<button type="button" class="gl3 ${x.st === 'décliné' ? 'out' : ''}" data-act="gfic" data-id="${esc(x.id)}">${face(x, 42)}<span><b>${esc(x.name)}${+x.n > 1 ? ` <i>${+x.n}</i>` : ''}</b><small>${[gVue === 'cat' ? '' : catDe(x), x.foy && gVue !== 'foy' ? 'foyer ' + x.foy : '', enfant(x) ? 'enfant' : '', x.p1 ? '+1 possible' : '', tname(x.table)].filter(Boolean).map(esc).join(' · ') || (x.side === 'Commun' ? 'amis communs' : 'côté ' + esc(x.side || 'Cathy'))}</small></span><em class="st-${{ 'confirmé': 'ok', 'décliné': 'no', 'invité': 'inv', 'stand by': 'sb' }[x.st] || 'a'}">${esc(x.st || 'à inviter')}</em></button>`;
+  const az = (a, b) => String(a.name).localeCompare(String(b.name), 'fr'), foyers = [...new Set(list.map((x) => x.foy || ''))].sort((a, b) => !a - !b || a.localeCompare(b, 'fr')), sb = list.filter((x) => x.st === 'stand by'), pas = list.filter((x) => x.st !== 'stand by'), grp = gVue === 'cat' ? [...catsIn(pas).map((c) => [c, pas.filter((x) => catDe(x) === c).sort(parFoyer)]), ...(sb.length ? [['En stand by', sb.sort(parFoyer)]] : [])] : gVue === 'foy' ? foyers.map((f) => [f || 'Sans foyer', list.filter((x) => (x.foy || '') === f).sort((a, b) => (a.o || 0) - (b.o || 0))]) : [['', list.slice().sort(az)]], ouv = list.length <= 30 || !!gSearch, enf = sumN(guestsIn().filter(enfant));
   return top + `
   ${lost.length ? `<div class="card" style="margin-bottom:16px"><p style="margin:0 0 12px">${lost.length > 1 ? lost.length + ' invitations n’étaient prévues' : '« ' + esc(lost[0].name) + ' » n’était prévu'} qu’au vin d’honneur ou au brunch. Que fait-on ?</p><div class="row"><button type="button" class="btn sm" data-act="lostday">Inviter à la journée</button><button type="button" class="btn sm ghost" data-act="lostcut">Premiers à enlever</button></div></div>` : ''}
   ${m.det.length ? `<div class="card pli2"><p style="margin:0 0 12px"><b>${m.det.length} ligne${m.det.length > 1 ? 's regroupent' : ' regroupe'} plusieurs personnes.</b> On les détaille ensemble, une par une ?</p><button type="button" class="btn sm" data-act="gtab" data-k="propre">Mettre la liste au propre</button></div>` : ''}
+  ${compteG()}
   ${decArche()}
   <details class="card mnew" data-k="gnew" ${openSet.has('gnew') || !g.length ? 'open' : ''} style="margin-top:16px"><summary>Ajouter des invités</summary><form data-form="guest"><div class="fgrid"><label class="note" style="grid-column:1/-1">Prénoms, séparés par des virgules<textarea class="in" name="p" rows="2" required placeholder="Paul, Marie, Anna" autocapitalize="words"></textarea></label><label class="note">Nom de famille<input class="in" name="nom" placeholder="Santoni" autocapitalize="words"></label><label class="note">Catégorie<select class="sel" name="grp">${cats().map((c) => `<option ${c === 'Cousins et cousines' ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label><label class="note">Côté<select class="sel" name="side"><option>Cathy</option><option>Baptiste</option><option>Commun</option></select></label></div><fieldset style="border:0;padding:0;margin:12px 0 0"><legend class="note" style="margin-bottom:6px">Invités à</legend><div class="chips">${MO.map((q, i) => `<label class="chip" style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" name="m${i}" checked> ${esc(q)}</label>`).join('')}</div></fieldset><p class="note" style="margin:12px 0 0">Une ligne par personne sera créée. Les prénoms entrés ensemble forment un foyer. Vous pouvez aussi coller une liste, un nom complet par ligne.</p><button class="btn" style="margin-top:12px">Ajouter</button></form></details>
-  <div class="row" style="margin:18px 0 12px;justify-content:space-between"><div class="chips">${['tous', 'à inviter', 'invité', 'confirmé', 'décliné'].map((k) => `<button type="button" class="chip" data-act="gf" data-k="${k}" aria-pressed="${gFilter === k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join('')}${gMoment ? `<button type="button" class="chip" data-act="gm" data-k="">${esc(gMoment)} ×</button>` : ''}</div><input class="in" id="gsearch" style="max-width:260px" placeholder="Rechercher un nom" value="${esc(gSearch)}" aria-label="Rechercher"></div>
-  <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="chips">${[['cat', 'Par catégorie'], ['foy', 'Par foyer'], ['az', 'De A à Z']].map(([k, l]) => `<button type="button" class="chip" data-act="gvue" data-k="${k}" aria-pressed="${gVue === k}">${l}</button>`).join('')}</div>${g.length ? '<button type="button" class="btn sm ghost" data-act="gcopie">Copier la liste</button>' : ''}</div>
-  ${list.length ? `<p class="note" style="margin:0 0 6px">${nPers(sumN(list))}${enf && gFilter === 'tous' && !gSearch && !gMoment ? ', dont ' + enf + ' enfant' + (enf > 1 ? 's' : '') : ''}. Touchez un nom pour ouvrir sa fiche.</p>` + grp.map(([t, L]) => (t ? `<details class="ggr" data-k="gg-${esc(t)}" ${ouv || openSet.has('gg-' + t) ? 'open' : ''}><summary><b>${esc(t)}</b><span>${sumN(L)}</span><small>${esc(L.slice(0, 4).map(prenom).join(', '))}${L.length > 4 ? '…' : ''}</small></summary>${L.map(row).join('')}</details>` : L.map(row).join(''))).join('') : `<div class="empty">${g.length ? 'Personne ne correspond à ce filtre.' : 'Votre liste est vide : ajoutez vos premiers invités ci-dessus.'}</div>`}</div>`;
+  <div class="row" style="margin:18px 0 12px;justify-content:space-between"><div class="chips">${['tous', 'à inviter', 'stand by', 'invité', 'confirmé', 'décliné'].map((k) => `<button type="button" class="chip" data-act="gf" data-k="${k}" aria-pressed="${gFilter === k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join('')}${gMoment ? `<button type="button" class="chip" data-act="gm" data-k="">${esc(gMoment)} ×</button>` : ''}</div><input class="in" id="gsearch" style="max-width:260px" placeholder="Rechercher un nom" value="${esc(gSearch)}" aria-label="Rechercher"></div>
+  <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="chips">${[['cat', 'Par catégorie'], ['foy', 'Par foyer'], ['az', 'De A à Z']].map(([k, l]) => `<button type="button" class="chip" data-act="gvue" data-k="${k}" aria-pressed="${gVue === k}">${l}</button>`).join('')}</div><div class="row">${g.length ? '<button type="button" class="btn sm ghost" data-act="gcopie">Copier la liste</button>' : ''}<button type="button" class="btn sm ghost" data-act="gcolle">Coller une liste</button></div></div>
+  ${list.length ? `<p class="note" style="margin:0 0 6px">${sb.length && pas.length ? nPers(sumN(pas)) + ' et ' + sumN(sb) + ' en stand by' : nPers(sumN(list))}${enf && gFilter === 'tous' && !gSearch && !gMoment ? ', dont ' + enf + ' enfant' + (enf > 1 ? 's' : '') : ''}. Touchez un nom pour ouvrir sa fiche.</p>` + grp.map(([t, L]) => (t ? `<details class="ggr" data-k="gg-${esc(t)}" ${ouv || openSet.has('gg-' + t) ? 'open' : ''}><summary><b>${esc(t)}</b><span>${sumN(L)}</span><small>${esc(L.slice(0, 4).map((x) => x.name).join(', '))}${L.length > 4 ? '…' : ''}</small></summary>${L.map(row).join('')}</details>` : L.map(row).join(''))).join('') : `<div class="empty">${g.length ? 'Personne ne correspond à ce filtre.' : 'Votre liste est vide : ajoutez vos premiers invités ci-dessus.'}</div>`}</div>`;
 };
 Object.assign(ACT, {
   gvue: (t) => { gVue = t.dataset.k; render(); },
   gfic: (t) => ficheInv(t.dataset.id),
   gcopie: async () => { const x = texteListe(); try { await navigator.clipboard.writeText(x); toast('Liste copiée : collez-la où vous voulez'); } catch (e) { const d = feuille(`<h2 style="font-size:28px">La liste</h2><textarea class="in" rows="14" readonly></textarea>`); const a = d.querySelector('textarea'); a.value = x; a.focus(); a.select(); } },
+  gcolle: () => {
+    const k = dernierColle(), d = feuille(`<h2 style="font-size:28px">Coller une liste</h2><p class="note" style="margin:-4px 0 12px">Elle remplace la liste actuelle. Vous voyez le résultat avant de valider, et l’ancienne liste reste de côté.</p><div class="row" style="margin-bottom:10px"><button type="button" class="btn sm" data-act="gcoller">Coller</button>${k ? '<button type="button" class="btn sm ghost" data-act="grevient">Revenir à la liste d’avant</button>' : ''}</div><textarea class="in" id="gtxt" rows="6" placeholder="Ou collez le texte ici" aria-label="La liste à coller" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><div id="gapc" aria-live="polite"></div>`); d.oninput = (e) => { if (e.target.id === 'gtxt') ACT.gapc(); };
+  },
+  gcoller: async () => { const a = $('#gtxt'); if (!a) return; try { const x = await navigator.clipboard.readText(); if (!x.trim()) { toast('Rien à coller : copiez d’abord la liste'); return; } a.value = x; ACT.gapc(); $('#gapc').scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }); } catch (e) { a.focus(); toast('Appuyez longtemps dans le cadre, puis « Coller »'); } },
+  gapc: () => {
+    const a = $('#gtxt'), z = $('#gapc'); if (!a || !z) return; if (!a.value.trim()) { z.innerHTML = ''; return; } const p = planListe(a.value); if (!p.N.length) { z.innerHTML = '<p class="note" style="margin:12px 0 0">Je ne trouve aucun nom dans ce texte.</p>'; return; }
+    const V0 = p.N.filter(vient), sb = p.N.filter((g) => g.st === 'stand by'); z.innerHTML = `<div style="margin-top:16px">${tri3(p.sur, p.att, p.p1)}${motTous(p.sur + p.att + p.p1)}</div>${p.err.length ? `<p style="margin:12px 0 0;color:var(--rose)">Ligne${p.err.length > 1 ? 's' : ''} que je n’ai pas comprise${p.err.length > 1 ? 's' : ''} : ${p.err.map(esc).join(' · ')}</p>` : ''}<div style="margin:14px 0">${[...catsIn(V0).map((c) => [c, V0.filter((g) => catDe(g) === c)]), ...(sb.length ? [['En stand by', sb]] : [])].map(([c, L]) => `<details class="ggr"><summary><b>${esc(c)}</b><span>${sumN(L)}</span><small>${esc(L.slice(0, 4).map((x) => x.name).join(', '))}${L.length > 4 ? '…' : ''}</small></summary><p style="margin:0 0 12px">${L.map((g) => esc(g.name) + (+g.n > 1 ? ' (' + +g.n + ')' : '')).join(', ')}</p></details>`).join('')}</div>${S.guests.length ? `<p class="note" style="margin:0 0 12px">Elle remplace ${nPers(sumN(S.guests.filter((g) => g.st !== 'décliné')))} sur ${S.guests.length} ligne${S.guests.length > 1 ? 's' : ''}.</p>` : ''}<button type="button" class="btn" data-act="gremplace">${S.guests.length ? 'Remplacer la liste' : 'Créer la liste'}</button>`;
+  },
+  gremplace: async (t) => { const a = $('#gtxt'); if (!a) return; const p = planListe(a.value); if (!p.N.length) return; if (p.ops.length > 480) { toast('La liste est trop longue pour être collée en une fois'); return; } t.disabled = true; t.textContent = 'Un instant…'; if (await lot(p.ops)) { $('#dlg').close(); gTab = 'liste'; gFilter = 'tous'; gSearch = ''; render(); toast('La nouvelle liste est en place', ['Annuler', () => revientListe(p.k)]); } else { t.disabled = false; t.textContent = 'Remplacer la liste'; } },
+  grevient: () => { const k = dernierColle(); $('#dlg').close(); setTimeout(() => confirmDlg('Revenir à la liste d’avant ? Les changements faits depuis dans la liste seront perdus.', () => revientListe(k), 'Revenir'), 60); },
   mom2: (t) => { ACT.mom(t); ficheInv(t.dataset.id); },
   gkid: (t) => { const g = S.guests.find((x) => x.id === t.dataset.id); if (!g) return; const on = !enfant(g); upd('guests', g.id, { kid: on, ...(!on && g.grp === 'Enfants' ? { grp: 'Autre' } : {}) }); ficheInv(g.id); render(); },
+  gp1: (t) => { const g = S.guests.find((x) => x.id === t.dataset.id); if (!g) return; upd('guests', g.id, { p1: !g.p1 }); ficheInv(g.id); render(); },
   gtable: (t) => { ouPlacer(t.dataset.id); },
   gcut: (t) => { ACT.cut(t); $('#dlg').close(); render(); },
   gsup: (t) => { const g = S.guests.find((x) => x.id === t.dataset.id); if (!g) return; $('#dlg').close(); const av = g.table || ''; upd('guests', g.id, { off: true, offAt: Date.now(), cut: 0, table: '' }); toast(g.name + ' est retiré', ['Annuler', () => { upd('guests', g.id, { off: false, table: av }); }]); schedule(); },
@@ -2171,7 +2250,7 @@ Object.assign(ACT, {
     delete prop[g.id]; render(); toast(old.name + ' : ' + N.length + ' ligne' + (N.length > 1 ? 's' : ''), ['Annuler', async () => { await upd('guests', g.id, old); for (const id of ids) await del('guests', id); render(); }]);
   },
   fusion: (t) => {
-    const a = S.guests.find((x) => x.id === t.dataset.id), b = S.guests.find((x) => x.id === t.dataset.b); if (!a || !b) return; const R = ['', 'à inviter', 'invité', 'décliné', 'confirmé'], pts = (g) => motsG(g.name).length * 4 + (g.ph ? 3 : 0) + (g.table ? 2 : 0) + (g.foy ? 1 : 0) + (g.grp && !['Famille', 'Autre'].includes(g.grp) ? 1 : 0), [k, s] = pts(a) >= pts(b) ? [a, b] : [b, a], p = {}, av = {};
+    const a = S.guests.find((x) => x.id === t.dataset.id), b = S.guests.find((x) => x.id === t.dataset.b); if (!a || !b) return; const R = ['', 'stand by', 'à inviter', 'invité', 'décliné', 'confirmé'], pts = (g) => motsG(g.name).length * 4 + (g.ph ? 3 : 0) + (g.table ? 2 : 0) + (g.foy ? 1 : 0) + (g.grp && !['Famille', 'Autre'].includes(g.grp) ? 1 : 0), [k, s] = pts(a) >= pts(b) ? [a, b] : [b, a], p = {}, av = {};
     for (const f of ['ph', 'table', 'foy', 'rem']) if (!k[f] && s[f]) p[f] = s[f]; if (['Famille', 'Autre', '', undefined].includes(k.grp) && s.grp) p.grp = s.grp; if (R.indexOf(s.st) > R.indexOf(k.st)) p.st = s.st; if ((+s.n || 1) > (+k.n || 1)) p.n = +s.n; if (s.kid && !k.kid) p.kid = true; const M = MO.filter((m) => gm(k).includes(m) || gm(s).includes(m)); if (M.length !== gm(k).length) p.m = M;
     for (const f in p) av[f] = k[f] ?? (f === 'kid' ? false : ''); if (Object.keys(p).length) upd('guests', k.id, p); const st = s.table || ''; upd('guests', s.id, { off: true, offAt: Date.now(), cut: 0, table: '' }); S.guests = S.guests.filter((x) => x !== s); render();
     toast(k.name + ' : une seule ligne', ['Annuler', () => { if (Object.keys(av).length) upd('guests', k.id, av); S.guests.push(s); upd('guests', s.id, { off: false, table: st }); render(); }]);
@@ -2193,7 +2272,7 @@ Object.assign(ACT, {
 document.addEventListener('input', (e) => { const k = e.target.dataset && e.target.dataset.prop; if (!k) return; const i = k.lastIndexOf(':'), g = S.guests.find((x) => x.id === k.slice(0, i)); if (!g) return; propDe(g)[k.slice(i + 1)] = e.target.value; $('#ap-' + CSS.escape(g.id)).innerHTML = apercu(g); $('#bt-' + CSS.escape(g.id)).textContent = btnDet(g); });
 document.addEventListener('change', async (e) => {
   const d = e.target.dataset || {};
-  if (d.nomme) { const v = majus(e.target.value), g = S.guests.find((x) => x.id === d.nomme); if (!v || !g) return; const n = /\s/.test(v) || !g.foy || /[,(]/.test(g.foy) ? v : v + ' ' + g.foy; upd('guests', g.id, { name: n, inc: false }); toast(n + ' est sur la liste'); setTimeout(schedule, 0); }
+  if (d.nomme) { const v = majus(e.target.value), g = S.guests.find((x) => x.id === d.nomme); if (!v || !g) return; const n = /\s/.test(v) || !g.foy || sansNom(g) || /[,(]/.test(g.foy) ? v : v + ' ' + g.foy; upd('guests', g.id, { name: n, inc: false }); toast(n + ' est sur la liste'); setTimeout(schedule, 0); }
   if (d.swap) { const a = S.guests.find((x) => x.id === d.swap), b = S.guests.find((x) => x.id === e.target.value); if (!a || !b) return; $('#dlg').close(); const ta = a.table, tb = b.table; upd('guests', a.id, { table: tb }); upd('guests', b.id, { table: ta }); render(); toast(prenom(a) + ' et ' + prenom(b) + ' ont échangé leur place', ['Annuler', () => { upd('guests', a.id, { table: ta }); upd('guests', b.id, { table: tb }); render(); }]); }
   if (d.gph) { const f = e.target.files && e.target.files[0], g = S.guests.find((x) => x.id === d.gph); if (!f || !assets || !g) return; toast('Envoi de la photo…'); try { const r = await assets.upload(f); await upd('guests', g.id, { ph: r.id }); toast('Photo ajoutée'); if ($('#dlg').open) ficheInv(g.id); render(); } catch (er) { toast(er && er.message ? er.message : 'La photo n’a pas pu être ajoutée'); } }
   if (d.dest !== undefined) { routeV = e.target.value; e.target.blur(); render(); }
@@ -2564,7 +2643,7 @@ const decJardin = () => {
   return `<section class="vue" id="jard"><div class="jardin" id="jardin"><img src="img/jardin.webp" alt=""><div class="soir"></div><svg viewBox="0 0 1300 1003" role="group" aria-label="Les tables dans le jardin"><defs><radialGradient id="feu"><stop offset="0" stop-color="#FFF1BE" stop-opacity=".95"/><stop offset=".3" stop-color="#FFDD8A" stop-opacity=".55"/><stop offset="1" stop-color="#FFC66B" stop-opacity="0"/></radialGradient></defs>${T}<g class="feux">${feux}</g></svg>${SOLEIL('solT', 'Le soleil : faites-le descendre pour voir le jardin aux bougies', 0, 100, true)}</div><div class="cart" id="legT" aria-live="polite">${tabLeg()}</div><p class="aide">Faites glisser le soleil jusqu’au soir.</p></section>`;
 };
 DEC.tables = (debut) => {
-  const b = $('#jardin'), s = $('#solT'); if (!b) return; const pl = S.guests.some((g) => g.table && g.st !== 'décliné');
+  const b = $('#jardin'), s = $('#solT'); if (!b) return; const pl = S.guests.some((g) => g.table && vient(g));
   const set = (p) => { b.style.setProperty('--p', p.toFixed(3)); b.style.setProperty('--x', (9 + 82 * p).toFixed(1) + '%'); b.style.setProperty('--y', (13 - 5 * Math.sin(Math.PI * p)).toFixed(1) + '%'); b.style.setProperty('--om', dou(p, .72, .88).toFixed(3)); s.setAttribute('aria-valuenow', Math.round(p * 100)); s.setAttribute('aria-valuetext', p < .35 ? 'Plein jour' : p < .75 ? 'Fin d’après-midi' : 'Le soir'); };
   if (va.soir === undefined || (debut && soirP === null)) va.soir = 0; vers('soir', soirP !== null ? soirP : pl ? .9 : .12, 2600, set, ina);
   tire(s, { k: 'soir', max: 1, pas: .1, set: (p) => { soirP = p; set(p); }, at: (e) => (boite(b, e)[0] * 100 - 9) / 82, fin: () => {} });
